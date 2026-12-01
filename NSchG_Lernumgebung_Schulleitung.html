@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSchG Praxis-Trainer für Schulleitungen</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --secondary: #0f766e;
+            --secondary-bg: #f0fdfa;
+            --accent: #b45309;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --error: #b91c1c;
+            --error-bg: #fee2e2;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-top: 0.25rem;
+        }
+
+        .progress-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Navigation Tabs */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background-color: var(--primary-bg);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .tag-blue { background: var(--primary-bg); color: var(--primary); }
+        .tag-teal { background: var(--secondary-bg); color: var(--secondary); }
+        .tag-amber { background: #fef3c7; color: var(--accent); }
+
+        .card h3 {
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .law-quote {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 0.85rem 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #334155;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .law-quote strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .key-points li {
+            position: relative;
+            padding-left: 1.35rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.93rem;
+        }
+
+        .key-points li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Practice Cases (Praxisfälle) */
+        .case-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .case-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            background: var(--surface);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .case-dots {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .case-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .case-dot.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .case-dot.solved-correct {
+            background: var(--success-bg);
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .case-dot.solved-wrong {
+            background: var(--error-bg);
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        .scenario-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        .scenario-box h4 {
+            color: #92400e;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            text-align: left;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+            color: #7f1d1d;
+        }
+
+        .option-letter {
+            font-weight: 700;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            min-width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .feedback-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback-box.visible {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .feedback-box.success {
+            background: var(--success-bg);
+            border: 1px solid #86efac;
+            color: #14532d;
+        }
+
+        .feedback-box.error {
+            background: var(--error-bg);
+            border: 1px solid #fca5a5;
+            color: #7f1d1d;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn:hover {
+            background: #172554;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-bg);
+        }
+
+        /* Reference / Search Section */
+        .search-box {
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .accordion-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            background: var(--surface);
+            border: none;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-header:hover {
+            background: var(--bg);
+        }
+
+        .accordion-body {
+            padding: 0 1.25rem 1.25rem 1.25rem;
+            display: none;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            font-size: 0.93rem;
+            color: #334155;
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        /* Interactive Tools (Gremien-Rechner & Fristen-Check) */
+        .tool-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .result-panel {
+            background: var(--primary-bg);
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 640px) {
+            header, .nav-container, main {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="header-title">
+            <h1>NSchG Praxis-Trainer für Schulleitungen</h1>
+            <p>Interaktive Lern- und Prüfumgebung zum Niedersächsischen Schulgesetz</p>
+        </div>
+        <div class="progress-badge" id="progressBadge">
+            <span>Praxisfälle gelöst:</span>
+            <strong id="scoreDisplay">0 / 10</strong>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <button class="tab-btn active" data-tab="learn">1. Lernbereiche (Basiswissen)</button>
+        <button class="tab-btn" data-tab="cases">2. Testbereich: Praxisfälle</button>
+        <button class="tab-btn" data-tab="tools">3. Schulleitungs-Werkzeuge</button>
+        <button class="tab-btn" data-tab="reference">4. Normen-Kompendium</button>
+    </div>
+</nav>
+
+<main>
+    <!-- TAB 1: LERNBEREICHE -->
+    <section id="learn" class="view-section active">
+        <div class="filter-bar" id="learnFilters">
+            <button class="filter-btn active" data-filter="all">Alle Themenfelder</button>
+            <button class="filter-btn" data-filter="leitung">Schulleitung & Einspruch</button>
+            <button class="filter-btn" data-filter="gremien">Gremien & Konferenzen</button>
+            <button class="filter-btn" data-filter="ordnung">Ordnungsmaßnahmen & Aufsicht</button>
+            <button class="filter-btn" data-filter="schulpflicht">Schulpflicht & Aufnahme</button>
+            <button class="filter-btn" data-filter="mitwirkung">Eltern, Schüler & Schulträger</button>
+        </div>
+
+        <div class="grid-2" id="learnGrid">
+            <!-- Modul 1 -->
+            <article class="card" data-category="leitung">
+                <div class="card-header">
+                    <span class="tag tag-blue">§ 43 NSchG</span>
+                    <span class="tag tag-teal">Leitung & Dienstrecht</span>
+                </div>
+                <h3>Stellung, Gesamtverantwortung und Einspruchsrecht</h3>
+                <p>Die Schulleiterin oder der Schulleiter trägt die Gesamtverantwortung für die Schule und deren Qualitätsentwicklung (§ 43 Abs. 1) und ist Vorgesetzte/r aller an der Schule tätigen Personen (§ 43 Abs. 2, § 111 Abs. 2).</p>
+                <div class="law-quote">
+                    <strong>Zwingendes Einspruchsrecht (§ 43 Abs. 5 NSchG):</strong>
+                    Die Schulleitung <em>hat innerhalb von drei Tagen Einspruch einzulegen</em>, wenn ein Gremienbeschluss gegen Rechts-/Verwaltungsvorschriften, behördliche Anordnungen oder allgemein anerkannte pädagogische Grundsätze verstößt oder auf unrichtigen Voraussetzungen beruht.
+                </div>
+                <ul class="key-points">
+                    <li><strong>Aufschiebende Wirkung:</strong> Einspruch und Vorlage bei der Schulbehörde hemmen die Umsetzung des Beschlusses.</li>
+                    <li><strong>Verfahren:</strong> Nochmalige Beschlussfassung des Gremiums frühestens am Tag nach Einlegung des Einspruchs.</li>
+                    <li><strong>Eilkompetenz (§ 43 Abs. 3):</strong> In unaufschiebbaren Eilfällen entscheidet die Schulleitung anstelle des Gremiums und unterrichtet dieses unverzüglich.</li>
+                </ul>
+            </article>
+
+            <!-- Modul 2 -->
+            <article class="card" data-category="gremien">
+                <div class="card-header">
+                    <span class="tag tag-blue">§§ 34 – 38 b NSchG</span>
+                    <span class="tag tag-teal">Schulverfassung</span>
+                </div>
+                <h3>Zuständigkeiten: Schulvorstand vs. Gesamtkonferenz</h3>
+                <p>Eine präzise Abgrenzung zwischen strategisch-organisatorischen und originär pädagogischen Entscheidungen verhindert Formfehler.</p>
+                <div class="law-quote">
+                    <strong>Benehmen beim Schulprogramm (§ 38 a Abs. 4 NSchG):</strong>
+                    Der Schulvorstand macht einen Vorschlag für das Schulprogramm und die Schulordnung. Will die Gesamtkonferenz davon abweichen, muss sie das Benehmen mit dem Schulvorstand herstellen.
+                </div>
+                <ul class="key-points">
+                    <li><strong>Schulvorstand (§ 38 a):</strong> Haushaltsplan/Entlastung der SL, Ausgestaltung der Stundentafel, Anträge auf Ganztag/Schulversuche, Besetzungsvorschläge für Beförderungsstellen, Grundsätze für Projektwochen & Sponsoring.</li>
+                    <li><strong>Gesamtkonferenz (§ 34):</strong> Beschluss über Schulprogramm, Schulordnung, Geschäfts- und Wahlordnungen sowie Grundsätze der Leistungsbewertung und Hausaufgaben.</li>
+                    <li><strong>Stimmenthaltungsverbot (§ 36 Abs. 5):</strong> Bei Leistungsbewertung, Zeugnissen/Versetzungen, Schulordnung und Ordnungsmaßnahmen dürfen sich <em>nur</em> Eltern- und Schülervertreter enthalten.</li>
+                </ul>
+            </article>
+
+            <!-- Modul 3 -->
+            <article class="card" data-category="ordnung">
+                <div class="card-header">
+                    <span class="tag tag-blue">§ 61 & § 62 NSchG</span>
+                    <span class="tag tag-amber">Rechtssicherheit</span>
+                </div>
+                <h3>Erziehungsmittel, Ordnungsmaßnahmen & Aufsicht</h3>
+                <p>Vorrang pädagogischer Einwirkungen (§ 61 Abs. 1) vor formellen Ordnungsmaßnahmen (§ 61 Abs. 3) unter strikter Wahrung des Verfahrensrechts.</p>
+                <div class="law-quote">
+                    <strong>Schwere Eingriffe (§ 61 Abs. 4 & 7 NSchG):</strong>
+                    Unterrichtsausschluss bis zu 3 Monaten (Nr. 3) sowie Überweisung/Verweisung (Nrn. 4–6) setzen eine ernstliche Gefährdung der Sicherheit von Menschen oder eine nachhaltige, schwere Beeinträchtigung des Schulbetriebs voraus.
+                </div>
+                <ul class="key-points">
+                    <li><strong>Anhörungspflicht (§ 61 Abs. 6):</strong> Schüler/in und Erziehungsberechtigte müssen in der Konferenzsitzung Gelegenheit zur Äußerung erhalten (Beistandsrecht durch Vertrauenslehrkraft oder Mitschüler/in).</li>
+                    <li><strong>Genehmigungsvorbehalt (§ 61 Abs. 7):</strong> Überweisung an andere Schule und Verweisungen bedürfen der Genehmigung der Schulbehörde; Parallelklassen-Überweisung bedarf der Zustimmung der Schulleitung.</li>
+                    <li><strong>Aufsicht (§ 62):</strong> Umfasst im Primarbereich und Sek I auch die Verhinderung des unbefugten Verlassens des Schulgrundstücks.</li>
+                </ul>
+            </article>
+
+            <!-- Modul 4 -->
+            <article class="card" data-category="schulpflicht">
+                <div class="card-header">
+                    <span class="tag tag-blue">§§ 59 a, 63 – 71 NSchG</span>
+                    <span class="tag tag-teal">Schülerrecht</span>
+                </div>
+                <h3>Schulpflicht, Einschulung & Aufnahmebeschränkungen</h3>
+                <p>Steuerung von Übergängen, Stichtagsregelungen und Kapazitätsgrenzen im Aufnahmeverfahren.</p>
+                <div class="law-quote">
+                    <strong>Stichtag & Zurückstellung (§ 64 NSchG):</strong>
+                    Schulpflichtig wird, wer bis zum 30. September das 6. Lebensjahr vollendet. Zurückstellung um ein Jahr ist nur möglich, wenn das Kind körperlich, geistig oder sozial nicht genügend entwickelt ist (ggf. Verpflichtung zum Schulkindergarten).
+                </div>
+                <ul class="key-points">
+                    <li><strong>Schulbezirke (§ 63 Abs. 3):</strong> Ausnahmen für den Besuch einer anderen Schule sind nur bei unzumutbarer Härte oder aus pädagogischen Gründen zulässig.</li>
+                    <li><strong>Aufnahmebeschränkungen (§ 59 a):</strong> Bei Gesamtschulen und Ganztagsschulen Losverfahren (abwandelbar für Schulbezirk, Geschwisterkinder und Leistungsquerschnitt bei Gesamtschulen). Oberschulen dürfen nicht nach § 59 a Abs. 1 beschränkt werden!</li>
+                    <li><strong>Volljährige Schüler (§ 55 Abs. 4):</strong> Informationspflicht gegenüber bisherigen Eltern bis zum 21. Lebensjahr bei Ordnungsmaßnahmen oder Versetzungsgefährdung, sofern kein Widerspruch vorliegt.</li>
+                </ul>
+            </article>
+
+            <!-- Modul 5 -->
+            <article class="card" data-category="mitwirkung">
+                <div class="card-header">
+                    <span class="tag tag-blue">§§ 80, 96, 111 NSchG</span>
+                    <span class="tag tag-teal">Kooperation</span>
+                </div>
+                <h3>Mitwirkung von Eltern, Schülerschaft und Schulträger</h3>
+                <p>Beteiligungsrechte von Schülerrat, Schulelternrat und kommunalem Schulträger rechtssicher einbinden.</p>
+                <div class="law-quote">
+                    <strong>Anhörungsrechte (§ 80 Abs. 3 & § 96 Abs. 3 NSchG):</strong>
+                    Schülerrat und Schulelternrat sind vor grundsätzlichen Entscheidungen – insbesondere über Schulorganisation und Leistungsbewertung – rechtzeitig zu hören und mit den erforderlichen Auskünften zu versorgen.
+                </div>
+                <ul class="key-points">
+                    <li><strong>Religionsunterricht (§ 124):</strong> Ab Vollendung des 14. Lebensjahres entscheiden Schülerinnen und Schüler selbst (schriftliche Abmeldung bei der Schulleitung; Pflicht zu Werte und Normen ab 12 Schüler/innen ab Jg. 5 nach § 128).</li>
+                    <li><strong>Schulträger im Schulvorstand (§ 38 c):</strong> Einladung und Unterlagenversand sind zwingend; Vertreter/in hat Rede- und Antragsrecht, aber <em>kein</em> Stimmrecht.</li>
+                    <li><strong>Befangenheit (§ 41):</strong> Absolutes Anwesenheitsverbot bei Beratung und Beschlussfassung in eigenen Angelegenheiten oder denen von Angehörigen.</li>
+                </ul>
+            </article>
+
+            <!-- Modul 6 -->
+            <article class="card" data-category="leitung">
+                <div class="card-header">
+                    <span class="tag tag-blue">§§ 4, 31, 51, 121 NSchG</span>
+                    <span class="tag tag-amber">Verwaltung & Aufsicht</span>
+                </div>
+                <h3>Inklusion, Datenschutz, Dienstrecht & Fachaufsicht</h3>
+                <p>Rahmenbedingungen für Unterrichtseinsatz, Qualitätsentwicklung und behördliche Aufsicht.</p>
+                <div class="law-quote">
+                    <strong>Fachaufsicht (§ 121 NSchG):</strong>
+                    Die Fachaufsicht darf die Eigenverantwortlichkeit der Schule (§ 32) nicht beeinträchtigen. Pädagogische Bewertungen und Entscheidungen dürfen nur bei Rechtsverstößen, sachfremden Erwägungen oder Verstoß gegen pädagogische Grundsätze aufgehoben werden.
+                </div>
+                <ul class="key-points">
+                    <li><strong>Inklusive Schule (§ 4):</strong> Barrierefreier, gleichberechtigter Zugang; Eltern wählen die Schulform (§ 4 Abs. 1 Satz 2, § 59 Abs. 1).</li>
+                    <li><strong>Fachfremder Unterricht (§ 51 Abs. 1):</strong> Zulässig, wenn nach Vorbildung/Tätigkeit zumutbar und für geordneten Schulbetrieb erforderlich – vorherige Anhörung der Lehrkraft ist Pflicht!</li>
+                    <li><strong>Datenschutz (§ 31):</strong> Verarbeitung von Schüler- und Personaldaten nur soweit zur Erfüllung des Bildungsauftrags, der Fürsorge oder Qualitätsentwicklung erforderlich.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- TAB 2: PRAXISFÄLLE -->
+    <section id="cases" class="view-section">
+        <div class="case-container">
+            <div class="case-nav">
+                <div class="case-dots" id="caseDots"></div>
+                <button class="btn btn-outline" id="resetProgressBtn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Fortschritt zurücksetzen</button>
+            </div>
+
+            <div class="card" id="caseCard">
+                <div class="card-header">
+                    <span class="tag tag-blue" id="caseTag">Fall 1 von 10</span>
+                    <span class="tag tag-teal" id="caseTopic">Thema</span>
+                </div>
+                <h2 id="caseTitle" style="font-size: 1.35rem; margin-bottom: 0.5rem;">Titel des Praxisfalls</h2>
+
+                <div class="scenario-box">
+                    <h4>Ausgangslage in Ihrer Schule</h4>
+                    <p id="caseScenario">Szenario-Text</p>
+                </div>
+
+                <p style="font-weight: 600; margin-bottom: 0.75rem;" id="caseQuestion">Wie entscheiden und handeln Sie rechtssicher als Schulleiterin bzw. Schulleiter?</p>
+
+                <div class="options-list" id="caseOptions"></div>
+
+                <div class="feedback-box" id="caseFeedback">
+                    <h4 id="feedbackTitle" style="margin-bottom: 0.4rem;">Bewertung</h4>
+                    <p id="feedbackText"></p>
+                    <p id="feedbackLaw" style="margin-top: 0.6rem; font-weight: 600; font-size: 0.9rem;"></p>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <button class="btn btn-outline" id="prevCaseBtn">← Vorheriger Fall</button>
+                    <button class="btn" id="nextCaseBtn">Nächster Fall →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: SCHULLEITUNGS-WERKZEUGE -->
+    <section id="tools" class="view-section">
+        <div class="grid-2">
+            <!-- Werkzeug 1: Gremien- & Quorenrechner -->
+            <div class="tool-box">
+                <span class="tag tag-blue" style="margin-bottom: 0.5rem;">§ 38 b & § 36 NSchG</span>
+                <h3>Schulvorstands- & Gesamtkonferenz-Rechner</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Ermitteln Sie die gesetzlich vorgeschriebene Sitzverteilung für den Schulvorstand und die Eltern-/Schülervertretung in der Gesamtkonferenz.</p>
+
+                <div class="form-group">
+                    <label for="schoolTypeSelect">Schulform:</label>
+                    <select id="schoolTypeSelect">
+                        <option value="allgemein">Allgemein bildende Schule (Sek I / Sek II)</option>
+                        <option value="grundschule">Grundschule</option>
+                        <option value="bbs">Berufsbildende Schule (BBS)</option>
+                        <option value="kolleg">Abendgymnasium / Kolleg</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacherCountInput">Anzahl der Vollzeitlehrkräfteeinheiten (VZE) / stimmberechtigten Lehrkräfte:</label>
+                    <input type="number" id="teacherCountInput" min="1" max="200" value="35">
+                </div>
+
+                <div class="result-panel" id="committeeResult"></div>
+            </div>
+
+            <!-- Werkzeug 2: Entscheidungs-Checkliste Ordnungsmaßnahmen -->
+            <div class="tool-box">
+                <span class="tag tag-amber" style="margin-bottom: 0.5rem;">§ 61 NSchG Prüfschema</span>
+                <h3>Prüf-Assistent: Ordnungsmaßnahmen</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Prüfen Sie Zuständigkeiten und Genehmigungsvorbehalte für geplante Maßnahmen.</p>
+
+                <div class="form-group">
+                    <label for="measureSelect">Geplante Maßnahme nach § 61 Abs. 3 NSchG:</label>
+                    <select id="measureSelect">
+                        <option value="1">Nr. 1: Ausschluss bis zu 1 Monat vom Unterricht in einzelnen Fächern / Ganztag</option>
+                        <option value="2">Nr. 2: Überweisung in eine Parallelklasse</option>
+                        <option value="3">Nr. 3: Ausschluss bis zu 3 Monaten vom gesamten Unterricht & Ganztag</option>
+                        <option value="4">Nr. 4: Überweisung an eine andere Schule derselben Schulform</option>
+                        <option value="5">Nr. 5: Verweisung von der Schule</option>
+                        <option value="6">Nr. 6: Verweisung von allen Schulen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentStatusSelect">Schulpflichtstatus der Schülerin / des Schülers:</label>
+                    <select id="studentStatusSelect">
+                        <option value="pflicht_sek1">Schulpflichtig (Primarbereich oder Sekundarbereich I)</option>
+                        <option value="pflicht_bbs">Berufsschulpflichtig (Sekundarbereich II)</option>
+                        <option value="nicht_pflicht_sek2">Nicht mehr schulpflichtig (Sekundarbereich II)</option>
+                    </select>
+                </div>
+
+                <div class="result-panel" id="measureResult"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 4: NORMEN-KOMPENDIUM -->
+    <section id="reference" class="view-section">
+        <input type="text" id="lawSearchInput" class="search-box" placeholder="Suche nach Stichwort oder Paragraf (z.B. Einspruch, § 43, Hausrecht, Schulprogramm, Beurlaubung, Religionsunterricht)...">
+        <div id="lawAccordionList"></div>
+    </section>
+</main>
+
+<footer>
+    Interaktive Lernumgebung zum Niedersächsischen Schulgesetz (NSchG) · Konzipiert für Schulleitungsqualifizierung & Praxisreflexion · Alle Angaben ohne Gewähr (maßgeblich ist die jeweils gültige Gesetzesfassung).
+</footer>
+
+<script>
+    // --- DATEN: PRAXISFÄLLE ---
+    const practiceCases = [
+        {
+            id: 1,
+            topic: "Gesamtkonferenz & Abstimmungsrecht (§ 36 Abs. 5)",
+            title: "Stimmenthaltungen bei Grundsätzen der Leistungsbewertung",
+            scenario: "In der Gesamtkonferenz wird über neue schuleigene Grundsätze zur Leistungsbewertung und Koordinierung von Klassenarbeiten abgestimmt. Bei der Abstimmung stimmen 22 Lehrkräfte mit Ja, 18 Lehrkräfte mit Nein, und 6 Lehrkräfte enthalten sich der Stimme. Die Eltern- und Schülervertreter stimmen geschlossen mit Nein (8 Stimmen).",
+            question: "Wie bewerten Sie das Abstimmungsverhalten und die Wirksamkeit der Stimmenthaltungen?",
+            options: [
+                "Die Stimmenthaltungen der 6 Lehrkräfte sind ungültig, da sich bei Grundsätzen der Leistungsbewertung nur Eltern- und Schülervertreter enthalten dürfen. Ich weise vor bzw. bei der Abstimmung auf das Enthaltungsverbot hin.",
+                "Stimmenthaltungen sind in Konferenzen grundsätzlich zulässig und werden wie Nein-Stimmen gewertet; der Antrag ist damit abgelehnt.",
+                "Die 6 Lehrkräfte dürfen sich enthalten, ihre Stimmen werden bei der Ermittlung der Mehrheit der abgegebenen Ja-/Nein-Stimmen schlicht nicht mitgezählt.",
+                "Nur Referendarinnen und Referendare dürfen sich bei Leistungsbewertungsfragen enthalten, hauptamtliche Lehrkräfte hingegen nicht."
+            ],
+            correctIndex: 0,
+            explanation: "Nach § 36 Abs. 5 Satz 2 Nr. 1 NSchG dürfen sich bei Entscheidungen über Grundsätze der Leistungsbewertung und Beurteilung (ebenso bei Zeugnissen/Versetzungen, Schulordnung und Ordnungsmaßnahmen) ausschließlich die Vertreterinnen und Vertreter der Erziehungsberechtigten sowie der Schülerinnen und Schüler der Stimme enthalten. Lehrkräfte sind zur Entscheidung (Ja oder Nein) verpflichtet.",
+            lawRef: "Rechtsgrundlage: § 36 Abs. 5 Satz 2 Nr. 1 NSchG"
+        },
+        {
+            id: 2,
+            topic: "Einspruchsrecht der Schulleitung (§ 43 Abs. 5)",
+            title: "Rechtswidriger Beschluss einer Fachkonferenz",
+            scenario: "Die Fachkonferenz Mathematik beschließt am Montagnachmittag, dass unentschuldigt versäumte Klassenarbeiten künftig pauschal ohne Nachschreibemöglichkeit und ohne Leistungsfeststellung mit 'ungenügend' bewertet werden, obwohl der einschlägige Erlass eine pädagogische Einzelfallprüfung bzw. Ersatzleistung vorsieht.",
+            question: "Welche Pflicht trifft Sie als Schulleiterin bzw. Schulleiter und welche Frist gilt?",
+            options: [
+                "Ich kann den Beschluss kraft meines Direktionsrechts sofort selbst aufheben und durch eine eigene Dienstanweisung ersetzen.",
+                "Ich muss innerhalb von drei Tagen Einspruch gegen den Beschluss einlegen. Dies hat aufschiebende Wirkung; die Fachkonferenz muss frühestens am Tag nach dem Einspruch erneut beraten.",
+                "Ich habe vier Wochen Zeit, den Beschluss der Landesschulbehörde zur Prüfung vorzulegen; bis dahin gilt der Fachkonferenzbeschluss vorläufig.",
+                "Da Fachkonferenzen in fachlichen Fragen autonom entscheiden (§ 35 Abs. 1), habe ich kein Einspruchsrecht, sondern nur ein Beratungsrecht."
+            ],
+            correctIndex: 1,
+            explanation: "Nach § 43 Abs. 5 NSchG hat die Schulleitung innerhalb von drei Tagen Einspruch einzulegen, wenn ein Konferenzbeschluss gegen Rechts- oder Verwaltungsvorschriften verstößt. Der Einspruch hat aufschiebende Wirkung. Die Konferenz entscheidet frühestens am Tag nach Einlegung des Einspruchs nochmals; hält sie am Beschluss fest, holt die Schulleitung die Entscheidung der Schulbehörde ein.",
+            lawRef: "Rechtsgrundlage: § 43 Abs. 5 Sätze 1 bis 6 NSchG"
+        },
+        {
+            id: 3,
+            topic: "Ordnungsmaßnahmen & Verfahren (§ 61)",
+            title: "Schwerer Vorfall auf dem Schulhof – sofortiger Ausschluss?",
+            scenario: "Ein 15-jähriger Schüler der 9. Klasse (Oberschule) hat einen Mitschüler auf dem Schulhof vorsätzlich verletzt. Die Klassenkonferenz soll über einen dreimonatigen Unterrichtsausschluss (§ 61 Abs. 3 Nr. 3 NSchG) entscheiden. Die Eltern des Täters erscheinen mit einer Vertrauenslehrkraft zur Sitzung, werden aber vom Klassenlehrer vor der Tür gebeten zu warten, bis die Konferenz beraten hat, um ihnen danach das Ergebnis mitzuteilen.",
+            question: "Welcher gravierende Verfahrensfehler droht hier, und wie greifen Sie als Vorsitzende/r ein?",
+            options: [
+                "Kein Fehler – die Anhörung der Eltern kann auch schriftlich nach der Konferenz im Rahmen des Widerspruchsverfahrens nachgeholt werden.",
+                "Verfahrensfehler: Nach § 61 Abs. 6 NSchG ist dem Schüler und seinen Erziehungsberechtigten Gelegenheit zu geben, sich IN der Sitzung der Konferenz vor der Beschlussfassung zu äußern. Zudem führt die Schulleitung den Vorsitz (§ 61 Abs. 5).",
+                "Ein dreimonatiger Unterrichtsausschluss ist im Sekundarbereich I grundsätzlich unzulässig; zulässig ist maximal ein Monat.",
+                "Die Vertrauenslehrkraft darf an der Sitzung nicht teilnehmen, da sie nicht in der Klasse unterrichtet."
+            ],
+            correctIndex: 1,
+            explanation: "Nach § 61 Abs. 5 NSchG entscheidet über Ordnungsmaßnahmen die Klassenkonferenz unter Vorsitz der Schulleitung. Nach § 61 Abs. 6 NSchG muss dem Schüler und den Erziehungsberechtigten zwingend in der Sitzung der Konferenz Gelegenheit zur Äußerung gegeben werden; der Schüler darf sich dabei von einer Lehrkraft oder einem Mitschüler seines Vertrauens unterstützen lassen.",
+            lawRef: "Rechtsgrundlage: § 61 Abs. 4, 5 und 6 NSchG"
+        },
+        {
+            id: 4,
+            topic: "Schulvorstand & Schulträger (§ 38 c)",
+            title: "Beteiligung des Schulträgers im Schulvorstand",
+            scenario: "Auf der Tagesordnung Ihres Schulvorstands stehen die Verabschiedung des Haushaltsmittelplans (§ 38 a Abs. 3 Nr. 2) sowie ein Antrag an die Schulbehörde auf Einrichtung eines offenen Ganztagsschulzugs (§ 38 a Abs. 3 Nr. 4). Der Vertreter der Gemeinde (Schulträger) möchte einen eigenen Änderungsantrag zum Ganztagskonzept stellen und anschließend mit abstimmen.",
+            question: "Welche Rechte hat der Vertreter des Schulträgers in der Sitzung des Schulvorstands?",
+            options: [
+                "Er hat weder Rede- noch Antragsrecht und darf nur als stiller Zuhörer teilnehmen.",
+                "Er hat Rede- und Antragsrecht, darf aber nicht an den Abstimmungen teilnehmen. Zudem erfordert ein Ganztagsantrag der Schule das Einvernehmen mit dem Schulträger (§ 23 Abs. 6).",
+                "Er ist voll stimmberechtigtes Mitglied des Schulvorstands, sobald finanzielle Belange des Schulträgers berührt sind.",
+                "Er darf nur dann teilnehmen, wenn der Schulvorstand ihn zuvor gemäß § 38 b Abs. 8 als beratendes Mitglied berufen hat."
+            ],
+            correctIndex: 1,
+            explanation: "Gemäß § 38 c Abs. 1 NSchG wird der Schulträger zu allen Sitzungen des Schulvorstandes eingeladen und erhält alle Unterlagen. Seine Vertretung hat Rede- und Antragsrecht, nimmt aber nicht an den Abstimmungen teil. Unabhängig davon kann ein Antrag der Schule auf Genehmigung einer Ganztagsschule nach § 23 Abs. 6 Satz 2 NSchG nur im Einvernehmen mit dem Schulträger gestellt werden.",
+            lawRef: "Rechtsgrundlage: § 38 c Abs. 1 und § 23 Abs. 6 Satz 2 NSchG"
+        },
+        {
+            id: 5,
+            topic: "Schulprogramm & Gremienverhältnis (§ 38 a Abs. 4)",
+            title: "Konflikt zwischen Schulvorstand und Gesamtkonferenz beim Schulprogramm",
+            scenario: "Der Schulvorstand hat einen Entwurf zur Fortschreibung des Schulprogramms erarbeitet und der Gesamtkonferenz zur Beschlussfassung vorgelegt. In der Gesamtkonferenz findet ein Änderungsantrag eine Mehrheit, der einen zentralen Entwicklungsschwerpunkt des Schulvorstandsentwurfs streicht.",
+            question: "Darf die Gesamtkonferenz das geänderte Schulprogramm sofort abschließend beschließen?",
+            options: [
+                "Ja, die Gesamtkonferenz ist nach § 34 Abs. 2 Nr. 1 das alleinige Entscheidungsorgan für das Schulprogramm und an Vorschläge des Schulvorstands nicht gebunden.",
+                "Nein, will die Gesamtkonferenz vom Entwurf des Schulvorstandes für das Schulprogramm abweichen, muss zuvor das Benehmen mit dem Schulvorstand hergestellt werden (§ 38 a Abs. 4 Satz 2).",
+                "Nein, das Schulprogramm wird ausschließlich vom Schulvorstand beschlossen; die Gesamtkonferenz hat nur ein Anhörungsrecht.",
+                "Nur wenn der Schulträger der Änderung zuvor schriftlich zugestimmt hat."
+            ],
+            correctIndex: 1,
+            explanation: "Nach § 34 Abs. 2 Nr. 1 NSchG entscheidet zwar die Gesamtkonferenz über das Schulprogramm, jedoch macht nach § 38 a Abs. 4 NSchG der Schulvorstand den Vorschlag. Will die Gesamtkonferenz von den Entwürfen des Schulvorstandes für das Schulprogramm oder die Schulordnung abweichen, ist zwingend das Benehmen mit dem Schulvorstand herzustellen.",
+            lawRef: "Rechtsgrundlage: § 34 Abs. 2 Nr. 1 und § 38 a Abs. 4 NSchG"
+        },
+        {
+            id: 6,
+            topic: "Elterninformationen bei Volljährigen (§ 55 Abs. 4)",
+            title: "Gefährdung der Versetzung bei 18-jährigem Schüler",
+            scenario: "Ein Schüler Ihrer gymnasialen Oberstufe ist vor zwei Monaten 18 Jahre alt geworden. Seine Leistungen sind im laufenden Halbjahr so stark abgefallen, dass die Versetzung bzw. Zulassung zur Abiturprüfung ernsthaft gefährdet ist. Ein Widerspruch gegen die Unterrichtung seiner Eltern liegt der Schule nicht vor.",
+            question: "Wie gehen Sie hinsichtlich der Unterrichtung der Eltern vor?",
+            options: [
+                "Da der Schüler volljährig ist, verbietet der Datenschutz jegliche Information an die Eltern ohne dessen ausdrückliche schriftliche Einwilligung.",
+                "Die Schule hat die bisherigen Erziehungsberechtigten über die Gefährdung zu unterrichten, da der Schüler das 21. Lebensjahr noch nicht vollendet und der Unterrichtung nicht widersprochen hat.",
+                "Die Informationspflicht der Schule gegenüber den Eltern besteht bis zur Vollendung des 25. Lebensjahres ohne Widerspruchsmöglichkeit.",
+                "Die Eltern dürfen nur bei Ordnungsmaßnahmen informiert werden, nicht aber bei schulischen Leistungsgefährdungen."
+            ],
+            correctIndex: 1,
+            explanation: "Gemäß § 55 Abs. 4 Satz 1 NSchG hat die Schule bei volljährigen Schülerinnen und Schülern, die das 21. Lebensjahr noch nicht vollendet haben, die bisherigen Erziehungsberechtigten über besondere Vorgänge (insbesondere Ordnungsmaßnahmen sowie Gefährdung der Versetzung oder des Abschlusses) zu unterrichten, sofern die Schülerin oder der Schüler nicht widersprochen hat (hierauf ist vor Eintritt der Volljährigkeit hinzuweisen).",
+            lawRef: "Rechtsgrundlage: § 55 Abs. 4 Sätze 1 bis 3 NSchG"
+        },
+        {
+            id: 7,
+            topic: "Religionsunterricht & Werte und Normen (§§ 124, 128)",
+            title: "Abmeldung vom Religionsunterricht durch 14-jährige Schülerin",
+            scenario: "Eine Schülerin der 8. Klasse, die vor zwei Wochen 14 Jahre alt geworden ist, gibt im Sekretariat eine von ihr selbst unterschriebene Erklärung ab, dass sie ab sofort nicht mehr am evangelischen Religionsunterricht teilnehmen möchte. Ihre Eltern rufen am nächsten Tag an und verlangen, dass ihre Tochter weiterhin den Religionsunterricht besucht.",
+            question: "Wie ist die Rechtslage?",
+            options: [
+                "Die Abmeldung ist unwirksam, da bis zur Volljährigkeit allein die Erziehungsberechtigten über die Teilnahme am Religionsunterricht bestimmen.",
+                "Die Abmeldung ist wirksam, da nach Vollendung des 14. Lebensjahres das Bestimmungsrecht der Schülerin selbst zusteht (§ 124 Abs. 2 Satz 2). Sie ist jedoch zur Teilnahme am Unterricht Werte und Normen verpflichtet (§ 128 Abs. 1).",
+                "Die Abmeldung ist nur zum Ende eines Schuljahres zulässig und bedarf der Unterschrift beider Elternteile.",
+                "Die Schülerin darf den Religionsunterricht verlassen und hat stattdessen Freistunden."
+            ],
+            correctIndex: 1,
+            explanation: "Nach § 124 Abs. 2 NSchG steht nach Vollendung des 14. Lebensjahres das Recht zur Bestimmung über die Teilnahme am Religionsunterricht den Schülerinnen und Schülern selbst zu (Religionsmündigkeit). Die Nichtteilnahme ist der Schulleitung schriftlich zu erklären. Wer nicht am Religionsunterricht teilnimmt, ist nach § 128 Abs. 1 NSchG stattdessen zur Teilnahme am Unterricht Werte und Normen verpflichtet, sofern dieser eingerichtet ist.",
+            lawRef: "Rechtsgrundlage: § 124 Abs. 2 und § 128 Abs. 1 NSchG"
+        },
+        {
+            id: 8,
+            topic: "Befangenheit in Gremien (§ 41 Abs. 1)",
+            title: "Lehrkraft als Mutter in der Gesamtkonferenz / Klassenkonferenz",
+            scenario: "Eine an Ihrer Schule unterrichtende Lehrkraft ist zugleich Mutter eines Schülers der Klasse 7b. In der Klassenkonferenz (oder einem Ausschuss) steht eine Entscheidung über eine Ordnungsmaßnahme gegen einen Mitschüler an, der in eine tätliche Auseinandersetzung mit dem Sohn der Lehrkraft verwickelt war.",
+            question: "Was schreibt § 41 NSchG für die Sitzung vor?",
+            options: [
+                "Die Lehrkraft darf an der Beratung teilnehmen, muss sich aber bei der Abstimmung der Stimme enthalten.",
+                "Die Lehrkraft darf bei der Beratung und Beschlussfassung über Angelegenheiten, die sie selbst oder ihre Angehörigen persönlich betreffen, nicht anwesend sein.",
+                "Ein Mitwirkungsverbot gilt nur bei eigenen Zeugnis- und Versetzungsentscheidungen, nicht bei Konflikten mit Mitschülern.",
+                "Die Lehrkraft bleibt anwesend, wenn die Mehrheit der Konferenzmitglieder ihrer Anwesenheit zustimmt."
+            ],
+            correctIndex: 1,
+            explanation: "Nach § 41 Abs. 1 NSchG dürfen Mitglieder von Konferenzen, Bildungsgangs- und Fachgruppen, Ausschüssen und des Schulvorstands bei der Beratung und Beschlussfassung über Angelegenheiten, die sie selbst oder ihre Angehörigen persönlich betreffen, nicht anwesend sein (striktes Anwesenheits- und Mitwirkungsverbot zur Sicherung der Unbefangenheit).",
+            lawRef: "Rechtsgrundlage: § 41 Abs. 1 NSchG"
+        },
+        {
+            id: 9,
+            topic: "Dienstrecht & Unterrichtseinsatz (§ 51 Abs. 1)",
+            title: "Fachfremder Unterrichtseinsatz bei akutem Lehrkräftemangel",
+            scenario: "Wegen eines langfristigen Krankheitsausfalls im Fach Physik möchten Sie einer Lehrkraft mit der Lehrbefähigung für Mathematik und Chemie vier Stunden Physikunterricht in der Mittelstufe übertragen. Die Lehrkraft lehnt dies ab und beruft sich auf ihre eigene pädagogische Verantwortung (§ 50 Abs. 1) und ihre fehlende Fakultas in Physik.",
+            question: "Unter welchen Voraussetzungen können Sie den fachfremden Einsatz anordnen?",
+            options: [
+                "Gar nicht; Lehrkräfte dürfen ausnahmslos nur in den Fächern eingesetzt werden, für die sie die Lehrbefähigung erworben haben.",
+                "Wenn der Einsatz der Lehrkraft nach ihrer Vorbildung oder bisherigen Tätigkeit zugemutet werden kann, für den geordneten Betrieb der Schule erforderlich ist und die Lehrkraft vor der Entscheidung angehört wurde (§ 51 Abs. 1).",
+                "Nur wenn der Schulvorstand dem fachfremden Einsatz mit Zweidrittelmehrheit zustimmt.",
+                "Nur wenn die Landesschulbehörde zuvor eine schriftliche Ausnahmegenehmigung erteilt hat."
+            ],
+            correctIndex: 1,
+            explanation: "Nach § 51 Abs. 1 Sätze 2 und 3 NSchG haben Lehrkräfte über ihre Lehrbefähigung hinaus Unterricht in anderen Fächern und Schulformen zu erteilen, wenn es ihnen nach Vorbildung oder bisheriger Tätigkeit zugemutet werden kann und für den geordneten Betrieb der Schule erforderlich ist. Vor der Entscheidung sind sie zwingend zu hören.",
+            lawRef: "Rechtsgrundlage: § 51 Abs. 1 Sätze 1 bis 3 NSchG"
+        },
+        {
+            id: 10,
+            topic: "Hausrecht & Schulträgerpersonal (§ 111 Abs. 2)",
+            title: "Weisungsbefugnis gegenüber dem Schulhausmeister",
+            scenario: "Der vom kommunalen Schulträger angestellte Hausmeister weigert sich, für eine am Nachmittag stattfindende schulische Elterninformationsveranstaltung die Aula aufzuschließen und die Bestuhlung vorzubereiten, da er nur Anweisungen des Bauamts der Stadt entgegennehme.",
+            question: "Auf welche Rechtsgrundlage stützen Sie Ihre Weisung?",
+            options: [
+                "Sie haben gegenüber kommunalen Bediensteten keinerlei Weisungsrecht und müssen einen Eilantrag beim Bürgermeister stellen.",
+                "Nach § 111 Abs. 2 NSchG übt die Schulleiterin oder der Schulleiter das Hausrecht im Auftrag des Schulträgers aus und ist Vorgesetzte/r der an der Schule beschäftigten Mitarbeiterinnen und Mitarbeiter, die im Dienst des Schulträgers stehen.",
+                "Der Schulvorstand muss per Mehrheitsbeschluss den Hausmeister zur Öffnung der Aula verpflichten.",
+                "Das Weisungsrecht besteht nur für Landesbedienstete (§ 43 Abs. 2), nicht für Personal des Schulträgers."
+            ],
+            correctIndex: 1,
+            explanation: "§ 111 Abs. 2 NSchG regelt ausdrücklich: Die Schulleiterin oder der Schulleiter übt das Hausrecht und die Aufsicht über die Schulanlage im Auftrag des Schulträgers aus und ist Vorgesetzte/r der an der Schule beschäftigten Mitarbeiterinnen und Mitarbeiter, die im Dienst des Schulträgers stehen (z.B. Hausmeister, Schulsekretärinnen).",
+            lawRef: "Rechtsgrundlage: § 111 Abs. 2 Sätze 1 und 2 NSchG"
+        }
+    ];
+
+    // --- DATEN: NORMEN-KOMPENDIUM ---
+    const lawCompendium = [
+        {
+            title: "§ 4 NSchG – Inklusive Schule",
+            keywords: "inklusion behinderung sonderpädagogisch förderschwerpunkt elternwahlrecht",
+            text: "Öffentliche Schulen ermöglichen allen Schülerinnen und Schülern einen barrierefreien und gleichberechtigten Zugang und sind inklusive Schulen. Welche Schulform die Schülerinnen und Schüler besuchen, entscheiden die Erziehungsberechtigten (§ 59 Abs. 1 Satz 1). Förderschwerpunkte: Lernen, emotionale und soziale Entwicklung, Sprache, geistige Entwicklung, körperliche und motorische Entwicklung, Sehen und Hören."
+        },
+        {
+            title: "§ 23 NSchG – Ganztagsschule, Halbtagsschule",
+            keywords: "ganztag offen teilgebunden vollgebunden rhythmisierung antrag schulträger",
+            text: "Allgemein bildende Schulen können mit Genehmigung der Schulbehörde als offene, teilgebundene oder voll gebundene Ganztagsschule geführt werden. Außerunterrichtliche Angebote an mindestens 4 Tagen (Ausnahme 3 Tage). Unterricht und Angebote einschließlich Pausen sollen 8 Zeitstunden je Wochentag nicht überschreiten. Antrag der Schule nur im Einvernehmen mit dem Schulträger."
+        },
+        {
+            title: "§ 31 NSchG – Verarbeitung personenbezogener Daten",
+            keywords: "datenschutz dsgvo daten auskunft einsicht personaldaten",
+            text: "Schulen dürfen personenbezogene Daten der Schülerinnen und Schüler sowie Erziehungsberechtigten verarbeiten, soweit dies zur Erfüllung des Bildungsauftrags, der Fürsorgeaufgaben, zur Erziehung/Förderung oder zur Qualitätsentwicklung erforderlich ist. Auskunfts- und Einsichtsrechte werden für Minderjährige durch die Erziehungsberechtigten ausgeübt."
+        },
+        {
+            title: "§ 32 NSchG – Eigenverantwortung der Schule & Schulprogramm",
+            keywords: "eigenverantwortung schulprogramm budget evaluation qualität",
+            text: "Die Schule ist im Rahmen der staatlichen Verantwortung eigenverantwortlich in Planung, Durchführung und Auswertung des Unterrichts, in der Erziehung sowie in Leitung, Organisation und Verwaltung. Sie gibt sich ein Schulprogramm und überprüft jährlich den Erfolg ihrer Arbeit (§ 32 Abs. 3). Sie bewirtschaftet ein Budget aus Landesmitteln (§ 32 Abs. 4)."
+        },
+        {
+            title: "§ 34 & § 35 NSchG – Gesamtkonferenz und Teilkonferenzen",
+            keywords: "gesamtkonferenz fachkonferenz klassenkonferenz schulordnung zeugnisse versetzung",
+            text: "Die Gesamtkonferenz entscheidet über Schulprogramm, Schulordnung, Geschäfts-/Wahlordnungen sowie Grundsätze für Leistungsbewertung, Klassenarbeiten und Hausaufgaben. Fachkonferenzen entscheiden über Durchführung der Kerncurricula und Einführung von Schulbüchern. Klassenkonferenzen entscheiden über Zeugnisse, Versetzungen, Abschlüsse, Übergänge und Ordnungsmaßnahmen."
+        },
+        {
+            title: "§ 38 a & § 38 b NSchG – Aufgaben und Zusammensetzung des Schulvorstandes",
+            keywords: "schulvorstand stundentafel haushalt besetzungsvorschlag mitglieder vorsitz",
+            text: "Der Schulvorstand gestaltet die Arbeit der Schule mit dem Ziel der Qualitätsentwicklung. Entscheidet u.a. über Haushaltsmittelplan und Entlastung der Schulleitung, Ausgestaltung der Stundentafel, Ganztagsanträge, Schulpartnerschaften, Besetzungsvorschläge für Schulleitung/Beförderungsstellen. Vorsitz führt die Schulleitung; bei Stimmengleichheit gibt ihre Stimme den Ausschlag."
+        },
+        {
+            title: "§ 41 NSchG – Mitwirkungsverbot; Vertraulichkeit",
+            keywords: "befangenheit mitwirkungsverbot angehörige vertraulichkeit verschwiegenheit",
+            text: "Mitglieder von Konferenzen, Ausschüssen und Schulvorstand dürfen bei Beratung und Beschlussfassung über Angelegenheiten, die sie selbst oder ihre Angehörigen persönlich betreffen, nicht anwesend sein. Persönliche Angelegenheiten und Personalangelegenheiten sind vertraulich zu behandeln."
+        },
+        {
+            title: "§ 43 NSchG – Stellung der Schulleiterin und des Schulleiters",
+            keywords: "schulleitung vorgesetzte einspruch eilfall haushalt unterrichtsbesuch",
+            text: "Gesamtverantwortung für Schule und Qualitätssicherung. Vorgesetzte/r aller an der Schule tätigen Personen, besucht und berät Lehrkräfte im Unterricht. Eilkompetenz (§ 43 Abs. 3). Zwingendes Einspruchsrecht innerhalb von 3 Tagen mit aufschiebender Wirkung bei Rechtsverstößen oder Verstoß gegen pädagogische Grundsätze (§ 43 Abs. 5)."
+        },
+        {
+            title: "§ 59 a NSchG – Aufnahmebeschränkungen",
+            keywords: "aufnahmebeschränkung losverfahren kapazität gesamtschule ganztagsschule oberschule",
+            text: "Aufnahme in Ganztagsschulen und Gesamtschulen kann bei Kapazitätsüberschreitung durch Losverfahren beschränkt werden (Abwandlung möglich für Schulbezirk, Geschwisterkinder, repräsentativer Leistungsquerschnitt bei Gesamtschulen). Die Aufnahme in Oberschulen kann NICHT nach § 59 a Abs. 1 beschränkt werden."
+        },
+        {
+            title: "§ 61 NSchG – Erziehungsmittel, Ordnungsmaßnahmen",
+            keywords: "ordnungsmaßnahmen erziehungsmittel ausschluss verweisung anhörung genehmigung",
+            text: "Vorrang pädagogischer Erziehungsmittel. Ordnungsmaßnahmen bei grober Pflichtverletzung (Nr. 1 bis Nr. 6). Entscheidung durch Klassenkonferenz unter Vorsitz der Schulleitung. Zwingende Anhörung von Schüler und Eltern in der Sitzung. Überweisung an andere Schule und Verweisungen bedürfen der Genehmigung der Schulbehörde."
+        },
+        {
+            title: "§ 62 NSchG – Aufsichtspflicht der Schule",
+            keywords: "aufsicht aufsichtspflicht schulgelände haltestelle verlassen",
+            text: "Lehrkräfte beaufsichtigen Schülerinnen und Schüler in der Schule, auf dem Schulgelände, an Haltestellen am Schulgelände und bei Schulveranstaltungen. Im Primarbereich und Sek I erstreckt sich die Aufsicht darauf, dass das Schulgrundstück nicht unbefugt verlassen wird. Geeignete Mitarbeiter, Eltern oder Schüler (mit Elterneinverständnis) können betraut werden."
+        },
+        {
+            title: "§ 111 NSchG – Übertragung von Rechten des Schulträgers auf die Schule",
+            keywords: "hausrecht schulträger budget deckungsfähigkeit hausmeister sekretariat",
+            text: "Schulträger weist Mittel zur eigenen Bewirtschaftung zu (gegenseitig deckungsfähig bei unmittelbar pädagogischen Zwecken). Die Schulleitung übt das Hausrecht und die Aufsicht über die Schulanlage im Auftrag des Schulträgers aus und ist Vorgesetzte der dort beschäftigten Mitarbeiter des Schulträgers."
+        }
+    ];
+
+    // --- STATE & NAVIGATION ---
+    let currentCaseIdx = 0;
+    let userAnswers = {}; // { caseId: selectedOptionIndex }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    // --- LERNBEREICHE FILTER ---
+    document.querySelectorAll('#learnFilters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#learnFilters .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            document.querySelectorAll('#learnGrid .card').forEach(card => {
+                if (filter === 'all' || card.dataset.category === filter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // --- PRAXISFÄLLE LOGIK ---
+    function updateProgressUI() {
+        let correctCount = 0;
+        practiceCases.forEach(c => {
+            if (userAnswers[c.id] === c.correctIndex) correctCount++;
+        });
+        document.getElementById('scoreDisplay').textContent = `${correctCount} / ${practiceCases.length}`;
+    }
+
+    function renderCaseDots() {
+        const dotsContainer = document.getElementById('caseDots');
+        dotsContainer.innerHTML = '';
+        practiceCases.forEach((c, idx) => {
+            const dot = document.createElement('button');
+            dot.className = 'case-dot';
+            dot.textContent = idx + 1;
+            if (idx === currentCaseIdx) dot.classList.add('active');
+            if (userAnswers[c.id] !== undefined) {
+                dot.classList.add(userAnswers[c.id] === c.correctIndex ? 'solved-correct' : 'solved-wrong');
+            }
+            dot.addEventListener('click', () => {
+                currentCaseIdx = idx;
+                renderCase();
+            });
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    function renderCase() {
+        const c = practiceCases[currentCaseIdx];
+        renderCaseDots();
+
+        document.getElementById('caseTag').textContent = `Fall ${currentCaseIdx + 1} von ${practiceCases.length}`;
+        document.getElementById('caseTopic').textContent = c.topic;
+        document.getElementById('caseTitle').textContent = c.title;
+        document.getElementById('caseScenario').textContent = c.scenario;
+        document.getElementById('caseQuestion').textContent = c.question;
+
+        const optionsContainer = document.getElementById('caseOptions');
+        optionsContainer.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const answeredIdx = userAnswers[c.id];
+        const isAnswered = answeredIdx !== undefined;
+
+        c.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.disabled = isAnswered;
+
+            if (isAnswered) {
+                if (idx === c.correctIndex) {
+                    btn.classList.add('correct');
+                } else if (idx === answeredIdx) {
+                    btn.classList.add('wrong');
+                }
+            }
+
+            btn.innerHTML = `
+                <span class="option-letter">${letters[idx]}</span>
+                <span>${optText}</span>
+            `;
+
+            btn.addEventListener('click', () => {
+                userAnswers[c.id] = idx;
+                updateProgressUI();
+                renderCase();
+            });
+
+            optionsContainer.appendChild(btn);
+        });
+
+        const feedbackBox = document.getElementById('caseFeedback');
+        if (isAnswered) {
+            const isCorrect = answeredIdx === c.correctIndex;
+            feedbackBox.className = `feedback-box visible ${isCorrect ? 'success' : 'error'}`;
+            document.getElementById('feedbackTitle').textContent = isCorrect
+                ? '✓ Zutreffende rechtliche Einschätzung!'
+                : '✕ Nicht ganz – achten Sie auf die gesetzlichen Vorgaben:';
+            document.getElementById('feedbackText').textContent = c.explanation;
+            document.getElementById('feedbackLaw').textContent = c.lawRef;
+        } else {
+            feedbackBox.className = 'feedback-box';
+        }
+
+        document.getElementById('prevCaseBtn').disabled = currentCaseIdx === 0;
+        document.getElementById('nextCaseBtn').textContent =
+            currentCaseIdx === practiceCases.length - 1 ? 'Zum ersten Fall ↺' : 'Nächster Fall →';
+    }
+
+    document.getElementById('prevCaseBtn').addEventListener('click', () => {
+        if (currentCaseIdx > 0) {
+            currentCaseIdx--;
+            renderCase();
+        }
+    });
+
+    document.getElementById('nextCaseBtn').addEventListener('click', () => {
+        currentCaseIdx = (currentCaseIdx + 1) % practiceCases.length;
+        renderCase();
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        userAnswers = {};
+        currentCaseIdx = 0;
+        updateProgressUI();
+        renderCase();
+    });
+
+    // --- WERKZEUG 1: GREMIENRECHNER ---
+    function calculateCommittees() {
+        const type = document.getElementById('schoolTypeSelect').value;
+        const count = Math.max(1, parseInt(document.getElementById('teacherCountInput').value) || 1);
+        const resultDiv = document.getElementById('committeeResult');
+
+        // Gesamtkonferenz Eltern/Schüler (§ 36 Abs. 1 Nr. 1 Buchst. h)
+        let gkReps = 4;
+        if (count > 70) gkReps = 18;
+        else if (count >= 51) gkReps = 14;
+        else if (count >= 31) gkReps = 10;
+        else if (count >= 11) gkReps = 6;
+
+        let gkNote = `Je <strong>${gkReps}</strong> stimmberechtigte Vertreter/innen der Erziehungsberechtigten und der Schülerinnen und Schüler (§ 36 Abs. 1 Nr. 1 Buchst. h).`;
+        if (type === 'kolleg') {
+            gkNote = `<strong>${gkReps * 2}</strong> stimmberechtigte Vertreter/innen der Schülerinnen und Schüler (doppelte Anzahl nach § 36 Abs. 1 Satz 2) und <strong>${gkReps}</strong> der Erziehungsberechtigten.`;
+        }
+
+        // Schulvorstand (§ 38 b)
+        let svHtml = '';
+        if (count < 4 && type !== 'bbs') {
+            svHtml = `<strong>Sonderregel (< 4 Lehrkräfte):</strong> Es wird kein eigener Schulvorstand gebildet; die <strong>Gesamtkonferenz</strong> nimmt dessen Aufgaben wahr (§ 38 b Abs. 1 Satz 5).`;
+        } else if (type === 'bbs') {
+            const total = count <= 50 ? 12 : 24;
+            const q = total / 12;
+            svHtml = `
+                <strong>Gesamtgröße Schulvorstand: ${total} Mitglieder (§ 38 b Abs. 1 Nr. ${count <= 50 ? '4' : '5'} & Abs. 4)</strong>
+                <ul class="key-points">
+                    <li><strong>${q * 3}</strong> Schulleitung / Personen mit Leitungsaufgaben (3/12)</li>
+                    <li><strong>${q * 3}</strong> Lehrkräfte und Mitarbeiter/innen nach § 53 Abs. 1 (3/12)</li>
+                    <li><strong>${q * 3}</strong> Vertreter/innen der Schülerinnen und Schüler (3/12)</li>
+                    <li><strong>${q * 1}</strong> Vertreter/in der Erziehungsberechtigten (1/12)</li>
+                    <li><strong>${q * 2}</strong> außerschulische Vertreter/innen beruflicher Bildungseinrichtungen (2/12)</li>
+                </ul>
+            `;
+        } else {
+            let total = 8;
+            if (count > 50) total = 16;
+            else if (count >= 21) total = 12;
+
+            if (type === 'grundschule') {
+                svHtml = `
+                    <strong>Gesamtgröße Schulvorstand (Grundschule): ${total} Mitglieder (§ 38 b Abs. 2)</strong>
+                    <ul class="key-points">
+                        <li><strong>${total / 2}</strong> Lehrkräfte (inkl. Schulleitung als Vorsitz)</li>
+                        <li><strong>${total / 2}</strong> Vertreter/innen der Erziehungsberechtigten (Hälfte der Mitglieder)</li>
+                        <li>Keine Schülervertreter im Schulvorstand der Grundschule.</li>
+                    </ul>
+                `;
+            } else if (type === 'kolleg') {
+                svHtml = `
+                    <strong>Gesamtgröße Schulvorstand (Abendgymnasium/Kolleg): ${total} Mitglieder (§ 38 b Abs. 3)</strong>
+                    <ul class="key-points">
+                        <li><strong>${total / 2}</strong> Lehrkräfte (inkl. Schulleitung als Vorsitz)</li>
+                        <li><strong>${total / 2}</strong> Vertreter/innen der Schülerinnen und Schüler</li>
+                    </ul>
+                `;
+            } else {
+                svHtml = `
+                    <strong>Gesamtgröße Schulvorstand: ${total} Mitglieder (§ 38 b Abs. 1)</strong>
+                    <ul class="key-points">
+                        <li><strong>${total / 2}</strong> Lehrkräfte (inkl. Schulleitung als Vorsitz; Hälfte)</li>
+                        <li><strong>${total / 4}</strong> Vertreter/innen der Erziehungsberechtigten (Viertel)</li>
+                        <li><strong>${total / 4}</strong> Vertreter/innen der Schülerinnen und Schüler (Viertel)</li>
+                    </ul>
+                `;
+            }
+        }
+
+        resultDiv.innerHTML = `
+            <div style="margin-bottom: 0.75rem;">${svHtml}</div>
+            <div style="padding-top: 0.75rem; border-top: 1px solid #93c5fd; font-size: 0.9rem;">
+                <strong>Gesamtkonferenz-Sitze:</strong> ${gkNote}<br>
+                <em>Hinweis: Zusätzlich ist der Schulträger zu allen Schulvorstandssitzungen mit Rede- und Antragsrecht einzuladen (§ 38 c).</em>
+            </div>
+        `;
+    }
+
+    document.getElementById('schoolTypeSelect').addEventListener('change', calculateCommittees);
+    document.getElementById('teacherCountInput').addEventListener('input', calculateCommittees);
+
+    // --- WERKZEUG 2: ORDNUNGSMASSNAHMEN-CHECK ---
+    function checkMeasure() {
+        const m = document.getElementById('measureSelect').value;
+        const status = document.getElementById('studentStatusSelect').value;
+        const res = document.getElementById('measureResult');
+
+        let allowed = true;
+        let warning = '';
+        let threshold = 'Grobe Pflichtverletzung (§ 61 Abs. 2 NSchG).';
+        let approval = 'Entscheidung durch Klassenkonferenz unter Vorsitz der Schulleitung (§ 61 Abs. 5).';
+        let immediateBan = 'Kein gesetzliches Betretungsverbot.';
+
+        if ((m === '5' || m === '6') && status !== 'nicht_pflicht_sek2') {
+            allowed = false;
+            warning = '<strong>UNZULÄSSIG:</strong> Nach § 61 Abs. 4 Satz 2 NSchG darf die Verweisung von einer oder allen Schulen <em>nur im Sekundarbereich II, jedoch nicht bei berufsschulpflichtigen Schülerinnen und Schülern</em> angeordnet werden!';
+        }
+
+        if (['3', '4', '5', '6'].includes(m)) {
+            threshold = '<strong>Erhöhte Eingriffsschwelle (§ 61 Abs. 4 Satz 1):</strong> Ernstliche Gefährdung der Sicherheit von Menschen ODER nachhaltige und schwere Beeinträchtigung des Schulbetriebs erforderlich.';
+            immediateBan = '<strong>Sofortiges Betretungsverbot (§ 61 Abs. 4 Satz 3):</strong> Schulgelände darf während Unterricht/Veranstaltungen nicht betreten werden; Widerspruch und Anfechtungsklage haben <em>keine aufschiebende Wirkung</em>.';
+        }
+
+        if (m === '2') {
+            approval = 'Entscheidung durch Klassenkonferenz (unter Vorsitz SL) + <strong>Zustimmung der Schulleitung</strong> (§ 61 Abs. 7).';
+        } else if (['4', '5', '6'].includes(m)) {
+            approval = 'Entscheidung durch Klassenkonferenz (unter Vorsitz SL) + <strong>Genehmigung der Schulbehörde</strong> (§ 61 Abs. 7).';
+        }
+
+        if (!allowed) {
+            res.innerHTML = `<div style="color: var(--error);">${warning}</div>`;
+        } else {
+            res.innerHTML = `
+                <ul class="key-points">
+                    <li><strong>Voraussetzung:</strong> ${threshold}</li>
+                    <li><strong>Zuständigkeit & Genehmigung:</strong> ${approval}</li>
+                    <li><strong>Verfahren (§ 61 Abs. 6):</strong> Zwingende Anhörung von Schüler/in und Erziehungsberechtigten (bei Volljährigen unter 21 J. Information der Eltern nach § 55 Abs. 4 prüfen) in der Konferenzsitzung; Beistandsrecht beachten.</li>
+                    <li><strong>Wirkung:</strong> ${immediateBan}</li>
+                </ul>
+            `;
+        }
+    }
+
+    document.getElementById('measureSelect').addEventListener('change', checkMeasure);
+    document.getElementById('studentStatusSelect').addEventListener('change', checkMeasure);
+
+    // --- KOMPENDIUM SUCHE ---
+    function renderCompendium(filterText = '') {
+        const container = document.getElementById('lawAccordionList');
+        container.innerHTML = '';
+        const query = filterText.toLowerCase().trim();
+
+        const filtered = lawCompendium.filter(item =>
+            item.title.toLowerCase().includes(query) ||
+            item.keywords.toLowerCase().includes(query) ||
+            item.text.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<p style="color: var(--text-muted); padding: 1rem;">Keine passenden Vorschriften gefunden.</p>';
+            return;
+        }
+
+        filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'accordion-item' + (query.length > 0 ? ' open' : '');
+            div.innerHTML = `
+                <button class="accordion-header">
+                    <span>${item.title}</span>
+                    <span>▼</span>
+                </button>
+                <div class="accordion-body">${item.text}</div>
+            `;
+            div.querySelector('.accordion-header').addEventListener('click', () => {
+                div.classList.toggle('open');
+            });
+            container.appendChild(div);
+        });
+    }
+
+    document.getElementById('lawSearchInput').addEventListener('input', (e) => {
+        renderCompendium(e.target.value);
+    });
+
+    // --- INITIALISIERUNG ---
+    renderCase();
+    calculateCommittees();
+    checkMeasure();
+    renderCompendium();
+</script>
+
+</body>
+</html>
