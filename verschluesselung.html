@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sicherheits-Erklärung: Wie funktioniert Ihr persönlicher Schlüssel?</title>
+    <!-- Tailwind CSS für modernes, barrierearmes & responsives Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter für beste Lesbarkeit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sanfte Übergänge für Karten und Statusänderungen */
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-gentle {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+        /* Versteckt Elemente sanft */
+        .hidden-step {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Benachrichtigungs-Banner (Toast statt alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- Kopfbereich / Hero -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md">
+                    <!-- Schild-Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Datenschutz leicht erklärt</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Das Prinzip von Public Key &amp; Private Key interaktiv erleben</p>
+                </div>
+            </div>
+            <button onclick="resetSimulation()" class="text-sm font-medium text-slate-600 hover:text-brand-600 bg-slate-100 hover:bg-brand-50 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                Neu starten
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+
+        <!-- Einführung & Alltags-Metapher -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+            <div class="max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
+                    In 2 Minuten verstanden
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">
+                    Warum nicht einmal wir Ihre Daten lesen können – und warum das gut für Sie ist!
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                    Stellen Sie sich ein <strong>besonderes Vorhängeschloss</strong> vor, das jeder zudrücken kann – für das aber <strong>nur Sie allein</strong> den passenden goldenen Schlüssel besitzen. Genau so funktioniert unser Sicherheitsverfahren:
+                </p>
+            </div>
+
+            <!-- 2-Spalten-Vergleich: Public Key vs Private Key -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <!-- Public Key Karte -->
+                <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Offenes Vorhängeschloss -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">1. Der Public Key (Öffentlicher Schlüssel)</h3>
+                        <p class="text-sm font-medium text-sky-800 mb-1">Wie ein offenes Vorhängeschloss</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Diesen Teil speichern wir in unserer Datenbank. Damit können wir Ihre Informationen sicher verschließen („zuschließen“). <strong>Aufschließen</strong> kann man das Schloss damit aber nicht!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Private Key Karte -->
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Goldener Schlüssel -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">2. Der Private Key (Privater Schlüssel)</h3>
+                        <p class="text-sm font-medium text-amber-800 mb-1">Wie Ihr einziger goldener Schlüssel</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Diesen Schlüssel laden Sie als Datei auf Ihren Computer oder Ihr Smartphone herunter. <strong>Nur Sie</strong> besitzen ihn. Ohne diese Datei bleibt das Schloss für immer zu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERAKTIVE SIMULATION -->
+        <section id="simulation-area" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Probieren Sie es selbst aus!</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">Klicken Sie sich durch die 4 Schritte, um den Ablauf live zu erleben.</p>
+                </div>
+                <!-- Fortschrittsanzeige -->
+                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl border border-slate-200 shadow-sm self-start sm:self-auto">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Fortschritt:</span>
+                    <div class="flex items-center gap-1.5" id="progress-dots">
+                        <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <span class="w-4 h-0.5 bg-slate-200"></span>
+                        <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center">2</span>
+                        <span class="w-4 h-0.5 bg-slate-200"></span>
+                        <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center">3</span>
+                        <span class="w-4 h-0.5 bg-slate-200"></span>
+                        <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center">4</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visueller Live-Status: Was liegt gerade wo? (Browser vs. Datenbank) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Linke Box: Ihr Gerät (Browser) -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            Ihr Computer / Browser (Nur für Sie sichtbar)
+                        </span>
+                        <span id="status-user-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">Nicht angemeldet</span>
+                    </div>
+                    <div id="user-vault-content" class="min-h-[84px] bg-slate-50 rounded-xl p-3.5 border border-dashed border-slate-300 flex items-center justify-center text-center text-sm text-slate-500">
+                        Hier erscheint gleich Ihr persönlicher Schlüsselbund.
+                    </div>
+                </div>
+
+                <!-- Rechte Box: Unsere Plattform (Datenbank) -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                            Unsere Datenbank (Plattform-Server)
+                        </span>
+                        <span id="status-db-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">Leer</span>
+                    </div>
+                    <div id="db-vault-content" class="min-h-[84px] bg-slate-50 rounded-xl p-3.5 border border-dashed border-slate-300 flex items-center justify-center text-center text-sm text-slate-500">
+                        Noch kein öffentliches Schloss hinterlegt.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aktive Schritt-Karte -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 step-transition">
+                
+                <!-- SCHRITT 1: LOGIN -->
+                <div id="step-1" class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center text-lg">1</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Schritt 1: Anmeldung auf der Plattform</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        Zuerst melden Sie sich wie gewohnt mit Ihrem Benutzernamen und Passwort an. Das Passwort dient nur dazu, Ihr Benutzerkonto zu öffnen – es ist <strong>noch nicht</strong> Ihr Verschlüsselungs-Schlüssel.
+                    </p>
+
+                    <div class="max-w-md bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <div>
+                            <label for="sim-username" class="block text-sm font-semibold text-slate-700 mb-1">Benutzername (Beispiel)</label>
+                            <input type="text" id="sim-username" value="Erika Mustermann" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label for="sim-password" class="block text-sm font-semibold text-slate-700 mb-1">Passwort</label>
+                            <input type="password" id="sim-password" value="••••••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <button onclick="completeStep1()" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Jetzt einloggen</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SCHRITT 2: SCHLÜSSELERZEUGUNG & DOWNLOAD -->
+                <div id="step-2" class="hidden-step space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center text-lg">2</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Schritt 2: Persönliches Schlüsselpaar erzeugen</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        Willkommen, <strong id="display-username">Erika Mustermann</strong>! Jetzt erstellen Sie direkt in Ihrem Browser ein zusammengehöriges Paar: das <strong>öffentliche Schloss (Public Key)</strong> und Ihren <strong>geheimen Schlüssel (Private Key)</strong>.
+                    </p>
+
+                    <!-- Button zum Erzeugen -->
+                    <div id="generate-box">
+                        <button onclick="generateKeyPair()" class="py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-md transition flex items-center gap-2.5 cursor-pointer animate-gentle">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                            <span>Schlüsselpaar jetzt erzeugen</span>
+                        </button>
+                    </div>
+
+                    <!-- Ergebnis nach Erzeugung + Pflicht-Download -->
+                    <div id="download-box" class="hidden-step space-y-5">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <strong>Schlüsselpaar erfolgreich erstellt!</strong><br>
+                                Der <strong>Public Key</strong> (das Schloss) wurde automatisch in unserer Datenbank gespeichert. Ihr <strong>Private Key</strong> befindet sich aktuell nur kurz im Speicher Ihres Browsers.
+                            </div>
+                        </div>
+
+                        <!-- WICHTIGER WARNHINWEIS -->
+                        <div class="p-5 rounded-2xl bg-red-50 border-2 border-red-300 text-red-950 space-y-2">
+                            <div class="flex items-center gap-2 font-bold text-red-700 text-base">
+                                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                <span>Wichtiger Sicherheitshinweis: Wenn weg, dann weg!</span>
+                            </div>
+                            <p class="text-sm leading-relaxed">
+                                Wir speichern <strong>keine Kopie</strong> Ihres Private Keys! Wenn Sie diese Datei verlieren oder löschen, kann <strong>niemand</strong> (auch nicht unser Support) Ihre verschlüsselten Daten wiederherstellen. Es gibt keine „Schlüssel vergessen“-Funktion.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4">
+                            <button id="btn-download-key" onclick="downloadPrivateKey()" class="py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                <span>Private Key herunterladen (mein-schluessel.key)</span>
+                            </button>
+
+                            <button id="btn-to-step-3" onclick="goToStep3()" disabled class="py-3.5 px-6 rounded-xl bg-slate-200 text-slate-400 font-semibold transition flex items-center gap-2 cursor-not-allowed">
+                                <span>Weiter zu Schritt 3</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                        <p id="download-hint" class="text-xs text-slate-500">Bitte laden Sie zuerst Ihren Private Key herunter, bevor Sie fortfahren.</p>
+                    </div>
+                </div>
+
+                <!-- SCHRITT 3: VERSCHLÜSSELUNG DURCH DAS SYSTEM -->
+                <div id="step-3" class="hidden-step space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center text-lg">3</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Schritt 3: Das System verschließt Ihre vertraulichen Daten</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        Später liegen neue vertrauliche Informationen für Sie vor (z. B. ein Bescheid, ein Gehaltsnachweis oder medizinische Werte). Unser System nimmt Ihren hinterlegten <strong>Public Key</strong> und verschließt die Nachricht damit.
+                    </p>
+
+                    <!-- Interaktives Beispiel für vertrauliche Daten -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Vertrauliche Nachricht (Beispiel):</span>
+                            <span id="encryption-status-pill" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                                Noch unverschlüsselt im System
+                            </span>
+                        </div>
+
+                        <!-- Klartext / Geheimtext Box -->
+                        <div id="secret-message-box" class="p-4 rounded-xl bg-white border border-slate-300 text-slate-800 font-medium text-sm sm:text-base transition-all">
+                            „Ihr persönlicher Auszahlungsbetrag beträgt 1.450,00 €. Ihre geheime PIN für die Abholung lautet: 8492.“
+                        </div>
+
+                        <div id="encrypt-action-area">
+                            <button onclick="encryptMessage()" class="py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                <span>Mit Public Key verschließen (Schloss zudrücken)</span>
+                            </button>
+                        </div>
+
+                        <div id="after-encrypt-info" class="hidden-step space-y-4 pt-2">
+                            <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-sm">
+                                <strong>Das Schloss ist zugeschnappt!</strong><br>
+                                In unserer Datenbank liegt jetzt nur noch unleserlicher Zeichensalat. Selbst ein Systemadministrator oder Hacker, der in unsere Datenbank schaut, sieht nur diesen Geheimtext – denn der Public Key kann das Schloss nicht wieder öffnen.
+                            </div>
+                            <button onclick="goToStep4()" class="py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                                <span>Weiter zu Schritt 4: Später wieder öffnen</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCHRITT 4: ENTSCHLÜSSELUNG DURCH DEN NUTZER -->
+                <div id="step-4" class="hidden-step space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center text-lg">4</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Schritt 4: Mit Ihrem Private Key aufschließen</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        Wochen später loggen Sie sich wieder ein und möchten Ihre verschlüsselte Nachricht lesen. Sie wählen Ihre heruntergeladene Schlüsseldatei (<code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800 text-sm">mein-schluessel.key</code>) aus. Die Entschlüsselung passiert <strong>direkt in Ihrem Browser</strong> – Ihr geheimer Schlüssel wird dabei nicht dauerhaft auf unseren Server übertragen!
+                    </p>
+
+                    <!-- Tresor / Paket Anzeige -->
+                    <div id="final-vault-card" class="rounded-2xl border-2 border-slate-300 bg-slate-100 p-6 transition-all duration-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div id="vault-lock-icon" class="w-11 h-11 rounded-xl bg-slate-700 text-white flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 id="vault-title" class="font-bold text-slate-900">Verschlüsselter Tresor</h4>
+                                <p id="vault-subtitle" class="text-xs text-slate-500">Nur mit Ihrem heruntergeladenen Private Key lesbar</p>
+                            </div>
+                        </div>
+
+                        <div id="vault-text-display" class="p-4 rounded-xl bg-white border border-slate-200 font-mono text-xs sm:text-sm text-slate-500 break-all">
+                            U2FsdGVkX1+9xK8mPq2LzR7vN4wT1yB6cJ0hF3gD5sA8kL9mN2pQ4rS6tU8vW0xY2zA4bC6dE8fG0hI2jK4lM6nO8pQ0rS2tU4vW6xY8z==
+                        </div>
+
+                        <!-- Aktion: Private Key anwenden -->
+                        <div id="unlock-controls" class="mt-5 flex flex-wrap items-center gap-3">
+                            <button onclick="decryptWithPrivateKey()" class="py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                                <span>Heruntergeladenen Private Key auswählen &amp; aufschließen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Erfolgs-Zusammenfassung nach Entschlüsselung -->
+                    <div id="final-success-banner" class="hidden-step bg-emerald-50 border border-emerald-200 rounded-2xl p-6 space-y-3">
+                        <h4 class="font-bold text-emerald-900 text-lg flex items-center gap-2">
+                            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Geschafft! Sie haben das Prinzip erlebt.
+                        </h4>
+                        <p class="text-sm text-emerald-800 leading-relaxed">
+                            Ihre Daten waren während der gesamten Speicherung auf unseren Servern vollkommen geschützt. Erst durch Ihr eigenes Zutun mit Ihrer persönlichen Schlüsseldatei wurden sie wieder lesbar.
+                        </p>
+                        <div class="pt-2">
+                            <button onclick="resetSimulation()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer">
+                                Ablauf noch einmal von vorn testen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FAQ & SICHERHEITSHINWEISE -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900">Häufige Fragen &amp; Wichtige Tipps</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">Was Sie im Alltag beachten sollten, damit Ihre Daten immer sicher bleiben.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- FAQ 1 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center shrink-0">?</span>
+                        Wo soll ich meinen Private Key speichern?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Speichern Sie die Datei an einem Ort, den Sie leicht wiederfinden und der regelmäßig gesichert wird – zum Beispiel in Ihrem persönlichen Ordner <strong>„Dokumente“</strong>, in einem geschützten <strong>Passwort-Manager</strong> oder zusätzlich auf einem <strong>USB-Stick</strong> an einem sicheren Ort.
+                    </p>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center shrink-0">?</span>
+                        Was passiert, wenn ich einen neuen Computer kaufe?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Da Ihr Private Key nicht in Ihrem Online-Konto liegt, müssen Sie die Schlüsseldatei einfach von Ihrem alten Gerät (oder Ihrem USB-Stick) auf den neuen Computer kopieren. Danach können Sie sich wie gewohnt anmelden und alles entschlüsseln.
+                    </p>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 text-xs font-bold flex items-center justify-center shrink-0">!</span>
+                        Ich habe meinen Private Key gelöscht – was nun?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Bereits mit dem alten Schloss verschlüsselte Daten können leider <strong>nicht mehr geöffnet</strong> werden. Sie können in Ihrem Konto jedoch ein neues Schlüsselpaar erzeugen, damit zukünftige Nachrichten wieder für Sie verschlüsselt werden können.
+                    </p>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center shrink-0">?</span>
+                        Warum reicht mein normales Passwort nicht aus?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Ein Passwort schützt nur den Zugang zu Ihrem Benutzerkonto. Durch das zusätzliche Schlüsselpaar stellen wir sicher, dass selbst bei einem technischen Angriff auf unsere Datenbank niemand Ihre sensiblen Inhalte im Klartext lesen kann.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400">
+        Interaktive Anschauungshilfe zur asymmetrischen Ende-zu-Ende-Verschlüsselung. Alle Eingaben in dieser Demo dienen ausschließlich der Veranschaulichung.
+    </footer>
+
+    <!-- JAVASCRIPT FÜR DIE INTERAKTIVE SIMULATION -->
+    <script>
+        // Zustand der Simulation verwalten
+        const state = {
+            currentStep: 1,
+            username: 'Erika Mustermann',
+            keyGenerated: false,
+            keyDownloaded: false,
+            messageEncrypted: false,
+            messageDecrypted: false,
+            plainText: '„Ihr persönlicher Auszahlungsbetrag beträgt 1.450,00 €. Ihre geheime PIN für die Abholung lautet: 8492.“',
+            cipherText: 'U2FsdGVkX1+9xK8mPq2LzR7vN4wT1yB6cJ0hF3gD5sA8kL9mN2pQ4rS6tU8vW0xY2zA4bC6dE8fG0hI2jK4lM6nO8pQ0rS2tU4vW6xY8z=='
+        };
+
+        /**
+         * Zeigt eine freundliche Benachrichtigung unten rechts an (ersetzt alert())
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                info: 'bg-slate-900 text-white border-slate-700',
+                success: 'bg-emerald-700 text-white border-emerald-600',
+                warning: 'bg-amber-500 text-slate-950 border-amber-400'
+            };
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            // Einblenden
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // Nach 4 Sekunden ausblenden
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        /**
+         * Aktualisiert die Fortschrittsanzeige (Punkte 1-4)
+         */
+        function updateProgressUI(step) {
+            const dotsContainer = document.getElementById('progress-dots');
+            const items = dotsContainer.children;
+            // Indizes der Kreise: 0, 2, 4, 6; Linien: 1, 3, 5
+            for (let i = 1; i <= 4; i++) {
+                const circle = items[(i - 1) * 2];
+                if (i < step) {
+                    circle.className = 'w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center';
+                    circle.innerHTML = '✓';
+                } else if (i === step) {
+                    circle.className = 'w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center ring-4 ring-brand-100';
+                    circle.innerHTML = i;
+                } else {
+                    circle.className = 'w-7 h-7 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center';
+                    circle.innerHTML = i;
+                }
+            }
+        }
+
+        /**
+         * Wechselt sichtbar zwischen den Schritten 1 bis 4
+         */
+        function showStep(stepNumber) {
+            state.currentStep = stepNumber;
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`step-${i}`);
+                if (i === stepNumber) {
+                    el.classList.remove('hidden-step');
+                } else {
+                    el.classList.add('hidden-step');
+                }
+            }
+            updateProgressUI(stepNumber);
+        }
+
+        /**
+         * Schritt 1 abschließen: Login simulieren
+         */
+        function completeStep1() {
+            const inputName = document.getElementById('sim-username').value.trim();
+            state.username = inputName || 'Erika Mustermann';
+            document.getElementById('display-username').textContent = state.username;
+
+            // Status-Box oben links aktualisieren
+            const userBadge = document.getElementById('status-user-badge');
+            userBadge.textContent = `Angemeldet als ${state.username}`;
+            userBadge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
+
+            document.getElementById('user-vault-content').innerHTML = `
+                <div class="text-slate-700 text-sm">
+                    👋 Hallo <strong>${escapeHtml(state.username)}</strong>! Sie sind eingeloggt. Bereit zur Schlüsselerzeugung.
+                </div>
+            `;
+
+            showToast('Erfolgreich angemeldet!', 'success');
+            showStep(2);
+        }
+
+        /**
+         * Schritt 2a: Schlüsselpaar im Browser erzeugen
+         */
+        function generateKeyPair() {
+            state.keyGenerated = true;
+
+            document.getElementById('generate-box').classList.add('hidden-step');
+            document.getElementById('download-box').classList.remove('hidden-step');
+
+            // Datenbank-Status aktualisieren (Public Key gespeichert)
+            const dbBadge = document.getElementById('status-db-badge');
+            dbBadge.textContent = 'Public Key gespeichert';
+            dbBadge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-semibold';
+
+            document.getElementById('db-vault-content').innerHTML = `
+                <div class="flex items-center gap-3 text-left w-full">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-sky-900">Public Key (Offenes Schloss)</div>
+                        <div class="text-xs text-slate-500">Verknüpft mit Konto: ${escapeHtml(state.username)}</div>
+                    </div>
+                </div>
+            `;
+
+            // Browser-Status aktualisieren (Private Key wartet auf Download)
+            document.getElementById('user-vault-content').innerHTML = `
+                <div class="flex items-center gap-3 text-left w-full">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 animate-pulse">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-amber-800">Private Key erzeugt!</div>
+                        <div class="text-xs text-red-600 font-medium">Bitte jetzt herunterladen &amp; sichern!</div>
+                    </div>
+                </div>
+            `;
+
+            showToast('Schlüsselpaar erzeugt! Bitte Private Key herunterladen.', 'info');
+        }
+
+        /**
+         * Schritt 2b: Echten kleinen Demo-Download auslösen, damit es sich realistisch anfühlt
+         */
+        function downloadPrivateKey() {
+            state.keyDownloaded = true;
+
+            try {
+                // Erstellt eine harmlose Textdatei als anschauliche Demo-Schlüsseldatei
+                const demoKeyContent = [
+                    '-----BEGIN DEMO PRIVATE KEY-----',
+                    `Inhaber: ${state.username}`,
+                    'Hinweis: Dies ist eine anschauliche Beispieldatei aus der interaktiven Erklaerung.',
+                    'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7VJTUt9Us8cKj',
+                    '-----END DEMO PRIVATE KEY-----'
+                ].join('\n');
+
+                const blob = new Blob([demoKeyContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'mein-schluessel.key';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                // Fallback falls Downloads in einer Sandbox blockiert sind
+                console.warn('Download-Simulation im Sandbox-Modus:', e);
+            }
+
+            // UI aktualisieren
+            const dlBtn = document.getElementById('btn-download-key');
+            dlBtn.className = 'py-3.5 px-6 rounded-xl bg-emerald-600 text-white font-bold shadow-sm transition flex items-center gap-2 cursor-pointer';
+            dlBtn.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Datei „mein-schluessel.key“ gespeichert!</span>
+            `;
+
+            const nextBtn = document.getElementById('btn-to-step-3');
+            nextBtn.disabled = false;
+            nextBtn.className = 'py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer';
+
+            document.getElementById('download-hint').textContent = 'Super! Sie haben Ihren Schlüssel gesichert und können jetzt fortfahren.';
+            document.getElementById('download-hint').className = 'text-xs text-emerald-700 font-medium';
+
+            // Browser-Status oben links aktualisieren
+            document.getElementById('user-vault-content').innerHTML = `
+                <div class="flex items-center gap-3 text-left w-full">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-900">mein-schluessel.key</div>
+                        <div class="text-xs text-emerald-700 font-medium">✓ Sicher auf Ihrem Gerät gespeichert</div>
+                    </div>
+                </div>
+            `;
+
+            showToast('Private Key wurde auf Ihrem Gerät gespeichert!', 'success');
+        }
+
+        function goToStep3() {
+            if (!state.keyDownloaded) return;
+            showStep(3);
+        }
+
+        /**
+         * Schritt 3: Nachricht mit Public Key verschlüsseln
+         */
+        function encryptMessage() {
+            state.messageEncrypted = true;
+
+            const pill = document.getElementById('encryption-status-pill');
+            pill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-sky-100 text-sky-900 self-start';
+            pill.innerHTML = `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                Mit Public Key verschlossen (Unlesbar)
+            `;
+
+            const msgBox = document.getElementById('secret-message-box');
+            msgBox.className = 'p-4 rounded-xl bg-slate-900 border border-slate-700 text-sky-300 font-mono text-xs sm:text-sm break-all transition-all';
+            msgBox.textContent = state.cipherText;
+
+            document.getElementById('encrypt-action-area').classList.add('hidden-step');
+            document.getElementById('after-encrypt-info').classList.remove('hidden-step');
+
+            // Datenbank-Status aktualisieren
+            document.getElementById('db-vault-content').innerHTML = `
+                <div class="flex items-center gap-3 text-left w-full">
+                    <div class="w-10 h-10 rounded-xl bg-slate-800 text-sky-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-900">Verschlüsseltes Paket gespeichert</div>
+                        <div class="text-xs text-slate-500">Für Serverbetreiber nicht lesbar</div>
+                    </div>
+                </div>
+            `;
+
+            showToast('Nachricht sicher mit dem Public Key verschlossen!', 'info');
+        }
+
+        function goToStep4() {
+            showStep(4);
+        }
+
+        /**
+         * Schritt 4: Mit dem Private Key wieder entschlüsseln
+         */
+        function decryptWithPrivateKey() {
+            state.messageDecrypted = true;
+
+            const vaultCard = document.getElementById('final-vault-card');
+            vaultCard.className = 'rounded-2xl border-2 border-emerald-400 bg-emerald-50/60 p-6 transition-all duration-500';
+
+            const lockIcon = document.getElementById('vault-lock-icon');
+            lockIcon.className = 'w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center';
+            lockIcon.innerHTML = `
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+            `;
+
+            document.getElementById('vault-title').textContent = 'Tresor erfolgreich aufgeschlossen!';
+            document.getElementById('vault-subtitle').textContent = 'Entschlüsselt in Ihrem Browser mit mein-schluessel.key';
+            document.getElementById('vault-subtitle').className = 'text-xs text-emerald-700 font-medium';
+
+            const textDisplay = document.getElementById('vault-text-display');
+            textDisplay.className = 'p-4 rounded-xl bg-white border border-emerald-200 font-sans text-sm sm:text-base font-semibold text-slate-900 shadow-sm';
+            textDisplay.textContent = state.plainText;
+
+            document.getElementById('unlock-controls').classList.add('hidden-step');
+            document.getElementById('final-success-banner').classList.remove('hidden-step');
+
+            // Fortschritt auf 100% (alle 4 Punkte grün)
+            updateProgressUI(5);
+            showToast('Erfolgreich mit Ihrem Private Key entschlüsselt!', 'success');
+        }
+
+        /**
+         * Setzt die gesamte Simulation auf Anfang zurück
+         */
+        function resetSimulation() {
+            state.currentStep = 1;
+            state.keyGenerated = false;
+            state.keyDownloaded = false;
+            state.messageEncrypted = false;
+            state.messageDecrypted = false;
+
+            // Status-Boxen oben zurücksetzen
+            const userBadge = document.getElementById('status-user-badge');
+            userBadge.textContent = 'Nicht angemeldet';
+            userBadge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium';
+            document.getElementById('user-vault-content').innerHTML = 'Hier erscheint gleich Ihr persönlicher Schlüsselbund.';
+
+            const dbBadge = document.getElementById('status-db-badge');
+            dbBadge.textContent = 'Leer';
+            dbBadge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium';
+            document.getElementById('db-vault-content').innerHTML = 'Noch kein öffentliches Schloss hinterlegt.';
+
+            // Schritt 2 zurücksetzen
+            document.getElementById('generate-box').classList.remove('hidden-step');
+            document.getElementById('download-box').classList.add('hidden-step');
+            const dlBtn = document.getElementById('btn-download-key');
+            dlBtn.className = 'py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shadow-md transition flex items-center gap-2 cursor-pointer';
+            dlBtn.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Private Key herunterladen (mein-schluessel.key)</span>
+            `;
+            const nextBtn = document.getElementById('btn-to-step-3');
+            nextBtn.disabled = true;
+            nextBtn.className = 'py-3.5 px-6 rounded-xl bg-slate-200 text-slate-400 font-semibold transition flex items-center gap-2 cursor-not-allowed';
+            document.getElementById('download-hint').textContent = 'Bitte laden Sie zuerst Ihren Private Key herunter, bevor Sie fortfahren.';
+            document.getElementById('download-hint').className = 'text-xs text-slate-500';
+
+            // Schritt 3 zurücksetzen
+            const pill = document.getElementById('encryption-status-pill');
+            pill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start';
+            pill.innerHTML = `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                Noch unverschlüsselt im System
+            `;
+            const msgBox = document.getElementById('secret-message-box');
+            msgBox.className = 'p-4 rounded-xl bg-white border border-slate-300 text-slate-800 font-medium text-sm sm:text-base transition-all';
+            msgBox.textContent = state.plainText;
+            document.getElementById('encrypt-action-area').classList.remove('hidden-step');
+            document.getElementById('after-encrypt-info').classList.add('hidden-step');
+
+            // Schritt 4 zurücksetzen
+            const vaultCard = document.getElementById('final-vault-card');
+            vaultCard.className = 'rounded-2xl border-2 border-slate-300 bg-slate-100 p-6 transition-all duration-500';
+            const lockIcon = document.getElementById('vault-lock-icon');
+            lockIcon.className = 'w-11 h-11 rounded-xl bg-slate-700 text-white flex items-center justify-center';
+            lockIcon.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>`;
+            document.getElementById('vault-title').textContent = 'Verschlüsselter Tresor';
+            document.getElementById('vault-subtitle').textContent = 'Nur mit Ihrem heruntergeladenen Private Key lesbar';
+            document.getElementById('vault-subtitle').className = 'text-xs text-slate-500';
+            const textDisplay = document.getElementById('vault-text-display');
+            textDisplay.className = 'p-4 rounded-xl bg-white border border-slate-200 font-mono text-xs sm:text-sm text-slate-500 break-all';
+            textDisplay.textContent = state.cipherText;
+            document.getElementById('unlock-controls').classList.remove('hidden-step');
+            document.getElementById('final-success-banner').classList.add('hidden-step');
+
+            showStep(1);
+            showToast('Simulation zurückgesetzt.', 'info');
+        }
+
+        /**
+         * Hilfsfunktion zum sicheren Escapen von Benutzereingaben
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
