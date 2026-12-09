@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunstarbeit-Trainer: Farblehre & Kontraste</title>
+    <!-- Tailwind CSS für modernes, responsives Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter & Fredoka für freundliche Überschriften -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Benutzerdefinierte Styles für 3D-Karteikarten, Pastos-Struktur und Buntstift-Schraffur */
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* 3D Flip-Card Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Farbkreis SVG Übergänge */
+        .color-segment {
+            cursor: pointer;
+            transition: opacity 0.25s ease, transform 0.25s ease, stroke-width 0.2s ease;
+        }
+        .color-segment:hover {
+            opacity: 0.9;
+        }
+        .grayscale-mode {
+            filter: grayscale(100%) contrast(115%);
+        }
+
+        /* Gestreifter Untergrund für das Farbauftrags-Labor */
+        .striped-canvas {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #e2e8f0,
+                #e2e8f0 10px,
+                #94a3b8 10px,
+                #94a3b8 20px
+            );
+        }
+
+        /* Pastoser Relief-Effekt (dicke Pinselspuren) */
+        .pastos-texture {
+            background-color: #2563eb;
+            background-image: 
+                radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.35) 0%, transparent 50%),
+                repeating-radial-gradient(circle at 0 0, transparent 0, #2563eb 12px),
+                repeating-linear-gradient(15deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 4px, rgba(15, 23, 42, 0.35) 4px, rgba(15, 23, 42, 0.35) 9px);
+            box-shadow: inset 0 3px 6px rgba(255,255,255,0.4), inset 0 -4px 8px rgba(0,0,0,0.4), 0 6px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Buntstift Schraffur-Muster */
+        .pencil-hatch {
+            background-image: repeating-linear-gradient(
+                -55deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.45) 2px,
+                rgba(255, 255, 255, 0.45) 3.5px
+            );
+        }
+
+        /* Custom Scrollbar für Tabs auf kleinen Bildschirmen */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Fortschrittsanzeige -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm shadow-inner">
+                        <!-- Paletten-Icon (Inline SVG) -->
+                        <svg class="w-8 h-8 text-yellow-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide">
+                            Fit für die Kunstarbeit!
+                        </h1>
+                        <p class="text-indigo-100 text-xs sm:text-sm">
+                            Dein interaktiver Trainer zu Farben, Kontrasten & Farbaufträgen
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fortschrittsbalken -->
+                <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-2.5 flex items-center gap-3 border border-white/20">
+                    <div class="flex-1 min-w-[140px]">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>Lernplan-Fortschritt</span>
+                            <span id="progress-text">0 / 6 erledigt</span>
+                        </div>
+                        <div class="w-full bg-black/25 rounded-full h-2.5 overflow-hidden">
+                            <div id="progress-bar" class="bg-yellow-300 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <span id="progress-emoji" class="text-2xl" title="Dein Status">🎨</span>
+                </div>
+            </div>
+
+            <!-- Navigations-Tabs -->
+            <nav class="flex gap-2 mt-4 overflow-x-auto no-scrollbar pb-1" aria-label="Lernbereiche">
+                <button onclick="switchTab('lernplan')" id="tab-lernplan" class="tab-btn active-tab flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigo-700 shadow-md">
+                    <span>📋</span> 1. Mein Lernplan
+                </button>
+                <button onclick="switchTab('farbkreis')" id="tab-farbkreis" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white/15 text-white hover:bg-white/25">
+                    <span>🎡</span> 2. Itten-Farbkreis
+                </button>
+                <button onclick="switchTab('labor')" id="tab-labor" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white/15 text-white hover:bg-white/25">
+                    <span>🖌️</span> 3. Farbaufträge & Praxis
+                </button>
+                <button onclick="switchTab('karten')" id="tab-karten" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white/15 text-white hover:bg-white/25">
+                    <span>🗂️</span> 4. Lernkarten
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white/15 text-white hover:bg-white/25">
+                    <span>🏆</span> 5. Test-Quiz
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hauptbereich -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: MEIN LERNPLAN (Alle Punkte vom Lernzettel)         -->
+        <!-- ========================================================= -->
+        <section id="view-lernplan" class="tab-view space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider mb-1">
+                            Lernzettel-Checkliste
+                        </span>
+                        <h2 class="font-display text-2xl font-bold text-slate-800">
+                            Was ich für die Kunstarbeit wissen und können muss
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            Klicke auf einen Punkt, um die Erklärung zu lesen, und hake ihn ab, wenn du ihn sicher kannst!
+                        </p>
+                    </div>
+                    <button onclick="resetChecklist()" class="self-start sm:self-center text-xs font-medium text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-2 rounded-xl transition">
+                        Häkchen zurücksetzen
+                    </button>
+                </div>
+
+                <!-- Teil a) Theorie -->
+                <h3 class="font-display text-lg font-bold text-indigo-700 mb-3 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm">a)</span>
+                    Theorie-Teil (5 Punkte)
+                </h3>
+
+                <div class="space-y-4 mb-8" id="checklist-theory">
+                    <!-- Punkt 1 -->
+                    <div class="checklist-card border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all bg-slate-50/50" data-id="1">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <input type="checkbox" id="check-1" onchange="toggleCheck(1)" class="mt-1 w-6 h-6 rounded-lg text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600 shrink-0">
+                            <div class="flex-1">
+                                <label for="check-1" class="font-bold text-slate-800 text-base sm:text-lg cursor-pointer block">
+                                    1. Der Farbkreis nach Johannes Itten & alle Fachbegriffe
+                                </label>
+                                <p class="text-xs text-slate-500 mb-3">(vgl. AB „Der Farbkreis nach Johannes Itten“)</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+                                        <div class="font-bold text-amber-600 mb-1 flex items-center gap-1.5">
+                                            <span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span>
+                                            Primärfarben (1. Ordnung)
+                                        </div>
+                                        <p class="text-slate-600 text-xs leading-relaxed">
+                                            Die 3 <strong>Grundfarben</strong>, die man <em>nicht</em> aus anderen Farben mischen kann:
+                                            <br><strong class="text-slate-800">Gelb, Rot, Blau</strong>.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+                                        <div class="font-bold text-emerald-600 mb-1 flex items-center gap-1.5">
+                                            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                                            Sekundärfarben (2. Ordnung)
+                                        </div>
+                                        <p class="text-slate-600 text-xs leading-relaxed">
+                                            Entstehen durch Mischen von je <strong>zwei Primärfarben</strong> (1:1):
+                                            <br><strong class="text-slate-800">Orange</strong> (Gelb+Rot), <strong class="text-slate-800">Violett</strong> (Rot+Blau), <strong class="text-slate-800">Grün</strong> (Gelb+Blau).
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+                                        <div class="font-bold text-purple-600 mb-1 flex items-center gap-1.5">
+                                            <span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span>
+                                            Tertiärfarben (3. Ordnung)
+                                        </div>
+                                        <p class="text-slate-600 text-xs leading-relaxed">
+                                            Mischung aus einer <strong>Primär- und einer benachbarten Sekundärfarbe</strong> (6 Farben):
+                                            <br><strong class="text-slate-800">Gelb-Orange, Rot-Orange, Rot-Violett, Blau-Violett, Blau-Grün, Gelb-Grün</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button onclick="switchTab('farbkreis')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1 bg-indigo-50 px-3 py-1.5 rounded-lg">
+                                        👉 Im interaktiven Farbkreis ausprobieren
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Punkt 2 -->
+                    <div class="checklist-card border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all bg-slate-50/50" data-id="2">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <input type="checkbox" id="check-2" onchange="toggleCheck(2)" class="mt-1 w-6 h-6 rounded-lg text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600 shrink-0">
+                            <div class="flex-1">
+                                <label for="check-2" class="font-bold text-slate-800 text-base sm:text-lg cursor-pointer block">
+                                    2. Die drei Farbaufträge genau erklären
+                                </label>
+                                <p class="text-xs text-slate-500 mb-3">(vgl. Arbeitsblatt „Farbaufträge“)</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                                    <div class="bg-white p-3.5 rounded-xl border border-sky-200">
+                                        <span class="inline-block px-2 py-0.5 bg-sky-100 text-sky-700 rounded text-xs font-bold mb-1">1. Lasierend</span>
+                                        <p class="text-slate-700 text-xs leading-relaxed">
+                                            Die Farbe wird <strong>sehr dünn</strong> (mit viel Wasser) aufgetragen. Sie ist <strong>durchscheinend (transparent)</strong> – das weiße Papier oder darunterliegende Farbschichten schimmern hindurch (z. B. Aquarell-/Wasserfarbe).
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                                        <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-bold mb-1">2. Deckend</span>
+                                        <p class="text-slate-700 text-xs leading-relaxed">
+                                            Die Farbe wird <strong>gleichmäßig und dicht</strong> (wenig Wasser / mit Deckweiß) aufgetragen. Sie <strong>verdeckt den Untergrund komplett</strong>, sodass nichts mehr durchscheint (z. B. Deckfarbe, Gouache, Acryl).
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-xl border border-indigo-200">
+                                        <span class="inline-block px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded text-xs font-bold mb-1">3. Pastos</span>
+                                        <p class="text-slate-700 text-xs leading-relaxed">
+                                            Die Farbe wird <strong>sehr dick und unverdünnt</strong> aufgetragen. Es entsteht eine <strong>spürbare, reliefartige Oberfläche</strong>, in der man Pinselborsten oder Spachtelspuren sieht (z. B. Ölfarbe, dicke Acrylfarbe).
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button onclick="switchTab('labor')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1 bg-indigo-50 px-3 py-1.5 rounded-lg">
+                                        👉 Im Farbauftrags-Labor ansehen
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Punkt 3 -->
+                    <div class="checklist-card border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all bg-slate-50/50" data-id="3">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <input type="checkbox" id="check-3" onchange="toggleCheck(3)" class="mt-1 w-6 h-6 rounded-lg text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600 shrink-0">
+                            <div class="flex-1">
+                                <label for="check-3" class="font-bold text-slate-800 text-base sm:text-lg cursor-pointer block">
+                                    3. Was ein Kontrast im Allgemeinen ist
+                                </label>
+                                <p class="text-xs text-slate-500 mb-2">(vgl. Reader, S. 1)</p>
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                                    Ein <strong>Kontrast</strong> (von lat. <em>contra stare</em> = „gegenüberstehen“) ist ein <strong>starker, deutlich erkennbarer Unterschied oder Gegensatz</strong> zwischen zwei oder mehreren Bildelementen (z. B. bei Farben, Helligkeiten, Größen oder Formen). Kontraste machen ein Bild spannend und heben wichtige Dinge hervor.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Punkt 4 -->
+                    <div class="checklist-card border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all bg-slate-50/50" data-id="4">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <input type="checkbox" id="check-4" onchange="toggleCheck(4)" class="mt-1 w-6 h-6 rounded-lg text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600 shrink-0">
+                            <div class="flex-1">
+                                <label for="check-4" class="font-bold text-slate-800 text-base sm:text-lg cursor-pointer block">
+                                    4. Den Komplementärkontrast genau erklären
+                                </label>
+                                <p class="text-xs text-slate-500 mb-2">(vgl. Reader, S. 3/4)</p>
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-sm text-slate-700 space-y-2">
+                                    <p>
+                                        Ein <strong>Komplementärkontrast</strong> entsteht, wenn zwei Farben kombiniert werden, die sich im 12-teiligen Farbkreis nach Johannes Itten <strong>genau gegenüberliegen</strong>.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 py-1">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-xs font-bold">
+                                            <span class="w-3 h-3 rounded-full bg-yellow-400 border border-slate-300"></span> Gelb ↔ Violett <span class="w-3 h-3 rounded-full bg-purple-700"></span>
+                                        </span>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-xs font-bold">
+                                            <span class="w-3 h-3 rounded-full bg-red-600"></span> Rot ↔ Grün <span class="w-3 h-3 rounded-full bg-green-600"></span>
+                                        </span>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-xs font-bold">
+                                            <span class="w-3 h-3 rounded-full bg-blue-600"></span> Blau ↔ Orange <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-slate-600">
+                                        <strong>Wirkung:</strong> Nebeneinander gesetzt <strong>steigern sie sich gegenseitig zu höchster Leuchtkraft</strong>. Mischt man zwei Komplementärfarben zusammen, löschen sie sich aus und ergeben ein neutrales <strong>Grau-Braun</strong> (weil alle drei Primärfarben darin stecken).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Punkt 5 -->
+                    <div class="checklist-card border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all bg-slate-50/50" data-id="5">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <input type="checkbox" id="check-5" onchange="toggleCheck(5)" class="mt-1 w-6 h-6 rounded-lg text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600 shrink-0">
+                            <div class="flex-1">
+                                <label for="check-5" class="font-bold text-slate-800 text-base sm:text-lg cursor-pointer block">
+                                    5. Den Hell-Dunkel-Kontrast genau erklären
+                                </label>
+                                <p class="text-xs text-slate-500 mb-2">(vgl. Reader, S. 5)</p>
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-sm text-slate-700 space-y-2">
+                                    <p>
+                                        Der <strong>Hell-Dunkel-Kontrast</strong> bezeichnet den <strong>Unterschied zwischen hellen und dunklen Farben bzw. Tonwerten</strong>.
+                                    </p>
+                                    <ul class="list-disc list-inside text-xs text-slate-600 space-y-1">
+                                        <li>Den <strong>stärksten Hell-Dunkel-Kontrast</strong> bilden die unbunten Farben <strong>Weiß und Schwarz</strong> (dazwischen liegen Graustufen).</li>
+                                        <li>Auch reine Buntfarben haben unterschiedliche Eigenhelligkeiten: <strong>Gelb</strong> ist die hellste Buntfarbe, <strong>Violett / Blau-Violett</strong> die dunkelste.</li>
+                                        <li>Man kann jede Farbe durch <strong>Aufhellen mit Weiß</strong> (heller) oder <strong>Abdunkeln mit Schwarz</strong> (dunkler) in ihren Tonwerten verändern.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teil b) Praxis -->
+                <h3 class="font-display text-lg font-bold text-emerald-700 mb-3 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">b)</span>
+                    Praxis-Teil (1 Punkt)
+                </h3>
+
+                <div class="checklist-card border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all bg-emerald-50/40" data-id="6">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <input type="checkbox" id="check-6" onchange="toggleCheck(6)" class="mt-1 w-6 h-6 rounded-lg text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600 shrink-0">
+                        <div class="flex-1">
+                            <label for="check-6" class="font-bold text-slate-800 text-base sm:text-lg cursor-pointer block">
+                                6. Farben mit dem Buntstift von blass bis kräftig sauber und innerhalb einer Form auftragen
+                            </label>
+                            <p class="text-xs text-slate-500 mb-3">(Dies haben wir im Unterricht geübt.)</p>
+                            
+                            <div class="bg-white p-4 rounded-xl border border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-base">✏️</span>
+                                    <div>
+                                        <strong>Stift flach halten & Druck steuern:</strong> Für <em>blasse</em> Töne den Stift weit hinten anfassen und kaum aufdrücken. Für <em>kräftige</em> Töne fester aufdrücken und mehrere Schichten übereinanderlegen.
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-base">📏</span>
+                                    <div>
+                                        <strong>Gleichmäßige Strichrichtung & Rand beachten:</strong> Immer dicht Strich an Strich in eine Richtung schraffieren, damit keine weißen Lücken entstehen und nichts über die Umrisslinie hinausragt.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button onclick="switchTab('labor')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 bg-emerald-100 px-3 py-1.5 rounded-lg">
+                                    👉 Buntstift-Tonwert-Schieberegler testen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: INTERAKTIVER FARBKREIS NACH JOHANNES ITTEN         -->
+        <!-- ========================================================= -->
+        <section id="view-farbkreis" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-800">
+                            Der 12-teilige Farbkreis nach Johannes Itten
+                        </h2>
+                        <p class="text-slate-600 text-sm">
+                            Klicke auf eine beliebige Farbe im Dreieck, Sechseck oder Außenring, um ihre Ordnung, Mischformel und Komplementärfarbe zu entdecken!
+                        </p>
+                    </div>
+
+                    <!-- Modus-Schalter -->
+                    <div class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl self-start">
+                        <button onclick="setWheelMode('normal')" id="mode-normal" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
+                            🎨 Normal & Komplementär
+                        </button>
+                        <button onclick="setWheelMode('grayscale')" id="mode-grayscale" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                            🌓 Hell-Dunkel-Ansicht (Graustufen)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- SVG Farbkreis -->
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                        <div class="relative w-full max-w-[440px] aspect-square">
+                            <svg id="itten-svg" viewBox="0 0 420 420" class="w-full h-full drop-shadow-md transition-all duration-300">
+                                <!-- Hintergrund-Kreis -->
+                                <circle cx="210" cy="210" r="204" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                                
+                                <!-- Dynamisch generierte Segmente kommen hier hinein -->
+                                <g id="wheel-outer-ring"></g>
+                                <g id="wheel-hexagon"></g>
+                                <g id="wheel-triangle"></g>
+                                <!-- Komplementär-Verbindungspfeil -->
+                                <g id="wheel-pointer" class="pointer-events-none"></g>
+                            </svg>
+                        </div>
+                        <p id="grayscale-hint" class="hidden mt-3 text-xs text-center bg-slate-800 text-white px-4 py-2 rounded-xl max-w-md">
+                            <strong>Beobachte genau:</strong> Im Schwarz-Weiß-Modus siehst du den <em>Hell-Dunkel-Kontrast</em> der Farben! <strong>Gelb</strong> erscheint fast weiß (sehr hell), während <strong>Violett</strong> fast schwarz wirkt (sehr dunkel).
+                        </p>
+                    </div>
+
+                    <!-- Info-Karte zur ausgewählten Farbe -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="color-detail-card" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 transition-all">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div id="detail-swatch" class="w-16 h-16 rounded-2xl shadow-inner border-2 border-white shrink-0" style="background-color: #FFE600;"></div>
+                                <div>
+                                    <span id="detail-order-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-1">
+                                        Primärfarbe (1. Ordnung)
+                                    </span>
+                                    <h3 id="detail-name" class="font-display text-2xl font-bold text-slate-800">
+                                        Gelb
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Entstehung / Mischung</div>
+                                    <div id="detail-mix" class="font-semibold text-slate-800">
+                                        Grundfarbe – lässt sich nicht aus anderen Farben mischen.
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Komplementärfarbe (gegenüber)</div>
+                                    <div class="flex items-center justify-between gap-2 mt-1">
+                                        <div class="flex items-center gap-2.5">
+                                            <span id="comp-swatch" class="w-7 h-7 rounded-lg border border-slate-300 shadow-xs inline-block" style="background-color: #6B21A8;"></span>
+                                            <span id="comp-name" class="font-bold text-slate-800 text-base">Violett</span>
+                                        </div>
+                                        <button id="select-comp-btn" onclick="selectComplement()" class="text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
+                                            Anwählen ↻
+                                        </button>
+                                    </div>
+                                    <p id="comp-desc" class="text-xs text-slate-500 mt-2">
+                                        Gelb (Primärfarbe) und Violett (Mischung aus Rot + Blau) liegen sich genau gegenüber und bilden den stärksten Hell-Dunkel- sowie Komplementärkontrast!
+                                    </p>
+                                </div>
+
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Eigenhelligkeit (Hell-Dunkel-Wert)</div>
+                                    <div id="detail-brightness" class="text-xs text-slate-700 font-medium">
+                                        ☀️ Sehr hell (hellste Buntfarbe im Farbkreis)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aufbau-Legende -->
+                        <div class="bg-indigo-50/70 rounded-2xl p-4 border border-indigo-100 text-xs text-slate-700 space-y-1.5">
+                            <div class="font-bold text-indigo-900">So ist der Itten-Farbkreis aufgebaut:</div>
+                            <p>• <strong>Innen (Dreieck):</strong> Die 3 Primärfarben (Gelb, Rot, Blau).</p>
+                            <p>• <strong>Mitte (3 Dreiecke am Rand):</strong> Die 3 Sekundärfarben (Orange, Violett, Grün).</p>
+                            <p>• <strong>Außen (12er-Ring):</strong> Alle 3 Primär-, 3 Sekundär- und 6 Tertiärfarben in der richtigen Reihenfolge.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: INTERAKTIVES LABOR (Farbaufträge & Buntstift)      -->
+        <!-- ========================================================= -->
+        <section id="view-labor" class="tab-view hidden space-y-6">
+            
+            <!-- Teil 1: Die drei Farbaufträge -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <span class="inline-block px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-bold uppercase tracking-wider mb-1">
+                    Punkt 2 des Lernzettels
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-800 mb-1">
+                    Die drei Farbaufträge im direkten Vergleich
+                </h2>
+                <p class="text-slate-600 text-sm mb-6">
+                    Alle drei Felder zeigen blaue Farbe über demselben <strong>gestreiften Untergrund</strong>. Vergleiche, was mit den Streifen passiert!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 1. Lasierend -->
+                    <div class="border-2 border-sky-200 rounded-2xl overflow-hidden flex flex-col bg-slate-50">
+                        <div class="h-40 striped-canvas relative flex items-center justify-center p-4">
+                            <!-- Durchscheinende blaue Lasur -->
+                            <div class="w-4/5 h-28 rounded-2xl shadow-sm transition-transform hover:scale-105"
+                                 style="background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.48), rgba(29, 78, 216, 0.58)); backdrop-filter: blur(0.5px);">
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-white/90 text-sky-800 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                                Streifen sichtbar!
+                            </span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between bg-white">
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-sky-700 mb-1">1. Lasierend (Lasur)</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                                    Die Farbe ist mit <strong>viel Wasser</strong> verdünnt und wird dünn aufgetragen. Sie ist <strong>durchscheinend (transparent)</strong> – der Untergrund schimmert hindurch.
+                                </p>
+                            </div>
+                            <div class="text-xs bg-sky-50 text-sky-900 p-2.5 rounded-xl font-medium">
+                                <strong>Typische Farben:</strong> Aquarellfarbe, stark verdünnte Wasserfarbe.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Deckend -->
+                    <div class="border-2 border-amber-200 rounded-2xl overflow-hidden flex flex-col bg-slate-50">
+                        <div class="h-40 striped-canvas relative flex items-center justify-center p-4">
+                            <!-- Gleichmäßig deckende blaue Fläche -->
+                            <div class="w-4/5 h-28 rounded-2xl bg-blue-600 shadow-sm transition-transform hover:scale-105">
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-white/90 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                                Komplett verdeckt!
+                            </span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between bg-white">
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-amber-700 mb-1">2. Deckend</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                                    Die Farbe wird <strong>gleichmäßig und dicht</strong> (wenig Wasser oder mit Deckweiß gemischt) vermalt. Sie <strong>deckt den Untergrund vollständig ab</strong>, die Oberfläche bleibt glatt.
+                                </p>
+                            </div>
+                            <div class="text-xs bg-amber-50 text-amber-900 p-2.5 rounded-xl font-medium">
+                                <strong>Typische Farben:</strong> Deckfarben (Tuschkasten), Gouache, Plakatfarbe.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Pastos -->
+                    <div class="border-2 border-indigo-200 rounded-2xl overflow-hidden flex flex-col bg-slate-50">
+                        <div class="h-40 striped-canvas relative flex items-center justify-center p-4">
+                            <!-- Reliefartige pastose Fläche -->
+                            <div class="w-4/5 h-28 rounded-2xl pastos-texture transition-transform hover:scale-105">
+                            </div>
+                            <span class="absolute top-2.5 right-2.5 bg-white/90 text-indigo-800 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                                Dick & reliefartig!
+                            </span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between bg-white">
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-indigo-700 mb-1">3. Pastos</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                                    Die Farbe wird <strong>sehr dick (wie Paste)</strong> mit Pinsel oder Spachtel aufgetragen. Sie deckt komplett und bildet eine <strong>fühlbare Struktur (Relief)</strong> mit Pinselspuren.
+                                </p>
+                            </div>
+                            <div class="text-xs bg-indigo-50 text-indigo-900 p-2.5 rounded-xl font-medium">
+                                <strong>Typische Farben:</strong> Ölfarbe, unverdünnte Acrylfarbe (z. B. wie bei Vincent van Gogh).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teil 2: Praxis-Simulation Buntstift -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold uppercase tracking-wider mb-1">
+                    Praxis-Teil (b)
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-800 mb-1">
+                    Buntstift-Übung: Von blass bis kräftig innerhalb einer Form
+                </h2>
+                <p class="text-slate-600 text-sm mb-6">
+                    Bewege den Schieberegler für den <strong>Aufdrück-Druck</strong> oder wähle eine Stiftfarbe aus, um zu sehen, wie sich der Farbauftrag innerhalb der Form verändert!
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <!-- Steuerungen -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                                1. Stiftfarbe wählen
+                            </label>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button onclick="setPencilColor('#dc2626', 'Rot')" class="w-9 h-9 rounded-full bg-red-600 ring-2 ring-offset-2 ring-red-600 transition transform hover:scale-110" title="Rot"></button>
+                                <button onclick="setPencilColor('#2563eb', 'Blau')" class="w-9 h-9 rounded-full bg-blue-600 hover:ring-2 ring-offset-2 ring-blue-600 transition transform hover:scale-110" title="Blau"></button>
+                                <button onclick="setPencilColor('#16a34a', 'Grün')" class="w-9 h-9 rounded-full bg-green-600 hover:ring-2 ring-offset-2 ring-green-600 transition transform hover:scale-110" title="Grün"></button>
+                                <button onclick="setPencilColor('#7c3aed', 'Violett')" class="w-9 h-9 rounded-full bg-violet-600 hover:ring-2 ring-offset-2 ring-violet-600 transition transform hover:scale-110" title="Violett"></button>
+                                <button onclick="setPencilColor('#ea580c', 'Orange')" class="w-9 h-9 rounded-full bg-orange-600 hover:ring-2 ring-offset-2 ring-orange-600 transition transform hover:scale-110" title="Orange"></button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="pressure-slider" class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    2. Aufdrück-Stärke regulieren
+                                </label>
+                                <span id="pressure-label" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+                                    Mittel (50%)
+                                </span>
+                            </div>
+                            <input id="pressure-slider" type="range" min="10" max="100" value="50" oninput="updatePencilPreview(this.value)"
+                                   class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-1">
+                                <span>Ganz blass (wenig Druck)</span>
+                                <span>Mittel</span>
+                                <span>Sehr kräftig (viel Druck)</span>
+                            </div>
+                        </div>
+
+                        <div id="pencil-tip-box" class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                            💡 <strong>Tipp für diesen Tonwert:</strong> Halte den Buntstift locker in der Mitte und schraffiere gleichmäßig in eine Richtung, ohne über den schwarzen Rand zu malen.
+                        </div>
+                    </div>
+
+                    <!-- Visuelle Form-Vorschau -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200 w-full flex flex-col items-center">
+                            <span class="text-xs font-bold text-slate-400 mb-3">Vorschau: Sauber innerhalb der Form</span>
+                            
+                            <!-- SVG Form mit Schraffur-Füllung -->
+                            <svg viewBox="0 0 260 150" class="w-full max-w-[280px] h-auto">
+                                <defs>
+                                    <!-- Schraffur-Muster -->
+                                    <pattern id="hatchPattern" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                        <line id="hatch-line" x1="0" y1="0" x2="0" y2="6" stroke="#dc2626" stroke-width="2.5" stroke-opacity="0.5" />
+                                    </pattern>
+                                </defs>
+                                <!-- Weißes Papier -->
+                                <polygon points="130,15 235,130 25,130" fill="#ffffff" />
+                                <!-- Grundton -->
+                                <polygon id="triangle-fill" points="130,15 235,130 25,130" fill="#dc2626" fill-opacity="0.45" />
+                                <!-- Buntstift-Strichstruktur -->
+                                <polygon points="130,15 235,130 25,130" fill="url(#hatchPattern)" />
+                                <!-- Saubere Umrisslinie -->
+                                <polygon points="130,15 235,130 25,130" fill="none" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+                            </svg>
+
+                            <!-- Vergleichsstreifen von blass nach kräftig -->
+                            <div class="w-full mt-4">
+                                <div class="text-[11px] font-semibold text-slate-500 mb-1 text-center">So sieht ein sauberer Verlauf von blass bis kräftig aus:</div>
+                                <div id="gradient-bar" class="h-6 w-full rounded-lg border border-slate-300 pencil-hatch" style="background: linear-gradient(90deg, rgba(220,38,38,0.12) 0%, rgba(220,38,38,0.55) 50%, rgba(220,38,38,1) 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: KARTEIKARTEN-TRAINER (Flip-Cards)                  -->
+        <!-- ========================================================= -->
+        <section id="view-karten" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-800">
+                            Lernkarten-Trainer (Alle Fachbegriffe)
+                        </h2>
+                        <p class="text-slate-600 text-sm">
+                            Überlege dir erst selbst die Antwort und klicke dann auf die Karte, um sie umzudrehen!
+                        </p>
+                    </div>
+                    <span id="card-counter" class="px-3.5 py-1.5 bg-indigo-100 text-indigo-800 rounded-xl text-xs font-bold self-start">
+                        Karte 1 von 9
+                    </span>
+                </div>
+
+                <!-- 3D Karteikarte -->
+                <div class="max-w-xl mx-auto my-4">
+                    <div onclick="flipCard()" class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none group">
+                        <div id="flashcard-inner" class="transform-style-3d relative w-full h-full">
+                            
+                            <!-- Vorderseite (Frage/Begriff) -->
+                            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span id="card-category" class="px-3 py-1 bg-white/20 rounded-full text-xs font-bold">
+                                        Farbkreis
+                                    </span>
+                                    <span class="text-xs text-indigo-100 flex items-center gap-1">
+                                        🔄 Klicken zum Umdrehen
+                                    </span>
+                                </div>
+                                <div class="text-center my-auto">
+                                    <div id="card-icon" class="text-4xl mb-3">🎨</div>
+                                    <h3 id="card-front" class="font-display text-2xl sm:text-3xl font-bold leading-snug">
+                                        Primärfarben (Farben 1. Ordnung)
+                                    </h3>
+                                </div>
+                                <div class="text-center text-xs text-indigo-200">
+                                    Kannst du diesen Begriff schon frei erklären?
+                                </div>
+                            </div>
+
+                            <!-- Rückseite (Antwort/Erklärung) -->
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white border-4 border-indigo-500 text-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Erklärung</span>
+                                    <span class="text-xs text-slate-400">🔄 Zurückdrehen</span>
+                                </div>
+                                <div id="card-back" class="my-auto text-sm sm:text-base text-slate-700 leading-relaxed text-center">
+                                    Die drei Grundfarben <strong>Gelb, Rot und Blau</strong>. Sie lassen sich nicht aus anderen Farben mischen, aber aus ihnen kann man alle anderen bunten Farben ermischen.
+                                </div>
+                                <div id="card-example" class="bg-indigo-50 text-indigo-900 text-xs p-2.5 rounded-xl text-center font-medium">
+                                    Merkhilfe: Im Itten-Farbkreis stehen sie im inneren Dreieck.
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Navigation Vor / Zurück -->
+                    <div class="flex items-center justify-between gap-4 mt-6">
+                        <button onclick="prevCard()" class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2">
+                            ← Vorherige Karte
+                        </button>
+                        <button onclick="flipCard()" class="py-3 px-5 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-sm transition">
+                            Umdrehen
+                        </button>
+                        <button onclick="nextCard()" class="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            Nächste Karte →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: TEST-QUIZ                                          -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-800">
+                            Kunstarbeit-Check: Bist du bereit?
+                        </h2>
+                        <p class="text-slate-600 text-sm">
+                            Beantworte die 10 Fragen zu allen Themen deines Lernzettels!
+                        </p>
+                    </div>
+                    <div class="bg-amber-100 text-amber-900 px-4 py-2 rounded-2xl font-bold text-sm">
+                        Punkte: <span id="quiz-score">0</span> / <span id="quiz-total">10</span>
+                    </div>
+                </div>
+
+                <!-- Quiz-Container -->
+                <div id="quiz-area">
+                    <div class="mb-2 flex justify-between text-xs font-bold text-slate-400 uppercase">
+                        <span id="quiz-q-number">Frage 1 von 10</span>
+                        <span id="quiz-topic-tag" class="text-indigo-600">Farbkreis</span>
+                    </div>
+
+                    <!-- Optionale visuelle Farbhilfe für die Frage -->
+                    <div id="quiz-visual" class="hidden mb-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center gap-4"></div>
+
+                    <h3 id="quiz-question" class="font-display text-xl font-bold text-slate-800 mb-5">
+                        Fragetext lädt...
+                    </h3>
+
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Antwort-Buttons werden per JS eingefügt -->
+                    </div>
+
+                    <!-- Feedback-Box nach Antwort -->
+                    <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm leading-relaxed"></div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+                            Nächste Frage →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz-Auswertung am Ende -->
+                <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                    <div id="result-emoji" class="text-6xl">🏆</div>
+                    <h3 id="result-title" class="font-display text-3xl font-bold text-slate-800">
+                        Super gemacht!
+                    </h3>
+                    <p id="result-text" class="text-slate-600 max-w-md mx-auto">
+                        Du hast 9 von 10 Fragen richtig beantwortet!
+                    </p>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 max-w-md mx-auto text-amber-900 font-semibold text-sm">
+                        „Wenn ich das alles kann, wird die Kunstarbeit ein Klacks!“ 😊
+                    </div>
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+                        🔄 Quiz noch einmal spielen
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Motivierender Footer direkt vom Lernzettel -->
+    <footer class="bg-slate-900 text-slate-300 py-6 px-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display text-lg font-bold text-amber-300">
+                    „Wenn ich das alles kann, wird die Kunstarbeit ein Klacks!“ 😊
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">
+                    Viel Erfolg bei deiner Kunstarbeit! Du schaffst das!
+                </p>
+            </div>
+            <div class="text-xs text-slate-500">
+                Dein Fortschritt wird automatisch in diesem Browser gespeichert.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIK                                          -->
+    <!-- ========================================================= -->
+    <script>
+        /* -----------------------------------------------------------
+           1. NAVIGATION & TABS
+        ----------------------------------------------------------- */
+        function switchTab(tabId) {
+            // Alle Ansichten ausblenden
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            // Gewählte Ansicht einblenden
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+
+            // Tab-Buttons stylen
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-md');
+                btn.classList.add('bg-white/15', 'text-white', 'hover:bg-white/25');
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('bg-white/15', 'text-white', 'hover:bg-white/25');
+            activeBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-md');
+        }
+
+        /* -----------------------------------------------------------
+           2. LERNPLAN CHECKLISTE (mit localStorage)
+        ----------------------------------------------------------- */
+        const STORAGE_KEY = 'kunstarbeit_lernplan_v1';
+
+        function loadChecklist() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                for (let i = 1; i <= 6; i++) {
+                    const checkbox = document.getElementById('check-' + i);
+                    const card = document.querySelector(`.checklist-card[data-id="${i}"]`);
+                    if (saved[i]) {
+                        checkbox.checked = true;
+                        card.classList.add('border-emerald-400', 'bg-emerald-50/40');
+                        card.classList.remove('border-slate-200');
+                    } else {
+                        checkbox.checked = false;
+                        card.classList.remove('border-emerald-400', 'bg-emerald-50/40');
+                        card.classList.add('border-slate-200');
+                    }
+                }
+                updateProgressUI(saved);
+            } catch (e) {
+                console.warn('Speicher konnte nicht geladen werden:', e);
+            }
+        }
+
+        function toggleCheck(id) {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            } catch (e) {}
+
+            const isChecked = document.getElementById('check-' + id).checked;
+            saved[id] = isChecked;
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            } catch (e) {}
+
+            loadChecklist();
+        }
+
+        function resetChecklist() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            loadChecklist();
+        }
+
+        function updateProgressUI(saved) {
+            let count = 0;
+            for (let i = 1; i <= 6; i++) {
+                if (saved[i]) count++;
+            }
+            const percent = Math.round((count / 6) * 100);
+            document.getElementById('progress-text').textContent = `${count} / 6 erledigt`;
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            const emojiEl = document.getElementById('progress-emoji');
+            if (count === 0) emojiEl.textContent = '🎨';
+            else if (count < 3) emojiEl.textContent = '✏️';
+            else if (count < 6) emojiEl.textContent = '🚀';
+            else emojiEl.textContent = '🌟';
+        }
+
+        /* -----------------------------------------------------------
+           3. INTERAKTIVER FARBKREIS NACH JOHANNES ITTEN (SVG)
+        ----------------------------------------------------------- */
+        // Die 12 Farben im Uhrzeigersinn (oben = 0 = Gelb)
+        const ITTEN_COLORS = [
+            {
+                id: 0,
+                name: 'Gelb',
+                hex: '#FFE600',
+                order: 1,
+                orderLabel: 'Primärfarbe (1. Ordnung)',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                mix: 'Grundfarbe (1. Ordnung) – lässt sich nicht aus anderen Farben mischen.',
+                compId: 6,
+                compDesc: 'Gelb und Violett liegen sich genau gegenüber. Das ist der stärkste Hell-Dunkel-Kontrast unter den Buntfarben!',
+                brightness: '☀️ Sehr hell (hellste Buntfarbe im gesamten Farbkreis)'
+            },
+            {
+                id: 1,
+                name: 'Gelb-Orange',
+                hex: '#FFAE00',
+                order: 3,
+                orderLabel: 'Tertiärfarbe (3. Ordnung)',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                mix: 'Mischung aus der Primärfarbe Gelb + der Sekundärfarbe Orange.',
+                compId: 7,
+                compDesc: 'Gelb-Orange (warm, hell) und Blau-Violett (kalt, dunkel) bilden einen starken Komplementärkontrast.',
+                brightness: '🌤️ Hell (warmer, leuchtender Ton)'
+            },
+            {
+                id: 2,
+                name: 'Orange',
+                hex: '#FF6B00',
+                order: 2,
+                orderLabel: 'Sekundärfarbe (2. Ordnung)',
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                mix: 'Mischung zu gleichen Teilen aus den Primärfarben Gelb + Rot.',
+                compId: 8,
+                compDesc: 'Orange (sehr warm) und Blau (sehr kalt) liegen sich gegenüber. Sie bringen sich gegenseitig zum Leuchten.',
+                brightness: '🌤️ Mittelhell'
+            },
+            {
+                id: 3,
+                name: 'Rot-Orange',
+                hex: '#FF3300',
+                order: 3,
+                orderLabel: 'Tertiärfarbe (3. Ordnung)',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                mix: 'Mischung aus der Primärfarbe Rot + der Sekundärfarbe Orange.',
+                compId: 9,
+                compDesc: 'Rot-Orange und Blau-Grün stehen sich genau gegenüber und steigern ihre Farbkraft.',
+                brightness: '⛅ Mittlerer Helligkeitswert'
+            },
+            {
+                id: 4,
+                name: 'Rot',
+                hex: '#E11D2E',
+                order: 1,
+                orderLabel: 'Primärfarbe (1. Ordnung)',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                mix: 'Grundfarbe (1. Ordnung) – lässt sich nicht aus anderen Farben mischen.',
+                compId: 10,
+                compDesc: 'Rot (Primärfarbe) und Grün (Mischung aus Gelb + Blau) sind gleich hell und bilden einen leuchtenden Komplementärkontrast.',
+                brightness: '⛅ Mittlerer Helligkeitswert (ähnlich hell wie Grün)'
+            },
+            {
+                id: 5,
+                name: 'Rot-Violett',
+                hex: '#A21CAF',
+                order: 3,
+                orderLabel: 'Tertiärfarbe (3. Ordnung)',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                mix: 'Mischung aus der Primärfarbe Rot + der Sekundärfarbe Violett.',
+                compId: 11,
+                compDesc: 'Rot-Violett und Gelb-Grün liegen sich exakt gegenüber.',
+                brightness: '🌥️ Eher dunkel'
+            },
+            {
+                id: 6,
+                name: 'Violett',
+                hex: '#6B21A8',
+                order: 2,
+                orderLabel: 'Sekundärfarbe (2. Ordnung)',
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                mix: 'Mischung zu gleichen Teilen aus den Primärfarben Rot + Blau.',
+                compId: 0,
+                compDesc: 'Violett (dunkelste Buntfarbe) und Gelb (hellste Buntfarbe) sind Komplementärfarben.',
+                brightness: '🌑 Sehr dunkel (dunkelste Buntfarbe im Farbkreis)'
+            },
+            {
+                id: 7,
+                name: 'Blau-Violett',
+                hex: '#3B28CC',
+                order: 3,
+                orderLabel: 'Tertiärfarbe (3. Ordnung)',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                mix: 'Mischung aus der Primärfarbe Blau + der Sekundärfarbe Violett.',
+                compId: 1,
+                compDesc: 'Blau-Violett und Gelb-Orange liegen sich gegenüber und erzeugen einen starken Kontrast.',
+                brightness: '🌑 Sehr dunkel'
+            },
+            {
+                id: 8,
+                name: 'Blau',
+                hex: '#1D4ED8',
+                order: 1,
+                orderLabel: 'Primärfarbe (1. Ordnung)',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                mix: 'Grundfarbe (1. Ordnung) – lässt sich nicht aus anderen Farben mischen.',
+                compId: 2,
+                compDesc: 'Blau (Primärfarbe) und Orange (Mischung aus Gelb + Rot) sind klassische Komplementärfarben.',
+                brightness: '🌥️ Dunkel'
+            },
+            {
+                id: 9,
+                name: 'Blau-Grün',
+                hex: '#0D9488',
+                order: 3,
+                orderLabel: 'Tertiärfarbe (3. Ordnung)',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                mix: 'Mischung aus der Primärfarbe Blau + der Sekundärfarbe Grün.',
+                compId: 3,
+                compDesc: 'Blau-Grün und Rot-Orange liegen sich exakt gegenüber.',
+                brightness: '⛅ Mittlerer Helligkeitswert'
+            },
+            {
+                id: 10,
+                name: 'Grün',
+                hex: '#16A34A',
+                order: 2,
+                orderLabel: 'Sekundärfarbe (2. Ordnung)',
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                mix: 'Mischung zu gleichen Teilen aus den Primärfarben Gelb + Blau.',
+                compId: 4,
+                compDesc: 'Grün (Mischung aus Gelb + Blau) und Rot (Primärfarbe) liegen sich genau gegenüber.',
+                brightness: '⛅ Mittlerer Helligkeitswert (ähnlich hell wie Rot)'
+            },
+            {
+                id: 11,
+                name: 'Gelb-Grün',
+                hex: '#84CC16',
+                order: 3,
+                orderLabel: 'Tertiärfarbe (3. Ordnung)',
+                badgeClass: 'bg-purple-100 text-purple-800',
+                mix: 'Mischung aus der Primärfarbe Gelb + der Sekundärfarbe Grün.',
+                compId: 5,
+                compDesc: 'Gelb-Grün und Rot-Violett liegen sich gegenüber.',
+                brightness: '🌤️ Hell'
+            }
+        ];
+
+        let selectedColorId = 0;
+
+        // Hilfsfunktion für SVG Polarkoordinaten (0° = oben / 12 Uhr)
+        function polarToCartesian(cx, cy, r, angleInDegrees) {
+            const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+            return {
+                x: cx + (r * Math.cos(angleInRadians)),
+                y: cy + (r * Math.sin(angleInRadians))
+            };
+        }
+
+        // Ringsegment-Pfad erstellen
+        function createDonutSegment(cx, cy, rInner, rOuter, startAngle, endAngle) {
+            const startOuter = polarToCartesian(cx, cy, rOuter, endAngle);
+            const endOuter = polarToCartesian(cx, cy, rOuter, startAngle);
+            const startInner = polarToCartesian(cx, cy, rInner, endAngle);
+            const endInner = polarToCartesian(cx, cy, rInner, startAngle);
+
+            const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+
+            return [
+                "M", startOuter.x, startOuter.y,
+                "A", rOuter, rOuter, 0, largeArcFlag, 0, endOuter.x, endOuter.y,
+                "L", endInner.x, endInner.y,
+                "A", rInner, rInner, 0, largeArcFlag, 1, startInner.x, startInner.y,
+                "Z"
+            ].join(" ");
+        }
+
+        // Farbkreis zeichnen
+        function buildIttenWheel() {
+            const cx = 210, cy = 210;
+            const outerRingGroup = document.getElementById('wheel-outer-ring');
+            const hexGroup = document.getElementById('wheel-hexagon');
+            const triGroup = document.getElementById('wheel-triangle');
+
+            // 1. Äußerer Ring: 12 Segmente (je 30°, zentriert auf 0°, 30°, 60°...)
+            ITTEN_COLORS.forEach((col, idx) => {
+                const centerAngle = idx * 30;
+                const startAngle = centerAngle - 15;
+                const endAngle = centerAngle + 15;
+
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", createDonutSegment(cx, cy, 132, 196, startAngle, endAngle));
+                path.setAttribute("fill", col.hex);
+                path.setAttribute("stroke", "#ffffff");
+                path.setAttribute("stroke-width", "2.5");
+                path.setAttribute("class", "color-segment");
+                path.setAttribute("data-color-id", col.id);
+                path.onclick = () => selectWheelColor(col.id);
+                outerRingGroup.appendChild(path);
+            });
+
+            // 2. Inneres gleichseitiges Dreieck (Primärfarben: Gelb=0°, Rot=120°, Blau=240°)
+            const rTri = 128;
+            const pTop = polarToCartesian(cx, cy, rTri, 0);      // Gelb-Spitze
+            const pRight = polarToCartesian(cx, cy, rTri, 120);  // Rot-Spitze
+            const pLeft = polarToCartesian(cx, cy, rTri, 240);   // Blau-Spitze
+
+            // Mittelpunkte der Dreiecksseiten für das innere Sechseck
+            const mTopRight = { x: (pTop.x + pRight.x) / 2, y: (pTop.y + pRight.y) / 2 };
+            const mBottom = { x: (pRight.x + pLeft.x) / 2, y: (pRight.y + pLeft.y) / 2 };
+            const mTopLeft = { x: (pLeft.x + pTop.x) / 2, y: (pLeft.y + pTop.y) / 2 };
+
+            // Primärfarben-Felder im Dreieck (jeweils vom Zentrum zu zwei Seitenmitten und einer Spitze)
+            const primaryShapes = [
+                { id: 0, points: `${cx},${cy} ${mTopLeft.x},${mTopLeft.y} ${pTop.x},${pTop.y} ${mTopRight.x},${mTopRight.y}`, fill: '#FFE600' }, // Gelb
+                { id: 4, points: `${cx},${cy} ${mTopRight.x},${mTopRight.y} ${pRight.x},${pRight.y} ${mBottom.x},${mBottom.y}`, fill: '#E11D2E' }, // Rot
+                { id: 8, points: `${cx},${cy} ${mBottom.x},${mBottom.y} ${pLeft.x},${pLeft.y} ${mTopLeft.x},${mTopLeft.y}`, fill: '#1D4ED8' }  // Blau
+            ];
+
+            primaryShapes.forEach(shape => {
+                const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+                poly.setAttribute("points", shape.points);
+                poly.setAttribute("fill", shape.fill);
+                poly.setAttribute("stroke", "#ffffff");
+                poly.setAttribute("stroke-width", "2.5");
+                poly.setAttribute("class", "color-segment");
+                poly.onclick = () => selectWheelColor(shape.id);
+                triGroup.appendChild(poly);
+            });
+
+            // 3. Sekundärfarben-Dreiecke außen am Primär-Dreieck (Orange=60°, Violett=180°, Grün=300°)
+            const pOrange = polarToCartesian(cx, cy, rTri, 60);
+            const pViolet = polarToCartesian(cx, cy, rTri, 180);
+            const pGreen = polarToCartesian(cx, cy, rTri, 300);
+
+            const secondaryShapes = [
+                { id: 2, points: `${pTop.x},${pTop.y} ${pOrange.x},${pOrange.y} ${pRight.x},${pRight.y}`, fill: '#FF6B00' },     // Orange
+                { id: 6, points: `${pRight.x},${pRight.y} ${pViolet.x},${pViolet.y} ${pLeft.x},${pLeft.y}`, fill: '#6B21A8' },  // Violett
+                { id: 10, points: `${pLeft.x},${pLeft.y} ${pGreen.x},${pGreen.y} ${pTop.x},${pTop.y}`, fill: '#16A34A' }        // Grün
+            ];
+
+            secondaryShapes.forEach(shape => {
+                const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+                poly.setAttribute("points", shape.points);
+                poly.setAttribute("fill", shape.fill);
+                poly.setAttribute("stroke", "#ffffff");
+                poly.setAttribute("stroke-width", "2.5");
+                poly.setAttribute("class", "color-segment");
+                poly.onclick = () => selectWheelColor(shape.id);
+                hexGroup.appendChild(poly);
+            });
+
+            // Initial Gelb auswählen
+            selectWheelColor(0);
+        }
+
+        function selectWheelColor(id) {
+            selectedColorId = id;
+            const col = ITTEN_COLORS[id];
+            const comp = ITTEN_COLORS[col.compId];
+
+            // Detailkarte aktualisieren
+            document.getElementById('detail-swatch').style.backgroundColor = col.hex;
+            const badge = document.getElementById('detail-order-badge');
+            badge.textContent = col.orderLabel;
+            badge.className = `inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-1 ${col.badgeClass}`;
+
+            document.getElementById('detail-name').textContent = col.name;
+            document.getElementById('detail-mix').textContent = col.mix;
+            document.getElementById('comp-swatch').style.backgroundColor = comp.hex;
+            document.getElementById('comp-name').textContent = comp.name;
+            document.getElementById('comp-desc').textContent = col.compDesc;
+            document.getElementById('detail-brightness').textContent = col.brightness;
+
+            // Visuelle Markierung & Komplementär-Linie im SVG zeichnen
+            const pointerGroup = document.getElementById('wheel-pointer');
+            pointerGroup.innerHTML = '';
+
+            const cx = 210, cy = 210;
+            const posSelected = polarToCartesian(cx, cy, 164, col.id * 30);
+            const posComp = polarToCartesian(cx, cy, 164, comp.id * 30);
+
+            // Gestrichelte Verbindungslinie durch den Mittelpunkt
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", posSelected.x);
+            line.setAttribute("y1", posSelected.y);
+            line.setAttribute("x2", posComp.x);
+            line.setAttribute("y2", posComp.y);
+            line.setAttribute("stroke", "#0f172a");
+            line.setAttribute("stroke-width", "3");
+            line.setAttribute("stroke-dasharray", "6,5");
+            pointerGroup.appendChild(line);
+
+            // Punkt auf gewählter Farbe (groß, weißer Rand)
+            const c1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            c1.setAttribute("cx", posSelected.x);
+            c1.setAttribute("cy", posSelected.y);
+            c1.setAttribute("r", "11");
+            c1.setAttribute("fill", "#ffffff");
+            c1.setAttribute("stroke", "#0f172a");
+            c1.setAttribute("stroke-width", "3.5");
+            pointerGroup.appendChild(c1);
+
+            // Punkt auf Komplementärfarbe
+            const c2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            c2.setAttribute("cx", posComp.x);
+            c2.setAttribute("cy", posComp.y);
+            c2.setAttribute("r", "8");
+            c2.setAttribute("fill", "#0f172a");
+            c2.setAttribute("stroke", "#ffffff");
+            c2.setAttribute("stroke-width", "2.5");
+            pointerGroup.appendChild(c2);
+        }
+
+        function selectComplement() {
+            const current = ITTEN_COLORS[selectedColorId];
+            selectWheelColor(current.compId);
+        }
+
+        function setWheelMode(mode) {
+            const svg = document.getElementById('itten-svg');
+            const hint = document.getElementById('grayscale-hint');
+            const btnNormal = document.getElementById('mode-normal');
+            const btnGray = document.getElementById('mode-grayscale');
+
+            if (mode === 'grayscale') {
+                svg.classList.add('grayscale-mode');
+                hint.classList.remove('hidden');
+                btnGray.classList.add('bg-white', 'text-indigo-700', 'shadow-xs');
+                btnGray.classList.remove('text-slate-600');
+                btnNormal.classList.remove('bg-white', 'text-indigo-700', 'shadow-xs');
+                btnNormal.classList.add('text-slate-600');
+            } else {
+                svg.classList.remove('grayscale-mode');
+                hint.classList.add('hidden');
+                btnNormal.classList.add('bg-white', 'text-indigo-700', 'shadow-xs');
+                btnNormal.classList.remove('text-slate-600');
+                btnGray.classList.remove('bg-white', 'text-indigo-700', 'shadow-xs');
+                btnGray.classList.add('text-slate-600');
+            }
+        }
+
+        /* -----------------------------------------------------------
+           4. BUNTSTIFT-LABOR (Praxis-Simulation)
+        ----------------------------------------------------------- */
+        let currentPencilHex = '#dc2626';
+
+        function setPencilColor(hex, name) {
+            currentPencilHex = hex;
+            const sliderVal = document.getElementById('pressure-slider').value;
+            updatePencilPreview(sliderVal);
+        }
+
+        function updatePencilPreview(val) {
+            const num = parseInt(val, 10);
+            const opacity = (num / 100).toFixed(2);
+
+            // SVG Dreieck-Füllung und Schraffur anpassen
+            const triFill = document.getElementById('triangle-fill');
+            const hatchLine = document.getElementById('hatch-line');
+            triFill.setAttribute('fill', currentPencilHex);
+            triFill.setAttribute('fill-opacity', Math.max(0.08, opacity * 0.85));
+
+            hatchLine.setAttribute('stroke', currentPencilHex);
+            hatchLine.setAttribute('stroke-opacity', Math.min(1, opacity * 1.1));
+            hatchLine.setAttribute('stroke-width', (1.2 + (num / 100) * 2.5).toFixed(1));
+
+            // Verlaufsbalken aktualisieren
+            const r = parseInt(currentPencilHex.slice(1, 3), 16);
+            const g = parseInt(currentPencilHex.slice(3, 5), 16);
+            const b = parseInt(currentPencilHex.slice(5, 7), 16);
+            document.getElementById('gradient-bar').style.background =
+                `linear-gradient(90deg, rgba(${r},${g},${b},0.1) 0%, rgba(${r},${g},${b},0.55) 50%, rgba(${r},${g},${b},1) 100%)`;
+
+            // Text-Feedback & Tipps
+            const label = document.getElementById('pressure-label');
+            const tipBox = document.getElementById('pencil-tip-box');
+
+            if (num <= 33) {
+                label.textContent = `Blass (${num}%)`;
+                tipBox.innerHTML = '🪶 <strong>Blasser Auftrag:</strong> Fasse den Buntstift weit hinten an und lasse ihn fast ohne Gewicht über das Papier gleiten.';
+            } else if (num <= 70) {
+                label.textContent = `Mittel (${num}%)`;
+                tipBox.innerHTML = '✏️ <strong>Mittlerer Auftrag:</strong> Halte den Buntstift locker in der Mitte und schraffiere gleichmäßig Strich an Strich in eine Richtung.';
+            } else {
+                label.textContent = `Kräftig (${num}%)`;
+                tipBox.innerHTML = '💪 <strong>Kräftiger Auftrag:</strong> Drücke fester auf und lege mehrere Lagen dicht übereinander, bis kein weißes Papier mehr durchblitzt – aber vorsichtig am Rand!';
+            }
+        }
+
+        /* -----------------------------------------------------------
+           5. KARTEIKARTEN-TRAINER
+        ----------------------------------------------------------- */
+        const FLASHCARDS = [
+            {
+                category: 'Farbkreis nach Itten',
+                icon: '🔺',
+                front: 'Primärfarben (Farben 1. Ordnung)',
+                back: 'Die <strong>drei Grundfarben Gelb, Rot und Blau</strong>. Sie lassen sich nicht aus anderen Farben ermischen, aber aus ihnen entstehen alle anderen bunten Farben.',
+                example: 'Im Itten-Farbkreis stehen sie im inneren gleichseitigen Dreieck.'
+            },
+            {
+                category: 'Farbkreis nach Itten',
+                icon: '🔶',
+                front: 'Sekundärfarben (Farben 2. Ordnung)',
+                back: 'Farben, die durch Mischen von <strong>je zwei Primärfarben</strong> (1:1) entstehen: <strong>Orange</strong> (Gelb+Rot), <strong>Violett</strong> (Rot+Blau) und <strong>Grün</strong> (Gelb+Blau).',
+                example: 'Sie liegen direkt an den Seiten des inneren Dreiecks.'
+            },
+            {
+                category: 'Farbkreis nach Itten',
+                icon: '🎡',
+                front: 'Tertiärfarben (Farben 3. Ordnung)',
+                back: 'Die <strong>sechs Mischfarben</strong>, die entstehen, wenn man eine Primärfarbe mit einer benachbarten Sekundärfarbe mischt: <strong>Gelb-Orange, Rot-Orange, Rot-Violett, Blau-Violett, Blau-Grün, Gelb-Grün</strong>.',
+                example: 'Zusammen mit den 3 Primär- und 3 Sekundärfarben ergeben sie den 12-teiligen Farbkreis.'
+            },
+            {
+                category: 'Farbaufträge',
+                icon: '💧',
+                front: 'Lasierender Farbauftrag',
+                back: 'Die Farbe wird <strong>sehr dünn</strong> (mit viel Wasser) aufgetragen und ist <strong>durchscheinend (transparent)</strong>. Das weiße Papier oder untere Farbschichten schimmern hindurch.',
+                example: 'Typisch für Aquarellfarben und stark verdünnte Wasserfarben.'
+            },
+            {
+                category: 'Farbaufträge',
+                icon: '🖌️',
+                front: 'Deckender Farbauftrag',
+                back: 'Die Farbe wird <strong>gleichmäßig und dicht</strong> (wenig Wasser / mit Deckweiß) aufgetragen. Sie <strong>verdeckt den Untergrund komplett</strong>, sodass nichts mehr durchscheint.',
+                example: 'Typisch für Deckfarben aus dem Tuschkasten, Gouache oder Acryl.'
+            },
+            {
+                category: 'Farbaufträge',
+                icon: '🏔️',
+                front: 'Pastos (pastoser Farbauftrag)',
+                back: 'Die Farbe wird <strong>sehr dick und unverdünnt</strong> aufgetragen. Es entsteht eine <strong>spürbare, reliefartige Oberfläche</strong>, in der man Pinselspuren oder Spachtelstriche erkennt.',
+                example: 'Typisch für Ölfarben und dicke Acrylfarben.'
+            },
+            {
+                category: 'Kontraste',
+                icon: '⚡',
+                front: 'Was ist ein Kontrast im Allgemeinen?',
+                back: 'Ein <strong>starker, deutlich sichtbarer Unterschied oder Gegensatz</strong> zwischen zwei oder mehreren Bildelementen (z. B. bei Farben, Helligkeiten, Größen oder Formen).',
+                example: 'Kontraste machen ein Bild lebendig und heben Wichtiges hervor.'
+            },
+            {
+                category: 'Kontraste',
+                icon: '🔄',
+                front: 'Komplementärkontrast',
+                back: 'Der Gegensatz zwischen zwei Farben, die sich im 12-teiligen Farbkreis <strong>genau gegenüberliegen</strong> (z. B. <strong>Gelb–Violett, Rot–Grün, Blau–Orange</strong>). Nebeneinander steigern sie sich zu höchster Leuchtkraft.',
+                example: 'Mischt man zwei Komplementärfarben zusammen, entsteht ein neutrales Grau-Braun.'
+            },
+            {
+                category: 'Kontraste',
+                icon: '🌓',
+                front: 'Hell-Dunkel-Kontrast',
+                back: 'Der <strong>Unterschied zwischen hellen und dunklen Farben bzw. Tonwerten</strong>. Am stärksten ist er zwischen <strong>Weiß und Schwarz</strong>, bei Buntfarben zwischen <strong>Gelb</strong> (sehr hell) und <strong>Violett</strong> (sehr dunkel).',
+                example: 'Man kann Farben durch Weiß aufhellen und durch Schwarz abdunkeln.'
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+
+        function renderCard() {
+            const card = FLASHCARDS[currentCardIndex];
+            const inner = document.getElementById('flashcard-inner');
+            isCardFlipped = false;
+            inner.classList.remove('rotate-y-180');
+
+            document.getElementById('card-counter').textContent = `Karte ${currentCardIndex + 1} von ${FLASHCARDS.length}`;
+            document.getElementById('card-category').textContent = card.category;
+            document.getElementById('card-icon').textContent = card.icon;
+            document.getElementById('card-front').textContent = card.front;
+            document.getElementById('card-back').innerHTML = card.back;
+            document.getElementById('card-example').textContent = card.example;
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            isCardFlipped = !isCardFlipped;
+            if (isCardFlipped) inner.classList.add('rotate-y-180');
+            else inner.classList.remove('rotate-y-180');
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % FLASHCARDS.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+            renderCard();
+        }
+
+        /* -----------------------------------------------------------
+           6. TEST-QUIZ (10 Fragen)
+        ----------------------------------------------------------- */
+        const QUIZ_QUESTIONS = [
+            {
+                topic: 'Farbkreis (1. Ordnung)',
+                question: 'Welche drei Farben sind die Primärfarben (Farben 1. Ordnung) nach Johannes Itten?',
+                options: [
+                    'Gelb, Rot und Blau',
+                    'Orange, Violett und Grün',
+                    'Weiß, Schwarz und Grau',
+                    'Rot, Grün und Gelb'
+                ],
+                correct: 0,
+                explanation: 'Richtig! Gelb, Rot und Blau sind die drei Grundfarben (1. Ordnung), aus denen alle anderen Farben gemischt werden.'
+            },
+            {
+                topic: 'Farbkreis (2. Ordnung)',
+                question: 'Welche Farbe entsteht, wenn man die Primärfarben Gelb und Blau zu gleichen Teilen mischt?',
+                visual: ['#FFE600', '#1D4ED8'],
+                options: [
+                    'Violett',
+                    'Orange',
+                    'Grün',
+                    'Braun'
+                ],
+                correct: 2,
+                explanation: 'Genau! Gelb + Blau ergibt die Sekundärfarbe Grün.'
+            },
+            {
+                topic: 'Farbkreis (3. Ordnung)',
+                question: 'Wie nennt man Farben wie „Gelb-Orange“ oder „Blau-Grün“, die aus einer Primär- und einer Sekundärfarbe gemischt werden?',
+                options: [
+                    'Unbunte Farben',
+                    'Tertiärfarben (Farben 3. Ordnung)',
+                    'Primärfarben (Farben 1. Ordnung)',
+                    'Kontrastfarben'
+                ],
+                correct: 1,
+                explanation: 'Super! Sie heißen Tertiärfarben oder Farben 3. Ordnung.'
+            },
+            {
+                topic: 'Farbaufträge',
+                question: 'Du malst mit viel Wasser, sodass das weiße Papier und darunterliegende Linien noch durch die Farbe hindurchschimmern. Wie heißt dieser Farbauftrag?',
+                options: [
+                    'Deckend',
+                    'Pastos',
+                    'Lasierend',
+                    'Komplementär'
+                ],
+                correct: 2,
+                explanation: 'Richtig! Ein dünner, durchscheinender Farbauftrag heißt „lasierend“ (Lasur).'
+            },
+            {
+                topic: 'Farbaufträge',
+                question: 'Welcher Farbauftrag beschreibt eine sehr dick aufgetragene Farbe, bei der man eine spürbare Struktur (Relief) mit Pinsel- oder Spachtelspuren sieht?',
+                options: [
+                    'Lasierend',
+                    'Pastos',
+                    'Wässrig',
+                    'Transparent'
+                ],
+                correct: 1,
+                explanation: 'Klasse! „Pastos“ (von Paste) bedeutet dick und reliefartig aufgetragen.'
+            },
+            {
+                topic: 'Kontrast allgemein',
+                question: 'Was bedeutet der Begriff „Kontrast“ in der Kunst im Allgemeinen?',
+                options: [
+                    'Dass alle Farben im Bild genau gleich hell sind',
+                    'Dass man nur mit Buntstiften malt',
+                    'Ein starker, deutlicher Unterschied oder Gegensatz zwischen Bildelementen (z. B. Farben, Formen, Größen)',
+                    'Dass zwei Farben miteinander vermischt werden'
+                ],
+                correct: 2,
+                explanation: 'Richtig! Ein Kontrast ist immer ein deutlicher Gegensatz, der Spannung erzeugt.'
+            },
+            {
+                topic: 'Komplementärkontrast',
+                question: 'Welche Farbe liegt im Farbkreis nach Itten genau gegenüber von ROT (Komplementärfarbe zu Rot)?',
+                visual: ['#E11D2E'],
+                options: [
+                    'Orange',
+                    'Grün',
+                    'Violett',
+                    'Gelb'
+                ],
+                correct: 1,
+                explanation: 'Genau! Rot und Grün liegen sich im Farbkreis genau gegenüber und bilden einen Komplementärkontrast.'
+            },
+            {
+                topic: 'Komplementärkontrast',
+                question: 'Was passiert, wenn man zwei Komplementärfarben (z. B. Blau und Orange) auf der Palette miteinander vermischt?',
+                visual: ['#1D4ED8', '#FF6B00'],
+                options: [
+                    'Es entsteht leuchtendes Gelb',
+                    'Sie löschen sich aus und ergeben ein neutrales Grau-Braun',
+                    'Die Farbe wird durchsichtig',
+                    'Es entsteht reines Weiß'
+                ],
+                correct: 1,
+                explanation: 'Richtig! Da in einem Komplementärpaar immer alle drei Primärfarben stecken, entsteht beim Mischen ein neutrales Grau-Braun.'
+            },
+            {
+                topic: 'Hell-Dunkel-Kontrast',
+                question: 'Welches Farbpaar bildet unter den reinen Buntfarben den stärksten Hell-Dunkel-Kontrast?',
+                options: [
+                    'Rot und Grün',
+                    'Gelb und Violett',
+                    'Orange und Rot-Orange',
+                    'Blau und Blau-Grün'
+                ],
+                correct: 1,
+                explanation: 'Perfekt! Gelb ist die hellste Buntfarbe und Violett die dunkelste – zusammen bilden sie den stärksten bunten Hell-Dunkel-Kontrast (und gleichzeitig einen Komplementärkontrast!).'
+            },
+            {
+                topic: 'Praxis (Buntstift)',
+                question: 'Worauf musst du bei der praktischen Aufgabe mit dem Buntstift besonders achten?',
+                options: [
+                    'Immer so fest wie möglich aufdrücken, damit die Mine abbricht',
+                    'Kreuz und quer über den Rand malen',
+                    'Den Druck von blass bis kräftig gleichmäßig steuern und sauber innerhalb der Form bleiben',
+                    'Nur weiße Lücken lassen'
+                ],
+                correct: 2,
+                explanation: 'Ganz genau! Sauberes, gleichmäßiges Schraffieren innerhalb der Umrisslinie und kontrollierter Druck von blass bis kräftig bringen dir volle Punktzahl!'
+            }
+        ];
+
+        let qIndex = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderQuestion() {
+            const q = QUIZ_QUESTIONS[qIndex];
+            qAnswered = false;
+
+            document.getElementById('quiz-q-number').textContent = `Frage ${qIndex + 1} von ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-topic-tag').textContent = q.topic;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-total').textContent = QUIZ_QUESTIONS.length;
+
+            // Visuelle Farbfelder anzeigen, falls vorhanden
+            const visualEl = document.getElementById('quiz-visual');
+            if (q.visual && q.visual.length > 0) {
+                visualEl.classList.remove('hidden');
+                visualEl.innerHTML = q.visual.map((hex, i) => `
+                    <div class="w-12 h-12 rounded-2xl shadow-sm border-2 border-white" style="background-color: ${hex};"></div>
+                    ${i < q.visual.length - 1 ? '<span class="font-bold text-slate-400 text-xl">+</span>' : ''}
+                `).join('');
+            } else {
+                visualEl.classList.add('hidden');
+                visualEl.innerHTML = '';
+            }
+
+            // Antwortmöglichkeiten aufbauen
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 font-medium text-sm sm:text-base transition flex items-center gap-3';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">
+                        ${['A', 'B', 'C', 'D'][idx]}
+                    </span>
+                    <span>${optText}</span>
+                `;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsEl.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIdx, clickedBtn) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const q = QUIZ_QUESTIONS[qIndex];
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+            const feedbackEl = document.getElementById('quiz-feedback');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/50');
+                if (idx === q.correct) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                }
+            });
+
+            if (selectedIdx === q.correct) {
+                qScore++;
+                document.getElementById('quiz-score').textContent = qScore;
+                feedbackEl.className = 'mt-5 p-4 rounded-2xl text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                feedbackEl.innerHTML = `✅ <strong>Richtig!</strong> ${q.explanation}`;
+            } else {
+                clickedBtn.classList.remove('border-slate-200');
+                clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                feedbackEl.className = 'mt-5 p-4 rounded-2xl text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                feedbackEl.innerHTML = `❌ <strong>Nicht ganz!</strong> ${q.explanation}`;
+            }
+
+            feedbackEl.classList.remove('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = qIndex < QUIZ_QUESTIONS.length - 1 ? 'Nächste Frage →' : 'Auswertung anzeigen 🏆';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            qIndex++;
+            if (qIndex < QUIZ_QUESTIONS.length) {
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            const resEl = document.getElementById('quiz-result');
+            resEl.classList.remove('hidden');
+
+            const emoji = document.getElementById('result-emoji');
+            const title = document.getElementById('result-title');
+            const text = document.getElementById('result-text');
+
+            if (qScore >= 9) {
+                emoji.textContent = '🏆';
+                title.textContent = 'Absolute Spitze!';
+            } else if (qScore >= 7) {
+                emoji.textContent = '🌟';
+                title.textContent = 'Sehr gut gemacht!';
+            } else {
+                emoji.textContent = '💪';
+                title.textContent = 'Guter Start – übe noch eine Runde!';
+            }
+
+            text.textContent = `Du hast ${qScore} von ${QUIZ_QUESTIONS.length} Fragen richtig beantwortet.`;
+        }
+
+        function restartQuiz() {
+            qIndex = 0;
+            qScore = 0;
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        /* -----------------------------------------------------------
+           INITIALISIERUNG BEIM LADEN DER SEITE
+        ----------------------------------------------------------- */
+        window.onload = function () {
+            loadChecklist();
+            buildIttenWheel();
+            updatePencilPreview(50);
+            renderCard();
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
