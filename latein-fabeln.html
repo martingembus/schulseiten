@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latein-Trainer: Phaedrus-Fabeln, Stilmittel & Adjektive</title>
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & RÖMISCHES PERGAMENT-DESIGN (100% OFFLINE-FÄHIG)
+           ===================================================================== */
+        :root {
+            --bg-parchment: #f6efe2;
+            --bg-parchment-dark: #ebe0cc;
+            --bg-card: #fffdf9;
+            --bg-card-alt: #f9f3e6;
+            --text-ink: #241c15;
+            --text-muted: #615346;
+            --terracotta: #9e2a2b;
+            --terracotta-dark: #781c1d;
+            --terracotta-light: #fdf0ef;
+            --ink-blue: #1d3557;
+            --ink-blue-light: #eef3f9;
+            --gold: #c68b2c;
+            --gold-light: #fbf3e1;
+            --laurel: #2d6a4f;
+            --laurel-light: #eaf5ef;
+            --border-parchment: #d8c8ae;
+            --shadow-soft: 0 4px 14px rgba(36, 28, 21, 0.08);
+            --shadow-card: 0 8px 24px rgba(36, 28, 21, 0.11);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --font-serif: Georgia, "Times New Roman", Times, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-parchment);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(198, 139, 44, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(158, 42, 43, 0.05) 0%, transparent 45%);
+            color: var(--text-ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =====================================================================
+           HEADER & NAVIGATION
+           ===================================================================== */
+        header {
+            background: linear-gradient(135deg, var(--terracotta-dark) 0%, var(--terracotta) 65%, #b33939 100%);
+            color: #fffaf0;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1rem 1.25rem 0.75rem;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-emblem {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--terracotta-dark);
+            font-family: var(--font-serif);
+            font-weight: bold;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            box-shadow: inset 0 0 6px rgba(198, 139, 44, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.84rem;
+            color: #f4dec0;
+            margin-top: 2px;
+        }
+
+        /* Fortschritts-Box im Header */
+        .progress-pill {
+            background: rgba(255, 250, 240, 0.14);
+            border: 1px solid rgba(255, 250, 240, 0.3);
+            border-radius: 14px;
+            padding: 0.5rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-width: 220px;
+        }
+
+        .progress-info {
+            flex: 1;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #fff6e5;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f3c65f, #ffe299);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .btn-reset-small {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fffaf0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 0.35rem 0.6rem;
+            font-size: 0.74rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-reset-small:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Navigations-Tabs */
+        nav.main-tabs {
+            display: flex;
+            gap: 0.45rem;
+            overflow-x: auto;
+            padding-bottom: 0.35rem;
+            scrollbar-width: none;
+        }
+
+        nav.main-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: rgba(255, 250, 240, 0.13);
+            color: #fff7e8;
+            border: 1px solid rgba(255, 250, 240, 0.22);
+            border-radius: 12px;
+            padding: 0.55rem 0.95rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 250, 240, 0.24);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-parchment);
+            color: var(--terracotta-dark);
+            border-color: var(--gold);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        /* =====================================================================
+           MAIN CONTAINER & ALLGEMEINE KOMPONENTEN
+           ===================================================================== */
+        main {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+            flex: 1;
+        }
+
+        .module-section {
+            display: none;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .module-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .parchment-box {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-parchment);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            border-bottom: 2px solid var(--bg-parchment-dark);
+            padding-bottom: 1rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .roman-badge {
+            display: inline-block;
+            background: var(--gold-light);
+            color: #855814;
+            border: 1px solid #e0be7b;
+            font-family: var(--font-serif);
+            font-weight: bold;
+            font-size: 0.76rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        h2.section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+            color: var(--ink-blue);
+            line-height: 1.25;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Sub-Navigation innerhalb eines Moduls */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: var(--bg-parchment-dark);
+            padding: 0.35rem;
+            border-radius: 14px;
+            width: fit-content;
+        }
+
+        .sub-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 0.48rem 0.95rem;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sub-btn.active {
+            background: var(--bg-card);
+            color: var(--ink-blue);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.62rem 1.15rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: all 0.18s ease;
+            text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--ink-blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #142640;
+            transform: translateY(-1px);
+        }
+
+        .btn-terracotta {
+            background: var(--terracotta);
+            color: #ffffff;
+        }
+
+        .btn-terracotta:hover:not(:disabled) {
+            background: var(--terracotta-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-laurel {
+            background: var(--laurel);
+            color: #ffffff;
+        }
+
+        .btn-laurel:hover:not(:disabled) {
+            background: #21513b;
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-ink);
+            border-color: var(--border-parchment);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: var(--bg-parchment-dark);
+        }
+
+        .latin-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--ink-blue);
+        }
+
+        /* =====================================================================
+           MODUL 1: LERNWORTSCHATZ PHAEDRUS
+           ===================================================================== */
+        .flashcard-stage {
+            max-width: 640px;
+            margin: 1.2rem auto;
+            perspective: 1100px;
+        }
+
+        .flashcard {
+            width: 100%;
+            min-height: 290px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.35, 0.15, 0.25, 1);
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-front {
+            background: linear-gradient(155deg, #fffdf9 0%, #f5ebd9 100%);
+            border: 2px solid var(--gold);
+        }
+
+        .card-back {
+            background: linear-gradient(155deg, #1d3557 0%, #274773 100%);
+            color: #fffaf0;
+            border: 2px solid var(--gold);
+            transform: rotateY(180deg);
+        }
+
+        .card-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .pos-tag {
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .pos-subst { background: #fde8e8; color: #9e2a2b; }
+        .pos-verb { background: #e3eefc; color: #1d3557; }
+        .pos-adj { background: #e6f4ea; color: #2d6a4f; }
+
+        .card-main-word {
+            text-align: center;
+            margin: auto 0;
+        }
+
+        .card-latin-head {
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            color: var(--terracotta-dark);
+        }
+
+        .card-forms {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        .card-meaning {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffe299;
+            margin-bottom: 0.65rem;
+        }
+
+        .card-example-box {
+            background: rgba(255, 255, 255, 0.11);
+            border-left: 3px solid var(--gold);
+            padding: 0.75rem 1rem;
+            border-radius: 0 10px 10px 0;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .card-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-top: 1.1rem;
+        }
+
+        /* Vokabel-Abfrage */
+        .quiz-card-box {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--border-parchment);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 600px) {
+            .option-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            text-align: left;
+            background: var(--bg-card);
+            border: 2px solid var(--border-parchment);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-ink);
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--ink-blue);
+            background: var(--ink-blue-light);
+        }
+
+        .option-btn.correct {
+            border-color: var(--laurel);
+            background: var(--laurel-light);
+            color: #163d2c;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--terracotta);
+            background: var(--terracotta-light);
+            color: var(--terracotta-dark);
+        }
+
+        .feedback-banner {
+            margin-top: 1rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .feedback-banner.show {
+            display: block;
+        }
+
+        .feedback-banner.ok {
+            background: var(--laurel-light);
+            border: 1px solid #95d5b2;
+            color: #1b4332;
+        }
+
+        .feedback-banner.err {
+            background: var(--terracotta-light);
+            border: 1px solid #e5989b;
+            color: var(--terracotta-dark);
+        }
+
+        /* Vokabelliste Tabelle */
+        .vocab-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 210px;
+            padding: 0.6rem 0.9rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-parchment);
+            background: var(--bg-card);
+            font-size: 0.92rem;
+            color: var(--text-ink);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--ink-blue);
+        }
+
+        .vocab-table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-parchment);
+        }
+
+        table.vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--bg-card);
+        }
+
+        table.vocab-table th {
+            background: var(--bg-parchment-dark);
+            color: var(--ink-blue);
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            font-family: var(--font-serif);
+            border-bottom: 2px solid var(--border-parchment);
+        }
+
+        table.vocab-table td {
+            padding: 0.72rem 0.9rem;
+            border-bottom: 1px solid #ede4d3;
+            vertical-align: top;
+        }
+
+        table.vocab-table tr:hover td {
+            background: #fcf8f0;
+        }
+
+        /* =====================================================================
+           MODUL 2: STILMITTEL IN DER DICHTUNG
+           ===================================================================== */
+        .stilmittel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+            gap: 1rem;
+        }
+
+        .stil-card {
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--border-parchment);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stil-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stil-title {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 0.35rem;
+        }
+
+        .stil-desc {
+            font-size: 0.88rem;
+            color: var(--text-ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .stil-example {
+            background: var(--bg-card);
+            border-left: 3px solid var(--ink-blue);
+            padding: 0.6rem 0.8rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .stil-example .lat {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--ink-blue);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .stil-highlight {
+            background: #fde68a;
+            color: #78350f;
+            padding: 0 3px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           MODUL 3: GLIEDERUNG EINER FABEL
+           ===================================================================== */
+        .fable-steps-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-pillar {
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--border-parchment);
+            border-top: 4px solid var(--terracotta);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            color: #fff;
+            font-family: var(--font-serif);
+            font-weight: bold;
+            font-size: 0.82rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .step-pillar h3 {
+            font-family: var(--font-serif);
+            font-size: 1.02rem;
+            color: var(--ink-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .step-pillar p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* Fabel-Zuordnungsspiel */
+        .fable-assign-row {
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--border-parchment);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.15rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .fable-assign-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .fable-text-block {
+            flex: 1;
+        }
+
+        .fable-text-block .lat-line {
+            font-family: var(--font-serif);
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--ink-blue);
+        }
+
+        .fable-text-block .de-line {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .fable-select {
+            padding: 0.6rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border-parchment);
+            background: var(--bg-card);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-ink);
+            min-width: 235px;
+            cursor: pointer;
+        }
+
+        .fable-assign-row.row-correct {
+            border-color: var(--laurel);
+            background: var(--laurel-light);
+        }
+
+        .fable-assign-row.row-wrong {
+            border-color: var(--terracotta);
+            background: var(--terracotta-light);
+        }
+
+        /* =====================================================================
+           MODUL 4: ADJEKTIVE (DEKLINATION, KNG & STEIGERUNG)
+           ===================================================================== */
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grammar-card {
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--border-parchment);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+        }
+
+        .grammar-card h3 {
+            font-family: var(--font-serif);
+            color: var(--terracotta);
+            font-size: 1.08rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-parchment);
+            padding-bottom: 0.35rem;
+        }
+
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+            margin-top: 0.45rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .mini-table th, .mini-table td {
+            border: 1px solid #e5d8c3;
+            padding: 0.4rem 0.55rem;
+            text-align: left;
+        }
+
+        .mini-table th {
+            background: var(--bg-parchment-dark);
+            color: var(--ink-blue);
+        }
+
+        .kng-prompt-box {
+            background: var(--ink-blue-light);
+            border: 2px solid #b8cce4;
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .kng-phrase {
+            font-family: var(--font-serif);
+            font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+            font-weight: 700;
+            color: var(--ink-blue);
+        }
+
+        .kng-blank {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 3px dashed var(--terracotta);
+            color: var(--terracotta);
+            padding: 0 6px;
+        }
+
+        /* =====================================================================
+           MODUL 5: KLASSENARBEIT-SIMULATION
+           ===================================================================== */
+        .exam-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--gold-light);
+            border: 1px solid #e0be7b;
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .grade-seal {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #b33939 0%, #781c1d 100%);
+            border: 4px double #f3c65f;
+            color: #fffaf0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 6px 18px rgba(120, 28, 29, 0.35);
+            font-family: var(--font-serif);
+        }
+
+        .grade-seal .grade-num {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .grade-seal .grade-word {
+            font-size: 0.72rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        footer {
+            background: #241c15;
+            color: #d8c8ae;
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.84rem;
+            border-top: 3px solid var(--gold);
+        }
+
+        footer strong {
+            color: #f3c65f;
+            font-family: var(--font-serif);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         HEADER & NAVIGATION
+         ===================================================================== -->
+    <header>
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-emblem" title="Senatus Populusque Romanus">SPQR</div>
+                    <div>
+                        <h1>Latein-Trainer: Phaedrus-Fabeln</h1>
+                        <p>Lernwortschatz • Stilmittel der Dichtung • Fabelaufbau • Adjektive</p>
+                    </div>
+                </div>
+
+                <div class="progress-pill">
+                    <div class="progress-info">
+                        <div class="progress-label">
+                            <span>Gesamtfortschritt</span>
+                            <span id="global-progress-text">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="global-progress-bar"></div>
+                        </div>
+                    </div>
+                    <button class="btn-reset-small" onclick="resetAllProgress()" title="Fortschritt zurücksetzen">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <nav class="main-tabs" aria-label="Lernmodule">
+                <button class="tab-btn active" id="tab-btn-vokabeln" onclick="switchMainTab('vokabeln')">
+                    📜 1. Lernwortschatz
+                </button>
+                <button class="tab-btn" id="tab-btn-stilmittel" onclick="switchMainTab('stilmittel')">
+                    🎭 2. Stilmittel
+                </button>
+                <button class="tab-btn" id="tab-btn-gliederung" onclick="switchMainTab('gliederung')">
+                    🏛️ 3. Gliederung einer Fabel
+                </button>
+                <button class="tab-btn" id="tab-btn-adjektive" onclick="switchMainTab('adjektive')">
+                    ⚖️ 4. Adjektive & KNG
+                </button>
+                <button class="tab-btn" id="tab-btn-klassenarbeit" onclick="switchMainTab('klassenarbeit')">
+                    🏆 5. Klassenarbeit-Check
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             MODUL 1: LERNWORTSCHATZ ZU PHAEDRUS-FABELN
+             ================================================================= -->
+        <section id="mod-vokabeln" class="module-section active">
+            <div class="parchment-box">
+                <div class="section-header">
+                    <div>
+                        <span class="roman-badge">Modul I • Vocabula Phaedri</span>
+                        <h2 class="section-title">Lernwortschatz zu den Phaedrus-Fabeln</h2>
+                        <p class="section-subtitle">26 zentrale Vokabeln aus <em>Lupus et agnus</em>, <em>Vulpes et corvus</em>, <em>Rana rupta et bos</em> &amp; <em>Canis per fluvium</em>.</p>
+                    </div>
+                    <div class="sub-nav">
+                        <button class="sub-btn active" id="vsub-cards" onclick="switchVocabMode('cards')">🗂️ Karteikarten</button>
+                        <button class="sub-btn" id="vsub-quiz" onclick="switchVocabMode('quiz')">✍️ Vokabel-Abfrage</button>
+                        <button class="sub-btn" id="vsub-list" onclick="switchVocabMode('list')">📖 Vokabelliste (26)</button>
+                    </div>
+                </div>
+
+                <!-- 1A: KARTEIKARTEN -->
+                <div id="vocab-view-cards">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+                        <span id="vc-counter" style="font-weight:700; color:var(--ink-blue); font-size:0.9rem;">Karte 1 von 26</span>
+                        <label style="font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                            <input type="checkbox" id="vc-hard-only" onchange="filterFlashcards()">
+                            Nur als „schwierig“ markierte Wörter (<span id="hard-count">0</span>)
+                        </label>
+                    </div>
+
+                    <div class="flashcard-stage">
+                        <div class="flashcard" id="vocab-flashcard" onclick="flipVocabCard()">
+                            <!-- Vorderseite -->
+                            <div class="card-face card-front">
+                                <div class="card-top-meta">
+                                    <span class="pos-tag pos-subst" id="vc-pos">Substantiv</span>
+                                    <span style="color:var(--text-muted);">🔄 Klicken zum Umdrehen</span>
+                                </div>
+                                <div class="card-main-word">
+                                    <div class="card-latin-head" id="vc-latin">lupus</div>
+                                    <div class="card-forms" id="vc-forms">lupī, m. (o-Dekl.)</div>
+                                </div>
+                                <div style="text-align:center; font-size:0.82rem; color:var(--text-muted);">
+                                    Überlege dir erst die deutsche Bedeutung und Stammformen!
+                                </div>
+                            </div>
+
+                            <!-- Rückseite -->
+                            <div class="card-face card-back">
+                                <div class="card-top-meta">
+                                    <span style="color:#ffe299; font-weight:700;" id="vc-back-head">lupus, lupī, m.</span>
+                                    <span style="color:#d8e2ef;">🔄 Zurückdrehen</span>
+                                </div>
+                                <div class="card-main-word">
+                                    <div class="card-meaning" id="vc-meaning">der Wolf</div>
+                                    <div class="card-example-box">
+                                        <div style="font-family:var(--font-serif); font-style:italic; color:#fff;" id="vc-ex-lat">
+                                            „Ad rivum eundem lupus et agnus venerant.“
+                                        </div>
+                                        <div style="font-size:0.82rem; color:#d8e2ef; margin-top:3px;" id="vc-ex-de">
+                                            Zu demselben Bach waren ein Wolf und ein Lamm gekommen.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="text-align:center; font-size:0.78rem; color:#d8e2ef;">
+                                    Fabelbezug: <span id="vc-fable">Lupus et agnus</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-controls">
+                        <button class="btn btn-outline" onclick="prevVocabCard()">← Zurück</button>
+                        <button class="btn btn-outline" id="btn-mark-hard" onclick="toggleHardVocab()">⭐ Als schwierig merken</button>
+                        <button class="btn btn-primary" onclick="nextVocabCard()">Nächste Karte →</button>
+                    </div>
+                </div>
+
+                <!-- 1B: VOKABEL-ABFRAGE -->
+                <div id="vocab-view-quiz" style="display:none;">
+                    <div class="quiz-card-box">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+                            <div style="display:flex; gap:0.4rem;">
+                                <button class="btn btn-outline" id="vq-mode-mc" onclick="setVocabQuizType('mc')" style="padding:0.4rem 0.75rem; font-size:0.82rem; border-color:var(--ink-blue); background:var(--ink-blue-light);">
+                                    Multiple-Choice
+                                </button>
+                                <button class="btn btn-outline" id="vq-mode-type" onclick="setVocabQuizType('type')" style="padding:0.4rem 0.75rem; font-size:0.82rem;">
+                                    Eingabe-Check
+                                </button>
+                            </div>
+                            <div style="font-size:0.85rem; font-weight:700;">
+                                <span style="color:var(--laurel);">✔ Richtig: <span id="vq-right">0</span></span> &nbsp;|&nbsp;
+                                <span style="color:var(--terracotta);">✘ Falsch: <span id="vq-wrong">0</span></span>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:0.85rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                            <span class="pos-tag pos-subst" id="vq-pos-badge">Substantiv</span>
+                            <label style="font-size:0.82rem; color:var(--text-muted); cursor:pointer;">
+                                <input type="checkbox" id="vq-hard-filter" onchange="nextVocabQuestion()"> Nur schwierige Wörter üben
+                            </label>
+                        </div>
+
+                        <div style="text-align:center; padding:1rem; background:var(--bg-card); border-radius:12px; border:1px solid var(--border-parchment);">
+                            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Was bedeutet dieses lateinische Wort?</div>
+                            <div style="font-family:var(--font-serif); font-size:1.85rem; font-weight:700; color:var(--terracotta-dark);" id="vq-word">lupus</div>
+                            <div style="font-family:var(--font-serif); font-size:0.95rem; color:var(--text-muted);" id="vq-forms">lupī, m.</div>
+                        </div>
+
+                        <!-- Multiple Choice Bereich -->
+                        <div id="vq-mc-area" class="option-grid two-col"></div>
+
+                        <!-- Eingabe Bereich -->
+                        <div id="vq-type-area" style="display:none; margin-top:1rem;">
+                            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <input type="text" id="vq-input" class="search-input" placeholder="Deutsche Bedeutung eingeben (z. B. Wolf)..." onkeydown="if(event.key==='Enter') checkTypedVocab()">
+                                <button class="btn btn-primary" onclick="checkTypedVocab()">Prüfen</button>
+                            </div>
+                        </div>
+
+                        <div id="vq-feedback" class="feedback-banner"></div>
+
+                        <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center;">
+                            <button class="btn btn-outline" id="vq-mark-btn" onclick="markCurrentQuizWordHard()" style="font-size:0.82rem; padding:0.45rem 0.8rem;">
+                                ⭐ Auf Merkliste
+                            </button>
+                            <button class="btn btn-terracotta" id="vq-next-btn" onclick="nextVocabQuestion()" style="display:none;">
+                                Nächste Vokabel →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1C: DURCHSUCHBARE VOKABELLISTE -->
+                <div id="vocab-view-list" style="display:none;">
+                    <div class="vocab-filter-bar">
+                        <input type="text" id="vocab-search" class="search-input" placeholder="Lateinisches oder deutsches Wort suchen..." oninput="renderVocabTable()">
+                        <select id="vocab-pos-filter" class="search-input" style="max-width:210px;" onchange="renderVocabTable()">
+                            <option value="all">Alle Wortarten (26)</option>
+                            <option value="Substantiv">Nur Substantive</option>
+                            <option value="Verb">Nur Verben</option>
+                            <option value="Adjektiv">Nur Adjektive</option>
+                        </select>
+                    </div>
+
+                    <div class="vocab-table-wrap">
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th>Latein &amp; Stammformen</th>
+                                    <th>Wortart</th>
+                                    <th>Bedeutung</th>
+                                    <th>Phaedrus-Beispiel</th>
+                                    <th>Merken</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vocab-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MODUL 2: STILMITTEL IN DER DICHTUNG
+             ================================================================= -->
+        <section id="mod-stilmittel" class="module-section">
+            <div class="parchment-box">
+                <div class="section-header">
+                    <div>
+                        <span class="roman-badge">Modul II • Figurae Rhetoricae</span>
+                        <h2 class="section-title">Wichtige Stilmittel in der Dichtung</h2>
+                        <p class="section-subtitle">Alle zentralen Stilmittel bei Phaedrus &amp; in der römischen Dichtung mit Merkhilfe und Detektiv-Training.</p>
+                    </div>
+                    <div class="sub-nav">
+                        <button class="sub-btn active" id="ssub-overview" onclick="switchStilMode('overview')">📚 Übersicht (13 Stilmittel)</button>
+                        <button class="sub-btn" id="ssub-detective" onclick="switchStilMode('detective')">🕵️ Stilmittel-Detektiv</button>
+                    </div>
+                </div>
+
+                <!-- 2A: ÜBERSICHT -->
+                <div id="stil-view-overview">
+                    <div class="stilmittel-grid" id="stilmittel-cards-container"></div>
+                </div>
+
+                <!-- 2B: STILMITTEL-DETEKTIV -->
+                <div id="stil-view-detective" style="display:none;">
+                    <div class="quiz-card-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                            <span class="roman-badge" id="sd-counter">Fall 1 von 12</span>
+                            <span style="font-weight:700; font-size:0.88rem; color:var(--laurel);">Gelöste Fälle: <span id="sd-score">0</span></span>
+                        </div>
+
+                        <div style="background:var(--bg-card); border:1.5px solid var(--gold); border-radius:12px; padding:1.15rem; margin-bottom:1rem;">
+                            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.6px; color:var(--text-muted); margin-bottom:0.35rem;">
+                                Untersuche diesen lateinischen Vers / Satz:
+                            </div>
+                            <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:700; color:var(--ink-blue);" id="sd-latin">
+                                „Veni, vidi, vici.“
+                            </div>
+                            <div style="font-size:0.9rem; color:var(--text-muted); margin-top:0.35rem;" id="sd-german">
+                                (Ich kam, ich sah, ich siegte.)
+                            </div>
+                        </div>
+
+                        <p style="font-weight:600; font-size:0.93rem;">Welches Stilmittel liegt hier vor?</p>
+                        <div class="option-grid two-col" id="sd-options"></div>
+
+                        <div id="sd-feedback" class="feedback-banner"></div>
+
+                        <div style="margin-top:1rem; text-align:right;">
+                            <button class="btn btn-primary" id="sd-next-btn" onclick="nextStilDetective()" style="display:none;">
+                                Nächster Vers →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MODUL 3: GLIEDERUNG EINER FABEL
+             ================================================================= -->
+        <section id="mod-gliederung" class="module-section">
+            <div class="parchment-box">
+                <div class="section-header">
+                    <div>
+                        <span class="roman-badge">Modul III • Structura Fabulae</span>
+                        <h2 class="section-title">Gliederung einer antiken Fabel (nach Phaedrus)</h2>
+                        <p class="section-subtitle">So ist eine klassische Fabel aufgebaut – und so ordnest du Textabschnitte in der Klassenarbeit sicher zu.</p>
+                    </div>
+                </div>
+
+                <!-- 5 Bausteine -->
+                <div class="fable-steps-timeline">
+                    <div class="step-pillar">
+                        <div class="step-num">1</div>
+                        <h3>Promythion</h3>
+                        <p><strong>Vorangestellte Lehre</strong> (<em>pro</em> = vor, <em>mythos</em> = Erzählung). Phaedrus nennt die Moral oft schon ganz am Anfang.</p>
+                    </div>
+                    <div class="step-pillar">
+                        <div class="step-num">2</div>
+                        <h3>Ausgangssituation</h3>
+                        <p><strong>Exposition:</strong> Vorstellung von Ort, Zeit und den handelnden Tieren mit ihren typischen Eigenschaften (z. B. stark vs. schwach).</p>
+                    </div>
+                    <div class="step-pillar">
+                        <div class="step-num">3</div>
+                        <h3>Handlung / Konflikt</h3>
+                        <p><strong>Aktion &amp; Reaktion:</strong> Streitgespräch, List oder Herausforderung. Die Spannung spitzt sich zu.</p>
+                    </div>
+                    <div class="step-pillar">
+                        <div class="step-num">4</div>
+                        <h3>Ergebnis / Ausgang</h3>
+                        <p><strong>Pointe:</strong> Das Geschehen entscheidet sich (z. B. Tod des Lammes, Verlust des Käses, Platzen des Frosches).</p>
+                    </div>
+                    <div class="step-pillar">
+                        <div class="step-num">5</div>
+                        <h3>Epimythion</h3>
+                        <p><strong>Nachgestellte Lehre</strong> (<em>epi</em> = nach). Abschließende Lebensweisheit oder Warnung an den Leser.</p>
+                    </div>
+                </div>
+
+                <!-- Interaktive Zuordnungsübung -->
+                <div style="background:var(--bg-card-alt); border:1.5px solid var(--border-parchment); border-radius:16px; padding:1.35rem;">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+                        <div>
+                            <h3 style="font-family:var(--font-serif); color:var(--terracotta-dark); font-size:1.2rem;">
+                                🧩 Interaktive Fabel-Zuordnung
+                            </h3>
+                            <p style="font-size:0.88rem; color:var(--text-muted);">
+                                Ordne jedem Textabschnitt den passenden Gliederungspunkt zu!
+                            </p>
+                        </div>
+                        <div class="sub-nav">
+                            <button class="sub-btn active" id="fab-btn-1" onclick="loadFableExercise(0)">1. Lupus et agnus</button>
+                            <button class="sub-btn" id="fab-btn-2" onclick="loadFableExercise(1)">2. Vulpes et corvus</button>
+                        </div>
+                    </div>
+
+                    <div id="fable-exercise-rows"></div>
+
+                    <div id="fable-check-feedback" class="feedback-banner"></div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
+                        <button class="btn btn-laurel" onclick="checkFableAssignment()">✔ Zuordnung überprüfen</button>
+                        <button class="btn btn-outline" onclick="shuffleCurrentFable()">🔀 Abschnitte neu mischen</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MODUL 4: ADJEKTIVE (DEKLINATION, KNG & STEIGERUNG)
+             ================================================================= -->
+        <section id="mod-adjektive" class="module-section">
+            <div class="parchment-box">
+                <div class="section-header">
+                    <div>
+                        <span class="roman-badge">Modul IV • Adiectiva &amp; Congruentia</span>
+                        <h2 class="section-title">Adjektive: Deklination, KNG-Kongruenz &amp; Steigerung</h2>
+                        <p class="section-subtitle">Alles Wichtige zu den Deklinationsklassen, der KNG-Anpassung und den Steigerungsformen.</p>
+                    </div>
+                    <div class="sub-nav">
+                        <button class="sub-btn active" id="asub-rules" onclick="switchAdjMode('rules')">📐 Grammatik-Spickzettel</button>
+                        <button class="sub-btn" id="asub-kng" onclick="switchAdjMode('kng')">🎯 KNG-Match-Trainer</button>
+                        <button class="sub-btn" id="asub-comp" onclick="switchAdjMode('comp')">📈 Steigerungs-Trainer</button>
+                    </div>
+                </div>
+
+                <!-- 4A: GRAMMATIK-ÜBERSICHT -->
+                <div id="adj-view-rules">
+                    <div class="grammar-grid">
+                        <div class="grammar-card">
+                            <h3>1. a- und o-Deklination (dreiendig)</h3>
+                            <p style="font-size:0.86rem;">Wird wie <em>servus (m.), femina (f.), templum (n.)</em> dekliniert. Beispiel: <strong>stultus, stulta, stultum</strong> (dumm).</p>
+                            <table class="mini-table">
+                                <tr><th>Kasus</th><th>Mask. (-us)</th><th>Fem. (-a)</th><th>Neutr. (-um)</th></tr>
+                                <tr><td>Nom. Sg.</td><td>stult<strong>us</strong></td><td>stult<strong>a</strong></td><td>stult<strong>um</strong></td></tr>
+                                <tr><td>Gen. Sg.</td><td>stult<strong>ī</strong></td><td>stult<strong>ae</strong></td><td>stult<strong>ī</strong></td></tr>
+                                <tr><td>Akk. Sg.</td><td>stult<strong>um</strong></td><td>stult<strong>am</strong></td><td>stult<strong>um</strong></td></tr>
+                                <tr><td>Abl. Sg.</td><td>stult<strong>ō</strong></td><td>stult<strong>ā</strong></td><td>stult<strong>ō</strong></td></tr>
+                            </table>
+                        </div>
+
+                        <div class="grammar-card">
+                            <h3>2. 3. Deklination (1-, 2- und 3-endig)</h3>
+                            <p style="font-size:0.86rem;">Endungen der i-Stämme (Abl. Sg. meist <strong>-ī</strong>, Gen. Pl. <strong>-ium</strong>, Nom./Akk. Pl. N. <strong>-ia</strong>):</p>
+                            <ul style="font-size:0.85rem; margin-left:1.1rem; margin-top:0.4rem; space-y:4px;">
+                                <li><strong>Einendig</strong> (1 Form für m./f./n.):<br><em>audāx (Gen. audācis)</em> – mutig; <em>prūdēns (prūdentis)</em> – klug; <em>innocēns</em> – unschuldig.</li>
+                                <li><strong>Zweiendig</strong> (-is für m./f., -e für n.):<br><em>fortis, forte</em> – tapfer; <em>trīstis, trīste</em> – traurig.</li>
+                                <li><strong>Dreiendig</strong> (-er m., -is f., -e n.):<br><em>ācer, ācris, ācre</em> – scharf, heftig.</li>
+                            </ul>
+                        </div>
+
+                        <div class="grammar-card">
+                            <h3>3. KNG-Kongruenz (Achtung Falle!)</h3>
+                            <p style="font-size:0.86rem;">Ein Adjektiv stimmt mit seinem Bezugswort in <strong>Kasus, Numerus und Genus</strong> überein – <em>aber nicht immer in der gleichen Endung!</em></p>
+                            <div style="background:var(--bg-card); padding:0.65rem; border-radius:8px; margin-top:0.5rem; font-size:0.85rem;">
+                                • <em>lupus improb<strong>us</strong></em> (m. + o-Dekl. = gleiche Endung)<br>
+                                • <em>vulpēs callid<strong>a</strong></em> (f. 3. Dekl. + a-Dekl. = <strong>-ēs</strong> + <strong>-a</strong>!)<br>
+                                • <em>animal parv<strong>um</strong></em> (n. 3. Dekl. + o-Dekl. = <strong>-al</strong> + <strong>-um</strong>!)<br>
+                                • <em>cum lupō fort<strong>ī</strong></em> (Abl. Sg. m. = <strong>-ō</strong> + <strong>-ī</strong>!)
+                            </div>
+                        </div>
+
+                        <div class="grammar-card">
+                            <h3>4. Steigerung (Komparation)</h3>
+                            <p style="font-size:0.86rem;">Regelmäßig: Stamm + <strong>-ior / -ius</strong> (Komparativ) und <strong>-issimus, -a, -um</strong> (Superlativ). Wichtig sind die <strong>Sonderformen</strong>:</p>
+                            <table class="mini-table">
+                                <tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th></tr>
+                                <tr><td>bonus (gut)</td><td><strong>melior, melius</strong></td><td><strong>optimus, -a, -um</strong></td></tr>
+                                <tr><td>malus (schlecht)</td><td><strong>peior, peius</strong></td><td><strong>pessimus, -a, -um</strong></td></tr>
+                                <tr><td>magnus (groß)</td><td><strong>maior, maius</strong></td><td><strong>maximus, -a, -um</strong></td></tr>
+                                <tr><td>parvus (klein)</td><td><strong>minor, minus</strong></td><td><strong>minimus, -a, -um</strong></td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4B: KNG-MATCH TRAINER -->
+                <div id="adj-view-kng" style="display:none;">
+                    <div class="quiz-card-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                            <span class="roman-badge" id="kng-counter">Aufgabe 1 von 10</span>
+                            <span style="font-weight:700; font-size:0.88rem; color:var(--laurel);">Richtig: <span id="kng-score">0</span></span>
+                        </div>
+
+                        <div class="kng-prompt-box">
+                            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.35rem;" id="kng-task-desc">
+                                Ergänze das Adjektiv <strong>callidus, -a, -um</strong> (schlau) passend zum Bezugswort:
+                            </div>
+                            <div class="kng-phrase">
+                                <span id="kng-noun">vulpēs</span> <span class="kng-blank" id="kng-blank">???</span>
+                            </div>
+                            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.35rem;" id="kng-translation">
+                                (der schlaue Fuchs)
+                            </div>
+                        </div>
+
+                        <div style="text-align:center; margin-bottom:0.75rem;">
+                            <button class="btn btn-outline" onclick="toggleKngHint()" style="font-size:0.82rem; padding:0.4rem 0.8rem;">
+                                💡 Deklinations- &amp; KNG-Tipp anzeigen
+                            </button>
+                            <div id="kng-hint-text" style="display:none; margin-top:0.5rem; font-size:0.85rem; background:var(--gold-light); padding:0.55rem 0.8rem; border-radius:8px; color:#6b460c;"></div>
+                        </div>
+
+                        <div class="option-grid two-col" id="kng-options"></div>
+                        <div id="kng-feedback" class="feedback-banner"></div>
+
+                        <div style="margin-top:1rem; text-align:right;">
+                            <button class="btn btn-primary" id="kng-next-btn" onclick="nextKngQuestion()" style="display:none;">
+                                Nächste KNG-Übung →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4C: STEIGERUNGS-TRAINER -->
+                <div id="adj-view-comp" style="display:none;">
+                    <div class="quiz-card-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                            <span class="roman-badge" id="comp-counter">Frage 1 von 8</span>
+                            <span style="font-weight:700; font-size:0.88rem; color:var(--laurel);">Richtig: <span id="comp-score">0</span></span>
+                        </div>
+
+                        <div style="background:var(--bg-card); border:1.5px solid var(--border-parchment); border-radius:12px; padding:1.15rem; margin-bottom:1rem;">
+                            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.3rem;">Steigerung der Adjektive:</div>
+                            <div style="font-size:1.12rem; font-weight:700; color:var(--ink-blue);" id="comp-question">
+                                Wie lautet der Superlativ zu „bonus, -a, -um“ (gut)?
+                            </div>
+                        </div>
+
+                        <div class="option-grid two-col" id="comp-options"></div>
+                        <div id="comp-feedback" class="feedback-banner"></div>
+
+                        <div style="margin-top:1rem; text-align:right;">
+                            <button class="btn btn-primary" id="comp-next-btn" onclick="nextCompQuestion()" style="display:none;">
+                                Nächste Steigerungsfrage →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             MODUL 5: ABSCHLUSS-KLASSENARBEIT-SIMULATION (MIX-QUIZ)
+             ================================================================= -->
+        <section id="mod-klassenarbeit" class="module-section">
+            <div class="parchment-box">
+                <div class="section-header">
+                    <div>
+                        <span class="roman-badge">Modul V • Probatio Latina</span>
+                        <h2 class="section-title">Klassenarbeit-Simulation (12 gemischte Aufgaben)</h2>
+                        <p class="section-subtitle">Teste dein Wissen aus allen vier Prüfungsbereichen unter echten Bedingungen!</p>
+                    </div>
+                </div>
+
+                <div id="exam-active-area" class="quiz-card-box">
+                    <div class="exam-header-bar">
+                        <span style="font-weight:700; color:var(--ink-blue);" id="ex-progress">Aufgabe 1 von 12</span>
+                        <span class="roman-badge" style="margin:0;" id="ex-category">Lernwortschatz</span>
+                        <span style="font-weight:700; color:var(--terracotta-dark);">Punkte: <span id="ex-score">0</span> / 12</span>
+                    </div>
+
+                    <div style="font-size:1.12rem; font-weight:700; color:var(--text-ink); margin-bottom:0.85rem;" id="ex-question">
+                        Frage lädt...
+                    </div>
+
+                    <div class="option-grid" id="ex-options"></div>
+                    <div id="ex-feedback" class="feedback-banner"></div>
+
+                    <div style="margin-top:1.1rem; text-align:right;">
+                        <button class="btn btn-terracotta" id="ex-next-btn" onclick="nextExamQuestion()" style="display:none;">
+                            Weiter →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auswertung am Ende -->
+                <div id="exam-result-area" style="display:none; text-align:center; padding:1.5rem 1rem;">
+                    <div class="grade-seal">
+                        <span class="grade-num" id="ex-grade-num">1</span>
+                        <span class="grade-word" id="ex-grade-latin">Optime!</span>
+                    </div>
+                    <h3 style="font-family:var(--font-serif); font-size:1.75rem; color:var(--ink-blue); margin-bottom:0.4rem;" id="ex-result-headline">
+                        Hervorragende Leistung!
+                    </h3>
+                    <p style="font-size:1rem; color:var(--text-muted); margin-bottom:1.25rem;" id="ex-result-summary">
+                        Du hast 11 von 12 Punkten erreicht!
+                    </p>
+
+                    <div id="ex-weakness-box" style="max-width:560px; margin:0 auto 1.5rem; background:var(--bg-card-alt); border:1.5px solid var(--border-parchment); border-radius:14px; padding:1rem; text-align:left; font-size:0.9rem;">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="restartExam()">🔄 Klassenarbeit-Check wiederholen</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>„Fabula docet!“</strong> — Die Fabel lehrt! Viel Erfolg bei deiner Lateinarbeit!
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: DATEN & INTERAKTIVE LOGIK
+         ===================================================================== -->
+    <script>
+        /* ===================================================================
+           0. GLOBALER FORTSCHRITT (localStorage)
+           =================================================================== */
+        const STATE_KEY = 'phaedrus_lateintrainer_state_v1';
+        let appState = {
+            hardVocabIds: [],
+            vocabDone: false,
+            stilDone: false,
+            fableDone: false,
+            adjDone: false,
+            examBestScore: 0
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STATE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {}
+            updateGlobalProgress();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+            updateGlobalProgress();
+        }
+
+        function updateGlobalProgress() {
+            let pts = 0;
+            if (appState.vocabDone) pts += 20;
+            if (appState.stilDone) pts += 20;
+            if (appState.fableDone) pts += 20;
+            if (appState.adjDone) pts += 20;
+            if (appState.examBestScore >= 8) pts += 20;
+            else if (appState.examBestScore > 0) pts += 10;
+
+            document.getElementById('global-progress-text').textContent = pts + '%';
+            document.getElementById('global-progress-bar').style.width = pts + '%';
+            document.getElementById('hard-count').textContent = appState.hardVocabIds.length;
+        }
+
+        function resetAllProgress() {
+            appState = {
+                hardVocabIds: [],
+                vocabDone: false,
+                stilDone: false,
+                fableDone: false,
+                adjDone: false,
+                examBestScore: 0
+            };
+            saveState();
+            renderVocabCard();
+            renderVocabTable();
+        }
+
+        /* ===================================================================
+           NAVIGATION DER HAUPT-TABS
+           =================================================================== */
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('mod-' + tabName).classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-btn-' + tabName).classList.add('active');
+        }
+
+        /* ===================================================================
+           MODUL 1: LERNWORTSCHATZ (26 PHAEDRUS-VOKABELN)
+           =================================================================== */
+        const VOCAB_DATA = [
+            { id: 1, latin: 'lupus', forms: 'lupī, m. (o-Dekl.)', pos: 'Substantiv', meaning: 'der Wolf', exLat: 'Ad rīvum eundem lupus et agnus vēnerant.', exDe: 'Zu demselben Bach waren ein Wolf und ein Lamm gekommen.', fable: 'Lupus et agnus' },
+            { id: 2, latin: 'agnus', forms: 'agnī, m. (o-Dekl.)', pos: 'Substantiv', meaning: 'das Lamm', exLat: 'Tunc fauce improbā latrō incitātus iūrgii causam intulit.', exDe: 'Da brachte der Räuber (Wolf) einen Grund zum Streit vor; das Lamm stand weiter unten.', fable: 'Lupus et agnus' },
+            { id: 3, latin: 'vulpēs', forms: 'vulpis, f. (3. Dekl.)', pos: 'Substantiv', meaning: 'der Fuchs', exLat: 'Hanc vīdit vulpēs, deinde sīc coepit loquī.', exDe: 'Diesen (Raben) sah der Fuchs und begann dann so zu sprechen.', fable: 'Vulpes et corvus' },
+            { id: 4, latin: 'corvus', forms: 'corvī, m. (o-Dekl.)', pos: 'Substantiv', meaning: 'der Rabe', exLat: 'Cum dē fenestrā corvus raptum cāseum comesse vellet...', exDe: 'Als ein Rabe einen geraubten Käse vom Fenster aus fressen wollte...', fable: 'Vulpes et corvus' },
+            { id: 5, latin: 'rāna', forms: 'rānae, f. (a-Dekl.)', pos: 'Substantiv', meaning: 'der Frosch', exLat: 'In prātō quondam rāna cōnspexit bovem.', exDe: 'Auf einer Wiese erblickte einst ein Frosch ein Rind.', fable: 'Rāna rupta et bōs' },
+            { id: 6, latin: 'bōs', forms: 'bovis, m./f. (3. Dekl.)', pos: 'Substantiv', meaning: 'das Rind, der Ochse', exLat: '...et tāctā invidiā tantae magnitūdinis rūgōsam īnflāvit pellem.', exDe: '...und von Neid auf eine so große Statur ergriffen, blähte er (der Frosch) seine runzlige Haut auf.', fable: 'Rāna rupta et bōs' },
+            { id: 7, latin: 'famēs', forms: 'famis, f. (3. Dekl.)', pos: 'Substantiv', meaning: 'der Hunger, die Hungersnot', exLat: 'Famē coācta vulpēs altā in vīneā ūvam appetēbat.', exDe: 'Vom Hunger getrieben schnappte ein Fuchs nach einer Traube hoch im Weinberg.', fable: 'Vulpēs et ūva' },
+            { id: 8, latin: 'gula', forms: 'gulae, f. (a-Dekl.)', pos: 'Substantiv', meaning: 'die Kehle, die Gefräßigkeit / Gier', exLat: 'Rēpente circumspexit, nē quā gule vidērētur...', exDe: 'Plötzlich blickte er sich um, damit seine Gier nicht gesehen würde...', fable: 'Phaedrus-Fabeln' },
+            { id: 9, latin: 'mendācium', forms: 'mendāciī, n. (o-Dekl.)', pos: 'Substantiv', meaning: 'die Lüge, Unwahrheit', exLat: 'Mendāciō lūdere vult improbus.', exDe: 'Mit einer Lüge will der Unverschämte täuschen.', fable: 'Lupus et agnus' },
+            { id: 10, latin: 'iūdex', forms: 'iūdicis, m. (3. Dekl.)', pos: 'Substantiv', meaning: 'der Richter', exLat: 'Lupus et vulpēs iūdice sīmiō contendēbant.', exDe: 'Wolf und Fuchs stritten vor dem Affen als Richter.', fable: 'Lupus et vulpēs iūdice sīmiō' },
+            { id: 11, latin: 'iniūria', forms: 'iniūriae, f. (a-Dekl.)', pos: 'Substantiv', meaning: 'das Unrecht, die Beleidigung', exLat: 'Quī pretium meritī ab improbīs dēsīderat, bis peccat: iniūriam facit...', exDe: 'Wer Lohn für einen Verdienst von Schurken erwartet, macht einen doppelten Fehler...', fable: 'Lupus et grūs' },
+            { id: 12, latin: 'fallācia', forms: 'fallāciae, f. (a-Dekl.)', pos: 'Substantiv', meaning: 'die Täuschung, List, der Betrug', exLat: 'Vulpēs fallāciā cāseum abstulit.', exDe: 'Der Fuchs entwendete den Käse durch eine List.', fable: 'Vulpes et corvus' },
+            { id: 13, latin: 'superbia', forms: 'superbiae, f. (a-Dekl.)', pos: 'Substantiv', meaning: 'der Hochmut, Stolz, die Überheblichkeit', exLat: 'Superbia rānam perdidit.', exDe: 'Der Hochmut richtete den Frosch zugrunde.', fable: 'Rāna rupta et bōs' },
+            { id: 14, latin: 'fābula', forms: 'fābulae, f. (a-Dekl.)', pos: 'Substantiv', meaning: 'die Fabel, Erzählung, Geschichte', exLat: 'Haec propter illōs scrīpta est hominēs fābula...', exDe: 'Diese Fabel ist wegen jener Menschen geschrieben worden...', fable: 'Epimythion (Lupus et agnus)' },
+            { id: 15, latin: 'rapere', forms: 'rapiō, rapuī, raptum (kons./Mischkonj.)', pos: 'Verb', meaning: 'rauben, wegreißen, schnappen', exLat: 'Corvus raptum cāseum comesse voluit.', exDe: 'Der Rabe wollte den geraubten Käse fressen.', fable: 'Vulpes et corvus' },
+            { id: 16, latin: 'dēcipere', forms: 'dēcipiō, dēcēpī, dēceptum (Mischkonj.)', pos: 'Verb', meaning: 'täuschen, betrügen, hereinlegen', exLat: 'Corvus dēceptus stultitiā ingemuit.', exDe: 'Der durch seine Dummheit getäuschte Rabe seufzte auf.', fable: 'Vulpes et corvus' },
+            { id: 17, latin: 'laudāre', forms: 'laudō, laudāvī, laudātum (a-Konj.)', pos: 'Verb', meaning: 'loben, preisen', exLat: 'Quī sē laudārī gaudet verbīs subdolīs...', exDe: 'Wer sich freut, mit hinterlistigen Worten gelobt zu werden...', fable: 'Vulpes et corvus' },
+            { id: 18, latin: 'intumēscere', forms: 'intumēscō, intumuī, – (kons. Konj.)', pos: 'Verb', meaning: 'anschwellen, sich aufblähen', exLat: 'Rāna iterum intumuit maiōre cōnātū.', exDe: 'Der Frosch blähte sich erneut mit noch größerer Anstrengung auf.', fable: 'Rāna rupta et bōs' },
+            { id: 19, latin: 'āmittere', forms: 'āmittō, āmīsī, āmissum (kons. Konj.)', pos: 'Verb', meaning: 'verlieren, preisgeben', exLat: 'Āmittit meritō proprium quī aliēnum appetit.', exDe: 'Es verliert zu Recht sein Eigentum, wer nach Fremdem giert.', fable: 'Canis per fluvium carnem ferēns' },
+            { id: 20, latin: 'docēre', forms: 'doceō, docuī, doctum (e-Konj.)', pos: 'Verb', meaning: 'lehren, unterrichten, zeigen', exLat: 'Duplex libellī dōs est: quod rīsum movet et quod prūdentī vītam cōnsiliō monet.', exDe: 'Doppelt ist der Nutzen des Büchleins: dass es zum Lachen bringt und das Leben durch klugen Rat lehrt.', fable: 'Prologus' },
+            { id: 21, latin: 'monēre', forms: 'moneō, monuī, monitum (e-Konj.)', pos: 'Verb', meaning: 'mahnen, ermahnen, warnen', exLat: 'Haec rēs avārōs monet.', exDe: 'Diese Geschichte ermahnt die Habgierigen.', fable: 'Phaedrus-Moral' },
+            { id: 22, latin: 'stultus', forms: 'stulta, stultum (o-/a-Dekl.)', pos: 'Adjektiv', meaning: 'dumm, töricht', exLat: 'Ō quantā speciē cerebrum nōn habet! – Stultus corvus āmīsit cāseum.', exDe: 'Der dumme Rabe verlor den Käse.', fable: 'Vulpes et corvus' },
+            { id: 23, latin: 'callidus', forms: 'callida, callidum (o-/a-Dekl.)', pos: 'Adjektiv', meaning: 'schlau, klug, gerissen', exLat: 'Vulpēs callida corvum verbīs fēfellit.', exDe: 'Der schlaue Fuchs täuschte den Raben mit Worten.', fable: 'Vulpes et corvus' },
+            { id: 24, latin: 'innocēns', forms: 'Gen. innocentis (3. Dekl., einendig)', pos: 'Adjektiv', meaning: 'unschuldig, harmlos', exLat: '...quī fictīs causīs innocentēs opprimunt.', exDe: '...welche mit erfundenen Gründen Unschuldige unterdrücken.', fable: 'Lupus et agnus' },
+            { id: 25, latin: 'improbus', forms: 'improba, improbum (o-/a-Dekl.)', pos: 'Adjektiv', meaning: 'unverschämt, dreist, böse', exLat: 'Tunc fauce improbā latrō iūrgiī causam intulit.', exDe: 'Da brachte der Räuber mit unverschämtem Rachen einen Streitgrund vor.', fable: 'Lupus et agnus' },
+            { id: 26, latin: 'avidus', forms: 'avida, avidum (o-/a-Dekl.)', pos: 'Adjektiv', meaning: 'gierig, habgierig', exLat: 'Canis avidus cibum in flūmine dīmīsit.', exDe: 'Der gierige Hund ließ das Fleischstück in den Fluss fallen.', fable: 'Canis per fluvium' }
+        ];
+
+        let cardIndex = 0;
+        let filteredCards = [...VOCAB_DATA];
+
+        function switchVocabMode(mode) {
+            ['cards', 'quiz', 'list'].forEach(m => {
+                document.getElementById('vocab-view-' + m).style.display = (m === mode) ? 'block' : 'none';
+                document.getElementById('vsub-' + m).classList.toggle('active', m === mode);
+            });
+            if (mode === 'quiz') nextVocabQuestion();
+            if (mode === 'list') renderVocabTable();
+        }
+
+        function filterFlashcards() {
+            const onlyHard = document.getElementById('vc-hard-only').checked;
+            if (onlyHard && appState.hardVocabIds.length > 0) {
+                filteredCards = VOCAB_DATA.filter(v => appState.hardVocabIds.includes(v.id));
+            } else {
+                if (onlyHard && appState.hardVocabIds.length === 0) {
+                    document.getElementById('vc-hard-only').checked = false;
+                }
+                filteredCards = [...VOCAB_DATA];
+            }
+            cardIndex = 0;
+            renderVocabCard();
+        }
+
+        function renderVocabCard() {
+            if (filteredCards.length === 0) filteredCards = [...VOCAB_DATA];
+            const item = filteredCards[cardIndex];
+            const cardEl = document.getElementById('vocab-flashcard');
+            cardEl.classList.remove('flipped');
+
+            document.getElementById('vc-counter').textContent = `Karte ${cardIndex + 1} von ${filteredCards.length}`;
+            const posBadge = document.getElementById('vc-pos');
+            posBadge.textContent = item.pos;
+            posBadge.className = 'pos-tag ' + (item.pos === 'Substantiv' ? 'pos-subst' : item.pos === 'Verb' ? 'pos-verb' : 'pos-adj');
+
+            document.getElementById('vc-latin').textContent = item.latin;
+            document.getElementById('vc-forms').textContent = item.forms;
+            document.getElementById('vc-back-head').textContent = `${item.latin} (${item.forms})`;
+            document.getElementById('vc-meaning').textContent = item.meaning;
+            document.getElementById('vc-ex-lat').textContent = `„${item.exLat}“`;
+            document.getElementById('vc-ex-de').textContent = item.exDe;
+            document.getElementById('vc-fable').textContent = item.fable;
+
+            const isHard = appState.hardVocabIds.includes(item.id);
+            const hardBtn = document.getElementById('btn-mark-hard');
+            hardBtn.textContent = isHard ? '★ Auf Merkliste' : '☆ Als schwierig merken';
+            hardBtn.style.borderColor = isHard ? 'var(--gold)' : 'var(--border-parchment)';
+            hardBtn.style.background = isHard ? 'var(--gold-light)' : 'var(--bg-card)';
+        }
+
+        function flipVocabCard() {
+            document.getElementById('vocab-flashcard').classList.toggle('flipped');
+            appState.vocabDone = true;
+            saveState();
+        }
+
+        function nextVocabCard() {
+            cardIndex = (cardIndex + 1) % filteredCards.length;
+            renderVocabCard();
+        }
+
+        function prevVocabCard() {
+            cardIndex = (cardIndex - 1 + filteredCards.length) % filteredCards.length;
+            renderVocabCard();
+        }
+
+        function toggleHardVocab() {
+            const item = filteredCards[cardIndex];
+            const idx = appState.hardVocabIds.indexOf(item.id);
+            if (idx === -1) appState.hardVocabIds.push(item.id);
+            else appState.hardVocabIds.splice(idx, 1);
+            saveState();
+            renderVocabCard();
+        }
+
+        // Vokabel-Abfrage
+        let vocabQuizType = 'mc';
+        let currentQuizWord = null;
+        let vqRight = 0, vqWrong = 0, vqAnswered = false;
+
+        function setVocabQuizType(type) {
+            vocabQuizType = type;
+            document.getElementById('vq-mode-mc').style.background = type === 'mc' ? 'var(--ink-blue-light)' : 'var(--bg-card)';
+            document.getElementById('vq-mode-mc').style.borderColor = type === 'mc' ? 'var(--ink-blue)' : 'var(--border-parchment)';
+            document.getElementById('vq-mode-type').style.background = type === 'type' ? 'var(--ink-blue-light)' : 'var(--bg-card)';
+            document.getElementById('vq-mode-type').style.borderColor = type === 'type' ? 'var(--ink-blue)' : 'var(--border-parchment)';
+            nextVocabQuestion();
+        }
+
+        function nextVocabQuestion() {
+            vqAnswered = false;
+            const onlyHard = document.getElementById('vq-hard-filter').checked;
+            let pool = (onlyHard && appState.hardVocabIds.length > 0)
+                ? VOCAB_DATA.filter(v => appState.hardVocabIds.includes(v.id))
+                : VOCAB_DATA;
+
+            currentQuizWord = pool[Math.floor(Math.random() * pool.length)];
+
+            const badge = document.getElementById('vq-pos-badge');
+            badge.textContent = currentQuizWord.pos;
+            badge.className = 'pos-tag ' + (currentQuizWord.pos === 'Substantiv' ? 'pos-subst' : currentQuizWord.pos === 'Verb' ? 'pos-verb' : 'pos-adj');
+
+            document.getElementById('vq-word').textContent = currentQuizWord.latin;
+            document.getElementById('vq-forms').textContent = currentQuizWord.forms;
+
+            const fb = document.getElementById('vq-feedback');
+            fb.className = 'feedback-banner';
+            document.getElementById('vq-next-btn').style.display = 'none';
+
+            if (vocabQuizType === 'mc') {
+                document.getElementById('vq-mc-area').style.display = 'grid';
+                document.getElementById('vq-type-area').style.display = 'none';
+
+                // 3 falsche Ablenker aus derselben Wortart wählen
+                let samePos = VOCAB_DATA.filter(v => v.id !== currentQuizWord.id && v.pos === currentQuizWord.pos);
+                samePos.sort(() => Math.random() - 0.5);
+                const choices = [currentQuizWord, ...samePos.slice(0, 3)].sort(() => Math.random() - 0.5);
+
+                const mcArea = document.getElementById('vq-mc-area');
+                mcArea.innerHTML = '';
+                choices.forEach(ch => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = ch.meaning;
+                    btn.onclick = () => checkMcVocab(ch.id === currentQuizWord.id, btn);
+                    mcArea.appendChild(btn);
+                });
+            } else {
+                document.getElementById('vq-mc-area').style.display = 'none';
+                document.getElementById('vq-type-area').style.display = 'block';
+                const inp = document.getElementById('vq-input');
+                inp.value = '';
+                inp.disabled = false;
+                inp.focus();
+            }
+        }
+
+        function checkMcVocab(isCorrect, btn) {
+            if (vqAnswered) return;
+            vqAnswered = true;
+            document.querySelectorAll('#vq-mc-area .option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === currentQuizWord.meaning) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('vq-feedback');
+            if (isCorrect) {
+                vqRight++;
+                btn.classList.add('correct');
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Optime!</strong> <em>${currentQuizWord.latin}</em> bedeutet <strong>„${currentQuizWord.meaning}“</strong>.`;
+            } else {
+                vqWrong++;
+                btn.classList.add('wrong');
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `✘ <strong>Nicht ganz:</strong> <em>${currentQuizWord.latin}</em> (${currentQuizWord.forms}) heißt <strong>„${currentQuizWord.meaning}“</strong>.`;
+            }
+
+            document.getElementById('vq-right').textContent = vqRight;
+            document.getElementById('vq-wrong').textContent = vqWrong;
+            document.getElementById('vq-next-btn').style.display = 'inline-flex';
+            appState.vocabDone = true;
+            saveState();
+        }
+
+        function checkTypedVocab() {
+            if (vqAnswered) return;
+            const userVal = document.getElementById('vq-input').value.trim().toLowerCase();
+            if (!userVal) return;
+            vqAnswered = true;
+            document.getElementById('vq-input').disabled = true;
+
+            // Kernwörter aus meaning extrahieren (ohne Artikel der/die/das)
+            const cleanTarget = currentQuizWord.meaning.toLowerCase()
+                .replace(/\b(der|die|das)\b/g, '')
+                .split(/[,/]/)
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const isCorrect = cleanTarget.some(word => userVal.includes(word) || (word.length > 3 && word.includes(userVal)));
+            const fb = document.getElementById('vq-feedback');
+
+            if (isCorrect) {
+                vqRight++;
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Richtig!</strong> Vollständige Angabe: <strong>${currentQuizWord.meaning}</strong>.`;
+            } else {
+                vqWrong++;
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `✘ <strong>Falsch.</strong> Die richtige Bedeutung lautet: <strong>${currentQuizWord.meaning}</strong>.`;
+            }
+
+            document.getElementById('vq-right').textContent = vqRight;
+            document.getElementById('vq-wrong').textContent = vqWrong;
+            document.getElementById('vq-next-btn').style.display = 'inline-flex';
+            appState.vocabDone = true;
+            saveState();
+        }
+
+        function markCurrentQuizWordHard() {
+            if (!currentQuizWord) return;
+            if (!appState.hardVocabIds.includes(currentQuizWord.id)) {
+                appState.hardVocabIds.push(currentQuizWord.id);
+                saveState();
+            }
+            const btn = document.getElementById('vq-mark-btn');
+            btn.textContent = '★ Gemerkt!';
+            setTimeout(() => { btn.textContent = '⭐ Auf Merkliste'; }, 1200);
+        }
+
+        function renderVocabTable() {
+            const q = document.getElementById('vocab-search').value.trim().toLowerCase();
+            const posFilter = document.getElementById('vocab-pos-filter').value;
+            const tbody = document.getElementById('vocab-table-body');
+            tbody.innerHTML = '';
+
+            VOCAB_DATA.filter(v => {
+                const matchPos = (posFilter === 'all' || v.pos === posFilter);
+                const matchText = v.latin.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q) || v.forms.toLowerCase().includes(q);
+                return matchPos && matchText;
+            }).forEach(v => {
+                const isHard = appState.hardVocabIds.includes(v.id);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong style="font-family:var(--font-serif); color:var(--terracotta-dark); font-size:1rem;">${v.latin}</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">${v.forms}</span></td>
+                    <td><span class="pos-tag ${v.pos === 'Substantiv' ? 'pos-subst' : v.pos === 'Verb' ? 'pos-verb' : 'pos-adj'}">${v.pos}</span></td>
+                    <td><strong>${v.meaning}</strong></td>
+                    <td><span class="latin-quote" style="font-size:0.84rem;">${v.exLat}</span></td>
+                    <td><button class="btn btn-outline" style="padding:0.3rem 0.6rem; font-size:0.8rem;" onclick="toggleHardFromList(${v.id})">${isHard ? '★' : '☆'}</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleHardFromList(id) {
+            const idx = appState.hardVocabIds.indexOf(id);
+            if (idx === -1) appState.hardVocabIds.push(id);
+            else appState.hardVocabIds.splice(idx, 1);
+            saveState();
+            renderVocabTable();
+        }
+
+        /* ===================================================================
+           MODUL 2: STILMITTEL IN DER DICHTUNG
+           =================================================================== */
+        const STILMITTEL_DATA = [
+            {
+                name: 'Alliteration',
+                desc: 'Gleicher Anfangslaut (meist Konsonant) bei aufeinanderfolgenden oder eng verbundenen Wörtern.',
+                lat: '„<span class="stil-highlight">V</span>ēnī, <span class="stil-highlight">v</span>īdī, <span class="stil-highlight">v</span>īcī.“ / „<span class="stil-highlight">p</span>ellēs <span class="stil-highlight">p</span>erīculō“',
+                de: 'Ich kam, ich sah, ich siegte. (Betonung & Eindringlichkeit)'
+            },
+            {
+                name: 'Anapher',
+                desc: 'Wiederholung desselben Wortes oder einer Wortgruppe am Anfang aufeinanderfolgender Sätze oder Verse.',
+                lat: '„<span class="stil-highlight">Tū</span> mihi aquam turbāstī, <span class="stil-highlight">tū</span> maledīxistī!“',
+                de: 'Du hast mir das Wasser getrübt, du hast mich beschimpft! (Dringlichkeit)'
+            },
+            {
+                name: 'Antithese',
+                desc: 'Gegenüberstellung gegensätzlicher Begriffe oder Gedanken zur Verschärfung eines Kontrasts.',
+                lat: '„<span class="stil-highlight">Superior</span> stābat lupus, longēque <span class="stil-highlight">īnferior</span> agnus.“',
+                de: 'Weiter oben stand der Wolf und weit unten das Lamm. (Machtgegensatz)'
+            },
+            {
+                name: 'Asyndeton',
+                desc: 'Aufzählung von Wörtern oder Satzteilen ohne verbindende Konjunktionen (wie „et“ oder „-que“).',
+                lat: '„Vulpēs <span class="stil-highlight">accessit, laudāvit, cāseum rapuit</span>.“',
+                de: 'Der Fuchs trat heran, lobte, raubte den Käse. (Schnelligkeit & Tempo)'
+            },
+            {
+                name: 'Polysyndeton',
+                desc: 'Häufung von Bindewörtern (z. B. et … et … et) bei einer Aufzählung – Gegenteil des Asyndetons.',
+                lat: '„<span class="stil-highlight">Et</span> lupus <span class="stil-highlight">et</span> vulpēs <span class="stil-highlight">et</span> leō praedam petunt.“',
+                de: 'Sowohl der Wolf als auch der Fuchs als auch der Löwe suchen Beute. (Fülle)'
+            },
+            {
+                name: 'Chiasmus',
+                desc: 'Überkreuzstellung einander entsprechender Satzglieder (Schema: A – B | B – A).',
+                lat: '„<span class="stil-highlight">Lupus improbus</span> (A-B) – <span class="stil-highlight">innocēns agnus</span> (B-A).“',
+                de: 'Der unverschämte Wolf – das unschuldige Lamm. (Spiegelung des Gegensatzes)'
+            },
+            {
+                name: 'Parallelismus',
+                desc: 'Gleichartiger Aufbau aufeinanderfolgender Wortgruppen oder Sätze (Schema: A – B | A – B).',
+                lat: '„<span class="stil-highlight">Vulpēs callida</span> (A-B) dēcipit, <span class="stil-highlight">corvus stultus</span> (A-B) āmittit.“',
+                de: 'Der schlaue Fuchs täuscht, der dumme Rabe verliert.'
+            },
+            {
+                name: 'Hyperbaton',
+                desc: 'Sperrung: Zwei grammatisch zusammengehörende Wörter (z. B. Substantiv + Adjektiv) werden durch andere Wörter getrennt.',
+                lat: '„<span class="stil-highlight">Raptum</span> corvus <span class="stil-highlight">cāseum</span> comesse voluit.“',
+                de: 'Den geraubten wollte der Rabe Käse fressen. (Hebt das gesperrte Wort hervor)'
+            },
+            {
+                name: 'Klimax',
+                desc: 'Steigerung vom Schwächeren zum Stärkeren in meist drei Stufen.',
+                lat: '„Rāna <span class="stil-highlight">īnflāvit pellem, iterum intumuit, rupta iacuit</span>.“',
+                de: 'Der Frosch blähte die Haut auf, schwoll erneut an, lag zerplatzt da.'
+            },
+            {
+                name: 'Personifikation',
+                desc: 'Tiere, Pflanzen oder abstrakte Begriffe (wie Neid, Hochmut) handeln und sprechen wie Menschen – das Grundprinzip jeder Fabel!',
+                lat: '„<span class="stil-highlight">Agnus</span> respondēns timēns <span class="stil-highlight">inquit</span>...“',
+                de: 'Das Lamm antwortete furchtsam und sprach... (Tiere als Menschentypen)'
+            },
+            {
+                name: 'Metapher',
+                desc: 'Bildlicher Ausdruck: Ein Wort wird in übertragener Bedeutung gebraucht (Verkürzter Vergleich ohne „wie“).',
+                lat: '„Tunc <span class="stil-highlight">latrō</span> (für den Wolf) iūrgiī causam intulit.“',
+                de: 'Da brachte der Straßenräuber (= der Wolf) einen Streitgrund vor.'
+            },
+            {
+                name: 'Ellipse',
+                desc: 'Auslassung eines leicht ergänzbaren Satzteils (oft einer Form von „esse“ oder eines Verbs).',
+                lat: '„Quid multa [dīcam]?“ / „Lupus [est] homō hominī.“',
+                de: 'Wozu viele [Worte machen]? / Ein Wolf [ist] der Mensch dem Menschen. (Kürze)'
+            },
+            {
+                name: 'Rhetorische Frage',
+                desc: 'Eine Scheinfrage, auf die keine Antwort erwartet wird, weil die Antwort offensichtlich ist.',
+                lat: '„<span class="stil-highlight">Quī possum facere quod quereris, lupe?</span>“',
+                de: 'Wie kann ich tun, worüber du klagst, Wolf? (= Ich kann es gar nicht!)'
+            }
+        ];
+
+        function renderStilmittelCards() {
+            const container = document.getElementById('stilmittel-cards-container');
+            container.innerHTML = '';
+            STILMITTEL_DATA.forEach(s => {
+                const div = document.createElement('div');
+                div.className = 'stil-card';
+                div.innerHTML = `
+                    <div>
+                        <div class="stil-title">${s.name}</div>
+                        <p class="stil-desc">${s.desc}</p>
+                    </div>
+                    <div class="stil-example">
+                        <span class="lat">${s.lat}</span>
+                        <span style="color:var(--text-muted); font-size:0.82rem;">${s.de}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function switchStilMode(mode) {
+            document.getElementById('stil-view-overview').style.display = mode === 'overview' ? 'block' : 'none';
+            document.getElementById('stil-view-detective').style.display = mode === 'detective' ? 'block' : 'none';
+            document.getElementById('ssub-overview').classList.toggle('active', mode === 'overview');
+            document.getElementById('ssub-detective').classList.toggle('active', mode === 'detective');
+            if (mode === 'detective') renderStilDetective();
+        }
+
+        const STIL_DETECTIVE_CASES = [
+            {
+                lat: '„Superior stābat lupus, longēque īnferior agnus.“',
+                de: 'Weiter oben stand der Wolf und weit unten das Lamm.',
+                correct: 'Antithese',
+                options: ['Antithese', 'Polysyndeton', 'Ellipse', 'Klimax'],
+                reason: '„superior“ (weiter oben) und „īnferior“ (weiter unten) sowie „lupus“ und „agnus“ werden als scharfer Gegensatz gegenübergestellt.'
+            },
+            {
+                lat: '„Vēnī, vīdī, vīcī.“',
+                de: 'Ich kam, ich sah, ich siegte.',
+                correct: 'Alliteration & Asyndeton',
+                options: ['Hyperbaton', 'Alliteration & Asyndeton', 'Rhetorische Frage', 'Personifikation'],
+                reason: 'Alle drei Wörter beginnen mit „v“ (Alliteration) und stehen ohne Bindewort „et“ (Asyndeton), um das rasche Tempo zu zeigen.'
+            },
+            {
+                lat: '„Quī possum facere quod quereris, lupe?“',
+                de: 'Wie kann ich tun, worüber du klagst, Wolf? (fragt das Lamm, das weiter unten steht)',
+                correct: 'Rhetorische Frage',
+                options: ['Metapher', 'Chiasmus', 'Rhetorische Frage', 'Polysyndeton'],
+                reason: 'Die Antwort („Gar nicht!“) ist völlig klar – das Lamm will mit dieser Scheinfrage die Lüge des Wolfes entlarven.'
+            },
+            {
+                lat: '„Raptum corvus cāseum comesse voluit.“',
+                de: 'Den geraubten wollte der Rabe Käse fressen.',
+                correct: 'Hyperbaton',
+                options: ['Hyperbaton', 'Anapher', 'Klimax', 'Ellipse'],
+                reason: 'Das Partizip „raptum“ (geraubten) und sein Bezugswort „cāseum“ (Käse) sind durch „corvus“ voneinander getrennt (= Sperrung).'
+            },
+            {
+                lat: '„Tunc fauce improbā latrō iūrgiī causam intulit.“',
+                de: 'Da brachte der Straßenräuber (= der Wolf) einen Grund zum Streit vor.',
+                correct: 'Metapher',
+                options: ['Parallelismus', 'Metapher', 'Anapher', 'Asyndeton'],
+                reason: 'Der Wolf wird nicht beim Namen genannt, sondern bildlich als „latrō“ (Straßenräuber) bezeichnet.'
+            },
+            {
+                lat: '„Tū mihi aquam turbāstī, tū maledīxistī!“',
+                de: 'Du hast mir das Wasser getrübt, du hast mich beschimpft!',
+                correct: 'Anapher',
+                options: ['Anapher', 'Ellipse', 'Chiasmus', 'Hyperbaton'],
+                reason: 'Das Pronomen „tū“ (du) wird am Anfang beider Teilsätze wiederholt, um die Anklage zu verstärken.'
+            },
+            {
+                lat: '„Lupus improbus – innocēns agnus.“',
+                de: 'Der unverschämte Wolf – das unschuldige Lamm.',
+                correct: 'Chiasmus',
+                options: ['Parallelismus', 'Chiasmus', 'Polysyndeton', 'Klimax'],
+                reason: 'Überkreuzstellung (A–B | B–A): Substantiv – Adjektiv | Adjektiv – Substantiv.'
+            },
+            {
+                lat: '„Vulpēs callida dēcipit, corvus stultus āmittit.“',
+                de: 'Der schlaue Fuchs täuscht, der dumme Rabe verliert.',
+                correct: 'Parallelismus',
+                options: ['Chiasmus', 'Parallelismus', 'Rhetorische Frage', 'Ellipse'],
+                reason: 'Gleichlaufender Satzbau (A–B–C | A–B–C): Substantiv + Adjektiv + Verb in genau derselben Reihenfolge.'
+            },
+            {
+                lat: '„Rāna īnflāvit pellem, iterum intumuit, rupta iacuit.“',
+                de: 'Der Frosch blähte die Haut auf, schwoll erneut an, lag zerplatzt da.',
+                correct: 'Klimax',
+                options: ['Klimax', 'Anapher', 'Rhetorische Frage', 'Polysyndeton'],
+                reason: 'Dreistufige Steigerung der Handlung bis zum tödlichen Höhepunkt (dem Zerplatzen).'
+            },
+            {
+                lat: '„Et lupus et vulpēs et corvus in fābulīs loquuntur.“',
+                de: 'Sowohl der Wolf als auch der Fuchs als auch der Rabe sprechen in den Fabeln.',
+                correct: 'Polysyndeton',
+                options: ['Asyndeton', 'Polysyndeton', 'Hyperbaton', 'Ellipse'],
+                reason: 'Mehrfache Wiederholung der Konjunktion „et“ bei einer Aufzählung.'
+            }
+        ];
+
+        let sdIndex = 0, sdScore = 0, sdAnswered = false;
+
+        function renderStilDetective() {
+            sdAnswered = false;
+            const item = STIL_DETECTIVE_CASES[sdIndex];
+            document.getElementById('sd-counter').textContent = `Fall ${sdIndex + 1} von ${STIL_DETECTIVE_CASES.length}`;
+            document.getElementById('sd-latin').textContent = item.lat;
+            document.getElementById('sd-german').textContent = `(${item.de})`;
+
+            const optWrap = document.getElementById('sd-options');
+            optWrap.innerHTML = '';
+            item.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkStilDetective(opt, btn);
+                optWrap.appendChild(btn);
+            });
+
+            document.getElementById('sd-feedback').className = 'feedback-banner';
+            document.getElementById('sd-next-btn').style.display = 'none';
+        }
+
+        function checkStilDetective(chosen, btn) {
+            if (sdAnswered) return;
+            sdAnswered = true;
+            const item = STIL_DETECTIVE_CASES[sdIndex];
+
+            document.querySelectorAll('#sd-options .option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === item.correct) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('sd-feedback');
+            if (chosen === item.correct) {
+                sdScore++;
+                document.getElementById('sd-score').textContent = sdScore;
+                btn.classList.add('correct');
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Richtig erkannt (${item.correct})!</strong> ${item.reason}`;
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `✘ <strong>Nicht ganz.</strong> Richtig ist <strong>${item.correct}</strong>: ${item.reason}`;
+            }
+
+            const nextBtn = document.getElementById('sd-next-btn');
+            nextBtn.textContent = (sdIndex < STIL_DETECTIVE_CASES.length - 1) ? 'Nächster Vers →' : 'Von vorn starten ↻';
+            nextBtn.style.display = 'inline-flex';
+            appState.stilDone = true;
+            saveState();
+        }
+
+        function nextStilDetective() {
+            sdIndex = (sdIndex + 1) % STIL_DETECTIVE_CASES.length;
+            if (sdIndex === 0) {
+                sdScore = 0;
+                document.getElementById('sd-score').textContent = '0';
+            }
+            renderStilDetective();
+        }
+
+        /* ===================================================================
+           MODUL 3: GLIEDERUNG EINER FABEL (ZUORDNUNGSSPIEL)
+           =================================================================== */
+        const FABLE_STRUCTURES = [
+            {
+                title: 'Lupus et agnus (Der Wolf und das Lamm)',
+                parts: [
+                    {
+                        role: 'Promythion',
+                        lat: '„(Oft unterdrücken Mächtige mit erfundenen Gründen die Unschuldigen.)“',
+                        de: 'Vorangestellte Warnung: Wer Macht hat, erfindet oft Ausreden, um Schwächere zu unterdrücken.'
+                    },
+                    {
+                        role: 'Ausgangssituation',
+                        lat: '„Ad rīvum eundem lupus et agnus vēnerant sitī compulsī; superior stābat lupus, longēque īnferior agnus.“',
+                        de: 'Ein Wolf und ein Lamm kommen durstig an denselben Bach; oben steht der Wolf, weit unten das Lamm.'
+                    },
+                    {
+                        role: 'Handlung / Konflikt',
+                        lat: '„Cūr turbulentam fēcistī mihi aquam bibentī? – Agnus respondēns: Quī possum facere quod quereris, lupe? Ā tē dēcurrit ad meōs haustūs liquor.“',
+                        de: 'Der Wolf behauptet, das Lamm trübe sein Wasser. Das Lamm widerlegt jede Lüge logisch, doch der Wolf erfindet immer neue Vorwürfe.'
+                    },
+                    {
+                        role: 'Ergebnis / Ausgang',
+                        lat: '„Atque ita correptum lacerat iniūstā nece.“',
+                        de: 'Schließlich packt der Wolf das unschuldige Lamm und zerreißt es durch einen ungerechten Tod.'
+                    },
+                    {
+                        role: 'Epimythion',
+                        lat: '„Haec propter illōs scrīpta est hominēs fābula, quī fictīs causīs innocentēs opprimunt.“',
+                        de: 'Diese Fabel wurde wegen jener Menschen geschrieben, die mit erfundenen Gründen Unschuldige unterdrücken.'
+                    }
+                ]
+            },
+            {
+                title: 'Vulpes et corvus (Der Fuchs und der Rabe)',
+                parts: [
+                    {
+                        role: 'Promythion',
+                        lat: '„Quī sē laudārī gaudet verbīs subdolīs, fērē dat poenās turpī paenitentiā.“',
+                        de: 'Wer sich freut, mit hinterlistigen Schmeichelworten gelobt zu werden, büßt dies meist mit schimpflicher Reue.'
+                    },
+                    {
+                        role: 'Ausgangssituation',
+                        lat: '„Cum dē fenestrā corvus raptum cāseum comesse vellet, celsā residēns arbore, hanc vīdit vulpēs...“',
+                        de: 'Ein Rabe sitzt mit einem gestohlenen Käse im Schnabel hoch auf einem Baum; ein hungriger Fuchs sieht ihn.'
+                    },
+                    {
+                        role: 'Handlung / Konflikt',
+                        lat: '„Ō quī tuārum, corve, pennārum est nitor! ... Sī vōcem habērēs, nūlla prior āles foret!“',
+                        de: 'Der schlaue Fuchs schmeichelt dem Raben über sein glänzendes Gefieder und lockt ihn, doch einmal seine Stimme zu zeigen.'
+                    },
+                    {
+                        role: 'Ergebnis / Ausgang',
+                        lat: '„At ille stultus, dum vult vōcem ostendere, ēmīsit ōre cāseum, quem celeriter dolōsa vulpēs avidīs rapuit dentibus.“',
+                        de: 'Der eitle Rabe öffnet zum Krächzen den Schnabel, lässt den Käse fallen und der listige Fuchs schnappt ihn sich sofort.'
+                    },
+                    {
+                        role: 'Epimythion',
+                        lat: '„Hāc rē probātur quantum ingenium valet; virtūte semper praevalet sapientia.“',
+                        de: 'Hierdurch wird bewiesen, wie viel Verstand vermag: Klugheit ist der bloßen Kraft stets überlegen.'
+                    }
+                ]
+            }
+        ];
+
+        let currentFableIdx = 0;
+        let currentShuffledParts = [];
+
+        function loadFableExercise(idx) {
+            currentFableIdx = idx;
+            document.getElementById('fab-btn-1').classList.toggle('active', idx === 0);
+            document.getElementById('fab-btn-2').classList.toggle('active', idx === 1);
+            shuffleCurrentFable();
+        }
+
+        function shuffleCurrentFable() {
+            const fable = FABLE_STRUCTURES[currentFableIdx];
+            currentShuffledParts = [...fable.parts].sort(() => Math.random() - 0.5);
+            const wrap = document.getElementById('fable-exercise-rows');
+            wrap.innerHTML = '';
+
+            const roles = ['Promythion', 'Ausgangssituation', 'Handlung / Konflikt', 'Ergebnis / Ausgang', 'Epimythion'];
+
+            currentShuffledParts.forEach((part, i) => {
+                const row = document.createElement('div');
+                row.className = 'fable-assign-row';
+                row.id = 'fable-row-' + i;
+                row.innerHTML = `
+                    <div class="fable-text-block">
+                        <div class="lat-line">${part.lat}</div>
+                        <div class="de-line">${part.de}</div>
+                    </div>
+                    <select class="fable-select" id="fable-sel-${i}">
+                        <option value="">-- Gliederungspunkt wählen --</option>
+                        ${roles.map(r => `<option value="${r}">${r}</option>`).join('')}
+                    </select>
+                `;
+                wrap.appendChild(row);
+            });
+
+            document.getElementById('fable-check-feedback').className = 'feedback-banner';
+        }
+
+        function checkFableAssignment() {
+            let correctCount = 0;
+            currentShuffledParts.forEach((part, i) => {
+                const sel = document.getElementById('fable-sel-' + i);
+                const row = document.getElementById('fable-row-' + i);
+                row.classList.remove('row-correct', 'row-wrong');
+                if (sel.value === part.role) {
+                    correctCount++;
+                    row.classList.add('row-correct');
+                } else {
+                    row.classList.add('row-wrong');
+                }
+            });
+
+            const fb = document.getElementById('fable-check-feedback');
+            if (correctCount === currentShuffledParts.length) {
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Perfekt! Alle 5 Gliederungspunkte von „${FABLE_STRUCTURES[currentFableIdx].title}“ sind richtig zugeordnet!</strong>`;
+                appState.fableDone = true;
+                saveState();
+            } else {
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `⚠️ Du hast <strong>${correctCount} von ${currentShuffledParts.length}</strong> richtig. Überprüfe die rot markierten Abschnitte (Tipp: <em>Pro</em>mythion = vorangestellte Moral, <em>Epi</em>mythion = nachgestellte Moral).`;
+            }
+        }
+
+        /* ===================================================================
+           MODUL 4: ADJEKTIVE (KNG-MATCH & STEIGERUNG)
+           =================================================================== */
+        function switchAdjMode(mode) {
+            ['rules', 'kng', 'comp'].forEach(m => {
+                document.getElementById('adj-view-' + m).style.display = (m === mode) ? 'block' : 'none';
+                document.getElementById('asub-' + m).classList.toggle('active', m === mode);
+            });
+            if (mode === 'kng') renderKngQuestion();
+            if (mode === 'comp') renderCompQuestion();
+        }
+
+        const KNG_TASKS = [
+            {
+                adjInfo: 'callidus, -a, -um (schlau)',
+                noun: 'vulpēs',
+                trans: 'der schlaue Fuchs (Nom. Sg.)',
+                correct: 'callida',
+                options: ['callidus', 'callida', 'callidum', 'callidae'],
+                hint: 'vulpēs (Gen. vulpis) ist trotz der Endung -ēs ein Femininum (die Füchsin / der Fuchs). Nom. Sg. Fem. der a-Deklination = -a!'
+            },
+            {
+                adjInfo: 'improbus, -a, -um (unverschämt)',
+                noun: 'cum lupō',
+                trans: 'mit dem unverschämten Wolf (Abl. Sg.)',
+                correct: 'improbō',
+                options: ['improbus', 'improbum', 'improbō', 'improbī'],
+                hint: 'cum + Ablativ! lupō steht im Abl. Sg. Mask. (o-Deklination) → improbō.'
+            },
+            {
+                adjInfo: 'fortis, forte (tapfer, stark)',
+                noun: 'cum lupō',
+                trans: 'mit dem starken Wolf (Abl. Sg.)',
+                correct: 'fortī',
+                options: ['forte', 'fortī', 'fortō', 'fortis'],
+                hint: 'Achtung! fortis, forte gehört zur 3. Deklination (i-Stamm). Der Ablativ Singular endet dort auf -ī (nicht -ō)!'
+            },
+            {
+                adjInfo: 'parvus, -a, -um (klein)',
+                noun: 'animal',
+                trans: 'das kleine Tier (Nom. Sg.)',
+                correct: 'parvum',
+                options: ['parvus', 'parva', 'parvum', 'parvī'],
+                hint: 'animal (Gen. animālis) ist ein Neutrum! Nom. Sg. Neutrum der o-Deklination = -um.'
+            },
+            {
+                adjInfo: 'stultus, -a, -um (dumm)',
+                noun: 'corvum',
+                trans: 'den dummen Raben (Akk. Sg.)',
+                correct: 'stultum',
+                options: ['stultus', 'stultō', 'stultum', 'stultōs'],
+                hint: 'corvum ist Akk. Sg. Mask. (o-Deklination) → stultum.'
+            },
+            {
+                adjInfo: 'innocēns, Gen. innocentis (unschuldig)',
+                noun: 'agnum',
+                trans: 'das unschuldige Lamm (Akk. Sg.)',
+                correct: 'innocentem',
+                options: ['innocēns', 'innocentem', 'innocentum', 'innocentī'],
+                hint: 'innocēns gehört zur 3. Deklination (Stamm: innocent-). Akk. Sg. Mask. der 3. Deklination endet auf -em!'
+            },
+            {
+                adjInfo: 'raptus, -a, -um (geraubt)',
+                noun: 'cāseum',
+                trans: 'den geraubten Käse (Akk. Sg.)',
+                correct: 'raptum',
+                options: ['raptus', 'raptam', 'raptum', 'raptō'],
+                hint: 'cāseus, -ī, m. ist maskulin! Akk. Sg. Mask. = raptum.'
+            },
+            {
+                adjInfo: 'avidus, -a, -um (gierig)',
+                noun: 'canēs',
+                trans: 'die gierigen Hunde (Nom. Pl.)',
+                correct: 'avidī',
+                options: ['avidēs', 'avidī', 'avida', 'avidōs'],
+                hint: 'canis ist maskulin. Nom. Pl. Mask. der o-Deklination endet auf -ī (auch wenn canēs auf -ēs endet)!'
+            },
+            {
+                adjInfo: 'fictus, -a, -um (erfunden)',
+                noun: 'causīs',
+                trans: 'durch erfundene Gründe (Abl. Pl.)',
+                correct: 'fictīs',
+                options: ['fictās', 'fictae', 'fictīs', 'fictōs'],
+                hint: 'causa, -ae, f. steht hier im Ablativ Plural (causīs) → fictīs.'
+            },
+            {
+                adjInfo: 'ācer, ācris, ācre (heftig, scharf)',
+                noun: 'fābula',
+                trans: 'die scharfsinnige Fabel (Nom. Sg.)',
+                correct: 'ācris',
+                options: ['ācer', 'ācris', 'ācre', 'ācra'],
+                hint: 'ācer (m.), ācris (f.), ācre (n.) ist ein dreiendiges Adjektiv der 3. Deklination. fābula ist Femininum → ācris!'
+            }
+        ];
+
+        let kngIdx = 0, kngScore = 0, kngAnswered = false;
+
+        function renderKngQuestion() {
+            kngAnswered = false;
+            const t = KNG_TASKS[kngIdx];
+            document.getElementById('kng-counter').textContent = `Aufgabe ${kngIdx + 1} von ${KNG_TASKS.length}`;
+            document.getElementById('kng-task-desc').innerHTML = `Ergänze das Adjektiv <strong>${t.adjInfo}</strong> passend zum Bezugswort:`;
+            document.getElementById('kng-noun').textContent = t.noun;
+            document.getElementById('kng-blank').textContent = '???';
+            document.getElementById('kng-translation').textContent = `(${t.trans})`;
+            document.getElementById('kng-hint-text').style.display = 'none';
+            document.getElementById('kng-hint-text').textContent = t.hint;
+
+            const optWrap = document.getElementById('kng-options');
+            optWrap.innerHTML = '';
+            t.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.style.fontFamily = 'var(--font-serif)';
+                btn.style.fontWeight = '700';
+                btn.textContent = opt;
+                btn.onclick = () => checkKngAnswer(opt, btn);
+                optWrap.appendChild(btn);
+            });
+
+            document.getElementById('kng-feedback').className = 'feedback-banner';
+            document.getElementById('kng-next-btn').style.display = 'none';
+        }
+
+        function toggleKngHint() {
+            const el = document.getElementById('kng-hint-text');
+            el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+        }
+
+        function checkKngAnswer(chosen, btn) {
+            if (kngAnswered) return;
+            kngAnswered = true;
+            const t = KNG_TASKS[kngIdx];
+            document.getElementById('kng-blank').textContent = t.correct;
+
+            document.querySelectorAll('#kng-options .option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === t.correct) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('kng-feedback');
+            if (chosen === t.correct) {
+                kngScore++;
+                document.getElementById('kng-score').textContent = kngScore;
+                btn.classList.add('correct');
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Optime!</strong> <em>${t.noun} ${t.correct}</em> stimmt in Kasus, Numerus und Genus exakt überein.`;
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `✘ <strong>Nicht ganz.</strong> Richtig ist <strong>${t.correct}</strong>. (${t.hint})`;
+            }
+
+            const nextBtn = document.getElementById('kng-next-btn');
+            nextBtn.textContent = (kngIdx < KNG_TASKS.length - 1) ? 'Nächste KNG-Übung →' : 'Neu starten ↻';
+            nextBtn.style.display = 'inline-flex';
+            appState.adjDone = true;
+            saveState();
+        }
+
+        function nextKngQuestion() {
+            kngIdx = (kngIdx + 1) % KNG_TASKS.length;
+            if (kngIdx === 0) {
+                kngScore = 0;
+                document.getElementById('kng-score').textContent = '0';
+            }
+            renderKngQuestion();
+        }
+
+        // Steigerungs-Trainer
+        const COMP_TASKS = [
+            {
+                q: 'Wie lautet der Superlativ zu „bonus, -a, -um“ (gut)?',
+                correct: 'optimus, -a, -um',
+                options: ['bonissimus, -a, -um', 'optimus, -a, -um', 'pessimus, -a, -um', 'maximus, -a, -um'],
+                explain: 'bonus hat unregelmäßige Steigerungsformen: bonus (gut) – melior (besser) – optimus (der beste / sehr gut).'
+            },
+            {
+                q: 'Wie lautet der Komparativ zu „magnus, -a, -um“ (groß)?',
+                correct: 'maior, maius',
+                options: ['magnior, magnius', 'minor, minus', 'maior, maius', 'peior, peius'],
+                explain: 'magnus (groß) – maior, maius (größer) – maximus, -a, -um (der größte).'
+            },
+            {
+                q: 'Welche Steigerungsstufe ist die Form „callidior“ (von callidus = schlau)?',
+                correct: 'Komparativ (schlauer)',
+                options: ['Positiv (schlau)', 'Komparativ (schlauer)', 'Superlativ (am schlausten)', 'Genitiv Plural'],
+                explain: 'Die Endung -ior (m./f.) bzw. -ius (n.) ist das typische Kennzeichen für den regelmäßigen Komparativ.'
+            },
+            {
+                q: 'Wie lautet der Superlativ zu „malus, -a, -um“ (schlecht, böse)?',
+                correct: 'pessimus, -a, -um',
+                options: ['malissimus, -a, -um', 'minimus, -a, -um', 'pessimus, -a, -um', 'optimus, -a, -um'],
+                explain: 'malus (schlecht) – peior, peius (schlechter) – pessimus, -a, -um (der schlechteste).'
+            },
+            {
+                q: 'Was bedeutet „minor, minus“ (Komparativ zu parvus)?',
+                correct: 'kleiner / geringer',
+                options: ['größer', 'besser', 'kleiner / geringer', 'am kleinsten'],
+                explain: 'parvus (klein) – minor, minus (kleiner) – minimus, -a, -um (der kleinste).'
+            },
+            {
+                q: 'Wie bildet man den regelmäßigen Superlativ zu „stultus, -a, -um“ (dumm)?',
+                correct: 'stultissimus, -a, -um',
+                options: ['stultior, stultius', 'stultissimus, -a, -um', 'stultē', 'stultārum'],
+                explain: 'Regelmäßiger Superlativ: Adjektivstamm (stult-) + -issimus, -a, -um (= der dümmste / sehr dumm).'
+            },
+            {
+                q: 'Welche Form ist der Komparativ Neutrum zu „bonus“?',
+                correct: 'melius',
+                options: ['melior', 'melius', 'optimum', 'peius'],
+                explain: 'Im Komparativ endet Maskulinum/Femininum auf -ior (melior) und das Neutrum auf -ius (melius).'
+            },
+            {
+                q: 'Wie übersetzt man den Superlativ „lupus improbissimus“ am besten?',
+                correct: 'der äußerst unverschämte / unverschämteste Wolf',
+                options: ['der unverschämte Wolf', 'der unverschämtere Wolf', 'der äußerst unverschämte / unverschämteste Wolf', 'die unverschämten Wölfe'],
+                explain: 'Der Superlativ (-issimus) drückt den höchsten Grad aus („der ...-ste“ oder „äußerst / sehr ...“).'
+            }
+        ];
+
+        let compIdx = 0, compScore = 0, compAnswered = false;
+
+        function renderCompQuestion() {
+            compAnswered = false;
+            const item = COMP_TASKS[compIdx];
+            document.getElementById('comp-counter').textContent = `Frage ${compIdx + 1} von ${COMP_TASKS.length}`;
+            document.getElementById('comp-question').textContent = item.q;
+
+            const optWrap = document.getElementById('comp-options');
+            optWrap.innerHTML = '';
+            item.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkCompAnswer(opt, btn);
+                optWrap.appendChild(btn);
+            });
+
+            document.getElementById('comp-feedback').className = 'feedback-banner';
+            document.getElementById('comp-next-btn').style.display = 'none';
+        }
+
+        function checkCompAnswer(chosen, btn) {
+            if (compAnswered) return;
+            compAnswered = true;
+            const item = COMP_TASKS[compIdx];
+
+            document.querySelectorAll('#comp-options .option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === item.correct) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('comp-feedback');
+            if (chosen === item.correct) {
+                compScore++;
+                document.getElementById('comp-score').textContent = compScore;
+                btn.classList.add('correct');
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Richtig!</strong> ${item.explain}`;
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `✘ <strong>Falsch.</strong> ${item.explain}`;
+            }
+
+            const nextBtn = document.getElementById('comp-next-btn');
+            nextBtn.textContent = (compIdx < COMP_TASKS.length - 1) ? 'Nächste Steigerungsfrage →' : 'Neu starten ↻';
+            nextBtn.style.display = 'inline-flex';
+            appState.adjDone = true;
+            saveState();
+        }
+
+        function nextCompQuestion() {
+            compIdx = (compIdx + 1) % COMP_TASKS.length;
+            if (compIdx === 0) {
+                compScore = 0;
+                document.getElementById('comp-score').textContent = '0';
+            }
+            renderCompQuestion();
+        }
+
+        /* ===================================================================
+           MODUL 5: ABSCHLUSS-KLASSENARBEIT-SIMULATION (12 MIX-FRAGEN)
+           =================================================================== */
+        const EXAM_QUESTIONS = [
+            {
+                cat: 'Lernwortschatz',
+                q: 'Was bedeutet das lateinische Verb „dēcipere“ (dēcipiō, dēcēpī, dēceptum)?',
+                options: ['loben, preisen', 'täuschen, betrügen, hereinlegen', 'anschwellen, sich aufblähen', 'ermahnen, warnen'],
+                correct: 1,
+                explain: 'dēcipere bedeutet „täuschen, betrügen“ (z. B. täuscht der Fuchs den Raben).'
+            },
+            {
+                cat: 'Lernwortschatz',
+                q: 'Welches Genus hat das Substantiv „vulpēs, vulpis“ (der Fuchs)?',
+                options: ['Maskulinum (m.)', 'Femininum (f.)', 'Neutrum (n.)', 'Es hat kein Genus'],
+                correct: 1,
+                explain: 'vulpēs, vulpis ist im Lateinischen immer Femininum (f.) – deshalb heißt es „vulpēs callida“!'
+            },
+            {
+                cat: 'Lernwortschatz',
+                q: 'Was bedeutet der Phaedrus-Satz: „Āmittit meritō proprium quī aliēnum appetit“?',
+                options: [
+                    'Wer andere lobt, gewinnt viele Freunde.',
+                    'Es verliert zu Recht sein Eigentum, wer nach Fremdem giert.',
+                    'Der Wolf und das Lamm trinken gemeinsam am Bach.',
+                    'Niemand kann dem Richter entkommen.'
+                ],
+                correct: 1,
+                explain: 'Das ist die berühmte Moral (Promythion) aus der Fabel vom Hund mit dem Fleischstück im Fluss.'
+            },
+            {
+                cat: 'Stilmittel',
+                q: 'Welches Stilmittel liegt in „Superior stābat lupus, longēque īnferior agnus“ vor?',
+                options: ['Polysyndeton', 'Rhetorische Frage', 'Antithese', 'Ellipse'],
+                correct: 2,
+                explain: 'Gegenüberstellung von „superior“ (weiter oben) und „īnferior“ (weiter unten) = Antithese.'
+            },
+            {
+                cat: 'Stilmittel',
+                q: 'Warum verwendet Phaedrus in „Raptum corvus cāseum comesse voluit“ ein Hyperbaton (Sperrung von raptum ... cāseum)?',
+                options: [
+                    'Weil er die Endung vergessen hat',
+                    'Um das geraubte Beutestück (den Käse) besonders hervorzuheben',
+                    'Um eine rhetorische Frage zu stellen',
+                    'Um das Tempo durch fehlende Bindewörter zu beschleunigen'
+                ],
+                correct: 1,
+                explain: 'Das Hyperbaton trennt zusammengehörende Wörter, um sie im Vers stärker zu betonen.'
+            },
+            {
+                cat: 'Stilmittel',
+                q: 'Wie nennt man eine Aufzählung OHNE verbindende Konjunktionen (wie z. B. „Vēnī, vīdī, vīcī“)?',
+                options: ['Polysyndeton', 'Asyndeton', 'Anapher', 'Metapher'],
+                correct: 1,
+                explain: 'Asyndeton (griech. „unverbunden“) beschleunigt die Erzählung.'
+            },
+            {
+                cat: 'Gliederung einer Fabel',
+                q: 'Wie nennt man die VORANGESTELLTE Lehre am Beginn einer Phaedrus-Fabel?',
+                options: ['Epimythion', 'Exposition', 'Promythion', 'Pointe'],
+                correct: 2,
+                explain: 'Promythion (pro = vor) steht vor der Handlung; Epimythion (epi = nach) steht am Ende.'
+            },
+            {
+                cat: 'Gliederung einer Fabel',
+                q: 'In welchem Abschnitt einer Fabel werden Ort, Zeit und die typischen Eigenschaften der Tiere vorgestellt?',
+                options: ['Im Epimythion', 'In der Ausgangssituation (Exposition)', 'Im Ergebnis / Ausgang', 'Im Promythion'],
+                correct: 1,
+                explain: 'Die Ausgangssituation (Exposition) führt in Schauplatz und Figuren ein.'
+            },
+            {
+                cat: 'Gliederung einer Fabel',
+                q: 'Wozu gehört der Satz „At ille stultus ēmīsit ōre cāseum, quem celeriter vulpēs rapuit“ in der Fabel „Vulpes et corvus“?',
+                options: ['Promythion', 'Ausgangssituation', 'Ergebnis / Ausgang (Pointe)', 'Epimythion'],
+                correct: 2,
+                explain: 'Hier entscheidet sich der Konflikt mit der Pointe: Der Rabe verliert den Käse an den Fuchs.'
+            },
+            {
+                cat: 'Adjektive & KNG',
+                q: 'Welche Form passt KNG-kongruent zu „cum lupō ...“ (mit dem mutigen Wolf – audāx, Gen. audācis)?',
+                options: ['audāx', 'audācō', 'audācī', 'audācem'],
+                correct: 2,
+                explain: 'audāx gehört zur 3. Deklination (i-Stamm); der Ablativ Singular endet auf -ī → cum lupō audācī.'
+            },
+            {
+                cat: 'Adjektive & KNG',
+                q: 'Welche Form von „stultus, -a, -um“ passt zu „rāna ...“ (der dumme Frosch, Nom. Sg.)?',
+                options: ['stultus', 'stulta', 'stultum', 'stultae'],
+                correct: 1,
+                explain: 'rāna, -ae, f. ist Femininum Singular Nominativ → rāna stulta.'
+            },
+            {
+                cat: 'Adjektive & KNG',
+                q: 'Welche Steigerungsreihe ist komplett richtig?',
+                options: [
+                    'bonus – melior – optimus',
+                    'magnus – minor – maximus',
+                    'malus – melior – pessimus',
+                    'parvus – maior – minimus'
+                ],
+                correct: 0,
+                explain: 'bonus (gut) – melior (besser) – optimus (der beste) ist die korrekte Reihe!'
+            }
+        ];
+
+        let exIdx = 0, exScore = 0, exAnswered = false;
+        let exWrongCategories = {};
+
+        function renderExamQuestion() {
+            exAnswered = false;
+            const q = EXAM_QUESTIONS[exIdx];
+            document.getElementById('ex-progress').textContent = `Aufgabe ${exIdx + 1} von ${EXAM_QUESTIONS.length}`;
+            document.getElementById('ex-category').textContent = q.cat;
+            document.getElementById('ex-score').textContent = exScore;
+            document.getElementById('ex-question').textContent = q.q;
+
+            const optWrap = document.getElementById('ex-options');
+            optWrap.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<strong style="color:var(--terracotta);">${['A', 'B', 'C', 'D'][i]})</strong> <span>${opt}</span>`;
+                btn.onclick = () => checkExamAnswer(i, btn);
+                optWrap.appendChild(btn);
+            });
+
+            document.getElementById('ex-feedback').className = 'feedback-banner';
+            document.getElementById('ex-next-btn').style.display = 'none';
+        }
+
+        function checkExamAnswer(chosenIdx, btn) {
+            if (exAnswered) return;
+            exAnswered = true;
+            const q = EXAM_QUESTIONS[exIdx];
+
+            document.querySelectorAll('#ex-options .option-btn').forEach((b, i) => {
+                b.disabled = true;
+                if (i === q.correct) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('ex-feedback');
+            if (chosenIdx === q.correct) {
+                exScore++;
+                document.getElementById('ex-score').textContent = exScore;
+                btn.classList.add('correct');
+                fb.className = 'feedback-banner show ok';
+                fb.innerHTML = `✔ <strong>Richtig!</strong> ${q.explain}`;
+            } else {
+                btn.classList.add('wrong');
+                exWrongCategories[q.cat] = (exWrongCategories[q.cat] || 0) + 1;
+                fb.className = 'feedback-banner show err';
+                fb.innerHTML = `✘ <strong>Leider falsch.</strong> ${q.explain}`;
+            }
+
+            const nextBtn = document.getElementById('ex-next-btn');
+            nextBtn.textContent = (exIdx < EXAM_QUESTIONS.length - 1) ? 'Nächste Aufgabe →' : 'Auswertung & Note anzeigen 🏆';
+            nextBtn.style.display = 'inline-flex';
+        }
+
+        function nextExamQuestion() {
+            exIdx++;
+            if (exIdx < EXAM_QUESTIONS.length) {
+                renderExamQuestion();
+            } else {
+                showExamResult();
+            }
+        }
+
+        function showExamResult() {
+            document.getElementById('exam-active-area').style.display = 'none';
+            const resArea = document.getElementById('exam-result-area');
+            resArea.style.display = 'block';
+
+            if (exScore > appState.examBestScore) {
+                appState.examBestScore = exScore;
+                saveState();
+            }
+
+            let gradeNum = '4', gradeLatin = 'Satis!', headline = 'Bestanden – bleib dran!';
+            if (exScore >= 11) {
+                gradeNum = '1'; gradeLatin = 'Optime!'; headline = 'Hervorragend – bereit für die Arbeit!';
+            } else if (exScore >= 9) {
+                gradeNum = '2'; gradeLatin = 'Bene!'; headline = 'Sehr gut gemacht!';
+            } else if (exScore >= 7) {
+                gradeNum = '3'; gradeLatin = 'Non male!'; headline = 'Gute Basis – ein paar Themen noch vertiefen!';
+            } else {
+                gradeNum = '4-5'; gradeLatin = 'Repete!'; headline = 'Wiederhole die Module noch einmal in Ruhe!';
+            }
+
+            document.getElementById('ex-grade-num').textContent = gradeNum;
+            document.getElementById('ex-grade-latin').textContent = gradeLatin;
+            document.getElementById('ex-result-headline').textContent = headline;
+            document.getElementById('ex-result-summary').textContent = `Du hast ${exScore} von ${EXAM_QUESTIONS.length} Punkten erreicht.`;
+
+            const weakBox = document.getElementById('ex-weakness-box');
+            const weakKeys = Object.keys(exWrongCategories);
+            if (weakKeys.length === 0) {
+                weakBox.innerHTML = `<strong>🏛️ Auswertung:</strong> Keine Fehler! Du beherrschst alle vier Themenbereiche (Vokabeln, Stilmittel, Fabelgliederung und Adjektive) sicher.`;
+            } else {
+                weakBox.innerHTML = `<strong>📌 Empfehlung zur Wiederholung:</strong><br>` +
+                    weakKeys.map(k => `• <strong>${k}:</strong> ${exWrongCategories[k]} Fehler – schau dir dieses Modul noch einmal kurz an.`).join('<br>');
+            }
+        }
+
+        function restartExam() {
+            exIdx = 0;
+            exScore = 0;
+            exWrongCategories = {};
+            document.getElementById('exam-result-area').style.display = 'none';
+            document.getElementById('exam-active-area').style.display = 'block';
+            renderExamQuestion();
+        }
+
+        /* ===================================================================
+           INITIALISIERUNG BEIM LADEN
+           =================================================================== */
+        window.onload = function () {
+            loadState();
+            renderVocabCard();
+            renderVocabTable();
+            renderStilmittelCards();
+            loadFableExercise(0);
+            renderExamQuestion();
+        };
+    </script>
+</body>
+</html>
