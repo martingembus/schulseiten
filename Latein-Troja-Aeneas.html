@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latein-Trainer: 2. Klassenarbeit (Lektion 14 – Troja & Aeneas)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FDFBF7',
+              100: '#F7F2E8',
+              200: '#EFE5D1',
+              300: '#E2D0B0',
+              800: '#4A3F32',
+              900: '#2E261E'
+            },
+            terracotta: {
+              500: '#C85A32',
+              600: '#B04A25',
+              700: '#8F391A',
+              100: '#FBECE6'
+            },
+            antique: {
+              700: '#264653',
+              800: '#1D3540',
+              900: '#14252D',
+              100: '#E6EFF2'
+            },
+            gold: {
+              500: '#D4A338',
+              100: '#FBF4E2'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2E261E;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .tab-active {
+      background-color: #1D3540;
+      color: #FDFBF7;
+      box-shadow: 0 4px 12px rgba(29, 53, 64, 0.22);
+    }
+    /* Custom scrollbar for smooth horizontal tab scrolling on small screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- Top Header -->
+  <header class="bg-antique-800 text-sand-50 border-b-4 border-terracotta-500 shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-terracotta-500 flex items-center justify-center text-white font-serif font-bold text-xl sm:text-2xl shadow-inner">
+          SPQR
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-sand-50">
+            Latein-Trainer · Lektion 14
+          </h1>
+          <p class="text-xs sm:text-sm text-sand-200">
+            Vorbereitung 2. Klassenarbeit (14.12.2026) · Troja &amp; Aeneas
+          </p>
+        </div>
+      </div>
+
+      <!-- Score & Progress Pill -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-antique-900/90 border border-antique-700 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-gold-500 text-lg">★</span>
+            <span id="scoreDisplay" class="font-bold text-sm sm:text-base text-white">0</span>
+            <span class="text-xs text-sand-300 hidden sm:inline">Punkte</span>
+          </div>
+          <div class="h-4 w-px bg-antique-700"></div>
+          <div class="flex items-center gap-2">
+            <div class="w-20 sm:w-28 bg-antique-700 h-2 rounded-full overflow-hidden">
+              <div id="globalProgressBar" class="bg-gold-500 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="globalProgressText" class="text-xs font-semibold text-sand-200">0%</span>
+          </div>
+        </div>
+
+        <button onclick="openResetModal()" title="Fortschritt zurücksetzen" class="p-2.5 rounded-xl bg-antique-700 hover:bg-terracotta-600 text-sand-100 transition-colors text-xs sm:text-sm font-medium flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-sand-100 border-t border-sand-300 px-2 sm:px-4 py-2 overflow-x-auto no-scrollbar">
+      <div class="max-w-6xl mx-auto flex gap-1.5 sm:gap-2 min-w-max">
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn tab-active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-sand-800 hover:bg-sand-200">
+          <span>1. Vokabeln &amp; is, ea, id</span>
+          <span id="badge-vocab" class="text-[11px] px-1.5 py-0.5 rounded-full bg-sand-200 text-sand-900 font-bold">0/36</span>
+        </button>
+        <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-sand-800 hover:bg-sand-200">
+          <span>2. PPP + esse &amp; Neutrum</span>
+          <span id="badge-grammar" class="text-[11px] px-1.5 py-0.5 rounded-full bg-sand-200 text-sand-900 font-bold">Neu!</span>
+        </button>
+        <button onclick="switchTab('predicates')" id="tab-predicates" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-sand-800 hover:bg-sand-200">
+          <span>3. Prädikate bestimmen</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 font-bold">Aufg. 1</span>
+        </button>
+        <button onclick="switchTab('workshop')" id="tab-workshop" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-sand-800 hover:bg-sand-200">
+          <span>4. KNG &amp; Verbformen</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 font-bold">Aufg. 3 &amp; 4</span>
+        </button>
+        <button onclick="switchTab('translation')" id="tab-translation" class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-sand-800 hover:bg-sand-200">
+          <span>5. Probe-Text &amp; Interpretation</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 font-bold">50% Note</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Quick Checklist Banner -->
+    <div class="mb-6 bg-white border border-sand-300 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <span class="text-2xl">📜</span>
+        <div class="text-xs sm:text-sm text-sand-800">
+          <strong class="text-antique-800">Wichtig für Montag (14.12.):</strong> Futur kommt <strong>nicht</strong> dran! Schwerpunkt sind die <strong>3 Vergangenheitstempora (Aktiv &amp; Passiv)</strong>, besonders <strong>PPP + esse</strong>, <strong>Neutrum 3. Dekl.</strong>, <strong>is, ea, id</strong> sowie der Inhalt von <strong>L. 14 („Jupiters Plan“)</strong>.
+        </div>
+      </div>
+      <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-gold-100 text-sand-900 border border-gold-500/30 shrink-0 text-center">
+        Übersetzung = 50% der Note
+      </span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: VOKABEL-TRAINER & IS, EA, ID                               -->
+    <!-- ===================================================================== -->
+    <section id="section-vocab" class="space-y-8">
+      <!-- Sub-navigation for Vocab -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-sand-100 p-3 rounded-2xl border border-sand-300">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setVocabMode('cards')" id="vmode-cards" class="px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta-500 text-white shadow-sm transition">
+            🗂️ Karteikarten (36)
+          </button>
+          <button onclick="setVocabMode('quiz')" id="vmode-quiz" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-sand-800 border border-sand-300 hover:bg-sand-200 transition">
+            🎯 Vokabel-Quiz
+          </button>
+          <button onclick="setVocabMode('iseaid')" id="vmode-iseaid" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-sand-800 border border-sand-300 hover:bg-sand-200 transition">
+            📊 Tabelle &amp; Übung: is, ea, id
+          </button>
+        </div>
+        <div class="text-xs sm:text-sm font-medium text-sand-800 px-2">
+          Gelernt: <strong id="learnedVocabCount" class="text-terracotta-600">0</strong> / 36 Vokabeln
+        </div>
+      </div>
+
+      <!-- 1A. Flashcards -->
+      <div id="vocab-cards-view" class="space-y-6">
+        <div class="max-w-xl mx-auto">
+          <!-- Filter -->
+          <div class="flex justify-center gap-2 mb-4">
+            <button onclick="filterCards('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-antique-800 text-white">Alle (36)</button>
+            <button onclick="filterCards('unlearned')" id="filter-unlearned" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sand-300 text-sand-800">Noch üben</button>
+            <button onclick="filterCards('verbs')" id="filter-verbs" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sand-300 text-sand-800">Verben (PPP-Check)</button>
+          </div>
+
+          <!-- Flashcard -->
+          <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+            <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden bg-white border-2 border-sand-300 rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+                <div class="w-full flex justify-between items-center text-xs font-semibold text-sand-800">
+                  <span id="cardIndexBadge" class="px-2.5 py-1 rounded-lg bg-sand-100">Karte 1 / 36</span>
+                  <span id="cardTypeBadge" class="px-2.5 py-1 rounded-lg bg-antique-100 text-antique-800">Wortart</span>
+                </div>
+                <div>
+                  <p id="cardLatinMain" class="font-serif text-3xl sm:text-4xl font-bold text-antique-900 mb-2">ā / ab</p>
+                  <p id="cardLatinSub" class="text-sm sm:text-base text-terracotta-600 font-medium">Präp. m. Abl.</p>
+                </div>
+                <p class="text-xs text-sand-800/70 flex items-center gap-1">
+                  <span>Tippen zum Umdrehen</span> 🔄
+                </p>
+              </div>
+
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-antique-800 text-sand-50 border-2 border-antique-700 rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+                <div class="w-full flex justify-between items-center text-xs">
+                  <span class="px-2.5 py-1 rounded-lg bg-antique-700 text-sand-200">Bedeutung &amp; Lernhilfe</span>
+                  <span id="cardMasteredStatus" class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-500 font-semibold">Offen</span>
+                </div>
+                <div class="space-y-3">
+                  <p id="cardGerman" class="text-2xl sm:text-3xl font-bold text-white">von, von ... her</p>
+                  <div id="cardTipBox" class="bg-antique-900/80 border border-antique-700 rounded-xl p-3 text-xs sm:text-sm text-sand-200">
+                    Steht beim Passiv oft für den Urheber („von wem?“): ā Graecīs = von den Griechen.
+                  </div>
+                </div>
+                <p class="text-xs text-sand-300">Tippen für Vorderseite</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="prevCard()" class="px-4 py-3 rounded-xl bg-white border border-sand-300 hover:bg-sand-100 font-semibold text-sm text-sand-900 transition">
+              ← Zurück
+            </button>
+            <button onclick="toggleCardLearned()" id="btnMarkLearned" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+              <span>✓ Kann ich sicher!</span>
+            </button>
+            <button onclick="nextCard()" class="px-4 py-3 rounded-xl bg-antique-800 hover:bg-antique-900 text-white font-semibold text-sm transition">
+              Weiter →
+            </button>
+          </div>
+        </div>
+
+        <!-- Complete Vocabulary Accordion Table -->
+        <div class="bg-white rounded-2xl border border-sand-300 p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-antique-800">Alle 36 Wiederholungsvokabeln im Überblick</h3>
+            <input type="text" id="vocabSearchInput" oninput="renderVocabTable()" placeholder="Vokabel suchen (z.B. relinquo, retten)..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-terracotta-500" />
+          </div>
+          <div class="overflow-x-auto max-h-96 overflow-y-auto rounded-xl border border-sand-200">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-sand-100 text-sand-900 sticky top-0">
+                <tr>
+                  <th class="p-3 font-bold border-b border-sand-300">Latein</th>
+                  <th class="p-3 font-bold border-b border-sand-300">Stammformen / Zusatz</th>
+                  <th class="p-3 font-bold border-b border-sand-300">Deutsch</th>
+                  <th class="p-3 font-bold border-b border-sand-300 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTableBody" class="divide-y divide-sand-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. Vocabulary Quiz -->
+      <div id="vocab-quiz-view" class="hidden max-w-2xl mx-auto">
+        <div class="bg-white rounded-3xl border border-sand-300 p-6 sm:p-8 shadow-md space-y-6">
+          <div class="flex justify-between items-center">
+            <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold">Vokabel-Check</span>
+            <span id="vQuizStreak" class="text-xs sm:text-sm font-semibold text-antique-700">Serie: 0 🔥</span>
+          </div>
+
+          <div class="text-center py-4 bg-sand-50 rounded-2xl border border-sand-200">
+            <p class="text-xs uppercase tracking-wider text-sand-800 mb-1">Was heißt auf Deutsch?</p>
+            <h3 id="vQuizPrompt" class="font-serif text-2xl sm:text-3xl font-bold text-antique-900">relinquere</h3>
+            <p id="vQuizSub" class="text-sm text-terracotta-600 mt-1">relinquō, relīquī, relictum</p>
+          </div>
+
+          <div id="vQuizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div id="vQuizFeedback" class="hidden p-4 rounded-2xl text-sm"></div>
+
+          <div class="flex justify-end">
+            <button onclick="nextVocabQuiz()" id="vQuizNextBtn" class="hidden px-5 py-2.5 rounded-xl bg-antique-800 text-white font-semibold text-sm hover:bg-antique-900">
+              Nächste Vokabel →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. is, ea, id Table & Drill -->
+      <div id="vocab-iseaid-view" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-antique-900">Pronomen: is, ea, id</h3>
+              <p class="text-sm text-sand-800">Bedeutung: <strong>dieser, diese, dieses</strong> (als Begleiter) oder <strong>er, sie, es</strong> (alleinstehend). <span class="text-terracotta-600 font-medium">Merke: Genitiv Singular = eius (nicht „seiner“ bei Reflexivität!).</span></p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="toggleIseaidQuizMode(false)" id="btnIseaidLearn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-antique-800 text-white">Lernansicht</button>
+              <button onclick="toggleIseaidQuizMode(true)" id="btnIseaidTest" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-500 text-white">Lückentest starten</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse rounded-2xl overflow-hidden text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-antique-800 text-white">
+                  <th class="p-3 border border-antique-700 text-left">Kasus</th>
+                  <th class="p-3 border border-antique-700">Sg. m</th>
+                  <th class="p-3 border border-antique-700">Sg. f</th>
+                  <th class="p-3 border border-antique-700">Sg. n</th>
+                  <th class="p-3 border border-antique-700 bg-antique-900">Pl. m</th>
+                  <th class="p-3 border border-antique-700 bg-antique-900">Pl. f</th>
+                  <th class="p-3 border border-antique-700 bg-antique-900">Pl. n</th>
+                </tr>
+              </thead>
+              <tbody id="iseaidTableBody" class="bg-sand-50 font-medium"></tbody>
+            </table>
+          </div>
+
+          <div id="iseaidTestControls" class="hidden flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p id="iseaidFeedback" class="text-sm font-semibold text-antique-800"></p>
+            <button onclick="checkIseaidTable()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow">
+              Eingaben prüfen
+            </button>
+          </div>
+
+          <!-- Mini Übersetzungs-Check is, ea, id -->
+          <div class="bg-sand-100 rounded-2xl p-4 sm:p-5 border border-sand-300 space-y-3">
+            <h4 class="font-bold text-sm sm:text-base text-antique-900">Schnell-Check: Wie übersetzt man <em>is, ea, id</em> im Satz?</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="bg-white p-3.5 rounded-xl border border-sand-200">
+                <p class="font-bold text-antique-800 mb-1">1. <em>Eam urbem</em> Graecī cēpērunt.</p>
+                <p class="text-sand-800 mb-2">KNG-Kongruenz mit <em>urbem</em> (Akk. Sg. f):</p>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-terracotta-600 font-semibold underline">Lösung zeigen</button>
+                <p class="hidden mt-1.5 text-emerald-700 font-medium">→ <strong>Diese Stadt</strong> nahmen die Griechen ein.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-sand-200">
+                <p class="font-bold text-antique-800 mb-1">2. Pater <em>eius</em> senex erat.</p>
+                <p class="text-sand-800 mb-2"><em>eius</em> = Genitiv Singular:</p>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-terracotta-600 font-semibold underline">Lösung zeigen</button>
+                <p class="hidden mt-1.5 text-emerald-700 font-medium">→ <strong>Sein</strong> Vater (wörtl.: der Vater dieses/von ihm) war ein Greis.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-sand-200">
+                <p class="font-bold text-antique-800 mb-1">3. Aenēās <em>eōs</em> servāvit.</p>
+                <p class="text-sand-800 mb-2">Alleinstehend im Akk. Pl. m:</p>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-terracotta-600 font-semibold underline">Lösung zeigen</button>
+                <p class="hidden mt-1.5 text-emerald-700 font-medium">→ Aeneas rettete <strong>sie / diese</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: GRAMMATIK-CHECK (PPP + ESSE & NEUTRUM 3. DEKL.)            -->
+    <!-- ===================================================================== -->
+    <section id="section-grammar" class="hidden space-y-8">
+      <!-- Part A: PPP + esse -->
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="border-b border-sand-200 pb-4">
+          <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold">Neuer Grammatikstoff Lektion 14</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">1. Das Passiv im Perfekt und Plusquamperfekt (PPP + esse)</h2>
+        </div>
+
+        <!-- Rule Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-antique-100/70 border border-antique-700/20 rounded-2xl p-4 sm:p-5 space-y-2">
+            <h3 class="font-bold text-antique-900 text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-antique-800 text-white text-xs flex items-center justify-center">A</span>
+              Perfekt Passiv = PPP + Präsens von <em>esse</em>
+            </h3>
+            <p class="text-xs sm:text-sm text-sand-900">
+              Man verwendet die 3. Stammform (PPP, z.B. <em>necātus, -a, -um</em>) + <strong>sum, es, est, sumus, estis, sunt</strong>.
+            </p>
+            <div class="bg-white p-3 rounded-xl text-xs sm:text-sm space-y-1 border border-sand-200">
+              <p><strong>necātus est</strong> = er ist getötet worden / wurde getötet</p>
+              <p><strong>urbs capta est</strong> = die Stadt ist eingenommen worden / wurde eingenommen</p>
+              <p><strong>multa perīcula superāta sunt</strong> = viele Gefahren sind überwunden worden</p>
+            </div>
+          </div>
+
+          <div class="bg-gold-100/70 border border-gold-500/30 rounded-2xl p-4 sm:p-5 space-y-2">
+            <h3 class="font-bold text-sand-900 text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-terracotta-500 text-white text-xs flex items-center justify-center">B</span>
+              Plusquamperfekt Passiv = PPP + Imperfekt von <em>esse</em>
+            </h3>
+            <p class="text-xs sm:text-sm text-sand-900">
+              PPP + <strong>eram, erās, erat, erāmus, erātis, erant</strong> (Vorvergangenheit: „war ... worden“).
+            </p>
+            <div class="bg-white p-3 rounded-xl text-xs sm:text-sm space-y-1 border border-sand-200">
+              <p><strong>iussus erat</strong> = er war beauftragt worden / ihm war befohlen worden</p>
+              <p><strong>Trōiānī relictī erant</strong> = die Trojaner waren zurückgelassen worden</p>
+              <p><strong>oppidum dēlētum erat</strong> = die Stadt war zerstört worden</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-sand-100 border-l-4 border-terracotta-500 p-4 rounded-r-xl text-xs sm:text-sm text-sand-900">
+          <strong>Achtung KNG-Anpassung!</strong> Das PPP verhält sich wie ein Adjektiv der o-/a-Deklination (<em>-us, -a, -um</em> / Pl. <em>-ī, -ae, -a</em>) und richtet sich in <strong>Kasus, Numerus und Genus</strong> nach dem Subjekt!
+        </div>
+
+        <!-- Interactive PPP Trainer -->
+        <div class="bg-sand-50 border border-sand-300 rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-bold text-base sm:text-lg text-antique-900">Trainings-Arena: PPP + esse erkennen &amp; übersetzen</h3>
+            <span id="pppProgress" class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-sand-300">Aufgabe 1 / 6</span>
+          </div>
+
+          <div id="pppTaskContainer" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Part B: Neutrum 3. Deklination -->
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="border-b border-sand-200 pb-4">
+          <span class="px-3 py-1 rounded-full bg-antique-100 text-antique-800 text-xs font-bold">Deklinations-Check</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">2. Neutrumwörter in der 3. Deklination</h2>
+          <p class="text-xs sm:text-sm text-sand-800 mt-1">
+            Beispiele: <em>nōmen, nōminis n</em> (Name), <em>tempus, temporis n</em> (Zeit), <em>corpus, corporis n</em> (Körper), <em>caput, capitis n</em> (Kopf, Hauptstadt), <em>iter, itineris n</em> (Weg, Reise).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Reference Table -->
+          <div class="lg:col-span-5 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse rounded-xl overflow-hidden border border-sand-300">
+              <thead>
+                <tr class="bg-antique-800 text-white">
+                  <th class="p-2.5 text-left">Kasus</th>
+                  <th class="p-2.5">Singular</th>
+                  <th class="p-2.5">Plural</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sand-200 bg-sand-50">
+                <tr class="bg-gold-100/60 font-semibold">
+                  <td class="p-2.5">Nominativ</td>
+                  <td class="p-2.5 text-center"><em>- (nōmen / tempus)</em></td>
+                  <td class="p-2.5 text-center text-terracotta-700"><strong>-a</strong> (nōmin<strong>a</strong> / tempor<strong>a</strong>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Genitiv</td>
+                  <td class="p-2.5 text-center"><strong>-is</strong> (nōmin<strong>is</strong>)</td>
+                  <td class="p-2.5 text-center"><strong>-um</strong> (nōmin<strong>um</strong>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Dativ</td>
+                  <td class="p-2.5 text-center"><strong>-ī</strong> (nōmin<strong>ī</strong>)</td>
+                  <td class="p-2.5 text-center"><strong>-ibus</strong> (nōmin<strong>ibus</strong>)</td>
+                </tr>
+                <tr class="bg-gold-100/60 font-semibold">
+                  <td class="p-2.5">Akkusativ</td>
+                  <td class="p-2.5 text-center">= Nom. (<em>nōmen / tempus</em>)</td>
+                  <td class="p-2.5 text-center text-terracotta-700"><strong>-a</strong> (nōmin<strong>a</strong> / tempor<strong>a</strong>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Ablativ</td>
+                  <td class="p-2.5 text-center"><strong>-e</strong> (nōmin<strong>e</strong>)</td>
+                  <td class="p-2.5 text-center"><strong>-ibus</strong> (nōmin<strong>ibus</strong>)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-xs text-sand-800 mt-2">
+              💡 <strong>Goldene Neutrum-Regel:</strong> Nominativ und Akkusativ sind immer gleich! Im Plural enden sie immer auf <strong>-a</strong> (Vorsicht: nicht mit Abl. Sg. Femininum wie <em>patriā</em> verwechseln!).
+            </p>
+          </div>
+
+          <!-- Neutrum Practice -->
+          <div class="lg:col-span-7 bg-sand-50 border border-sand-300 rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="font-bold text-base text-antique-900">Übung: Bestimme oder bilde die Neutrum-Form!</h3>
+            <div id="neutrumQuizList" class="space-y-3"></div>
+            <button onclick="checkNeutrumQuiz()" class="px-5 py-2.5 rounded-xl bg-antique-800 hover:bg-antique-900 text-white font-semibold text-sm transition">
+              Alle 4 Antworten überprüfen
+            </button>
+            <div id="neutrumFeedback" class="hidden text-sm font-medium p-3 rounded-xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: PRÄDIKATE MARKIEREN & BESTIMMEN (AUFGABENTYP 1)            -->
+    <!-- ===================================================================== -->
+    <section id="section-predicates" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-sand-200 pb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold">Prüfungsaufgabe 1</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">Prädikate im Satz markieren &amp; bestimmen</h2>
+            <p class="text-xs sm:text-sm text-sand-800 mt-1">
+              <strong>Schritt 1:</strong> Klicke im lateinischen Satz alle Wörter an, die zum Prädikat gehören (Achtung: Bei PPP + <em>esse</em> gehören <strong>beide</strong> Wörter dazu!).<br/>
+              <strong>Schritt 2:</strong> Kreuze Person, Numerus, Tempus und Genus Verbi (Aktiv/Passiv) an.
+            </p>
+          </div>
+          <div class="flex gap-1.5" id="predSentencePills"></div>
+        </div>
+
+        <!-- Sentence Interactive Box -->
+        <div class="bg-sand-100 rounded-2xl p-5 sm:p-6 border border-sand-300 text-center space-y-3">
+          <p class="text-xs uppercase tracking-wider text-sand-800 font-semibold">Satz <span id="predCurrentNum">1</span> von 5 – Klicke auf das Prädikat:</p>
+          <div id="predWordsContainer" class="flex flex-wrap justify-center gap-2 sm:gap-2.5 text-lg sm:text-2xl font-serif font-bold text-antique-900 py-2"></div>
+          <p id="predStep1Status" class="text-xs sm:text-sm font-medium text-sand-800">Wähle die Wörter des Prädikats aus.</p>
+        </div>
+
+        <!-- Matrix Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Person -->
+          <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200">
+            <p class="font-bold text-xs uppercase tracking-wider text-antique-800 mb-2.5">1. Person</p>
+            <div class="space-y-2" id="matrix-person">
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predPerson" value="1" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">1. Person (ich / wir)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predPerson" value="2" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">2. Person (du / ihr)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predPerson" value="3" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">3. Person (er,sie,es / sie)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Numerus -->
+          <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200">
+            <p class="font-bold text-xs uppercase tracking-wider text-antique-800 mb-2.5">2. Numerus</p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predNumerus" value="Sg." class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Singular (Einzahl)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predNumerus" value="Pl." class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Plural (Mehrzahl)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tempus -->
+          <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200">
+            <p class="font-bold text-xs uppercase tracking-wider text-antique-800 mb-2.5">3. Tempus (Zeit)</p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predTempus" value="Präsens" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Präsens</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predTempus" value="Imperfekt" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Imperfekt</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predTempus" value="Perfekt" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Perfekt</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predTempus" value="Plusquamperfekt" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Plusquamperfekt</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Genus Verbi -->
+          <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200">
+            <p class="font-bold text-xs uppercase tracking-wider text-antique-800 mb-2.5">4. Genus Verbi</p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predGenus" value="Aktiv" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Aktiv</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-sand-200 cursor-pointer hover:border-antique-700">
+                <input type="radio" name="predGenus" value="Passiv" class="accent-terracotta-500 w-4 h-4">
+                <span class="text-sm font-medium">Passiv</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="checkPredicateTask()" class="px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow transition">
+            Bestimmung prüfen
+          </button>
+          <button onclick="nextPredicateSentence()" class="px-5 py-3 rounded-xl bg-antique-800 hover:bg-antique-900 text-white font-semibold text-sm transition">
+            Nächster Satz →
+          </button>
+        </div>
+
+        <div id="predFeedbackBox" class="hidden p-4 rounded-2xl text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: KNG-KONGRUENZ & VERBFORMEN-WERKSTATT (AUFGABENTYP 3 & 4)   -->
+    <!-- ===================================================================== -->
+    <section id="section-workshop" class="hidden space-y-8">
+      <!-- Part A: KNG-Kongruenz (Aufgabentyp 3) -->
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-sand-200 pb-4">
+          <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold">Prüfungsaufgabe 3</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">KNG-Kongruenz: Nomen &amp; Adjektiv verbinden</h2>
+          <p class="text-xs sm:text-sm text-sand-800 mt-1">
+            Wähle zu jedem Nomen (aus o-, a-, 3. inkl. Neutrum &amp; e-Deklination) die KNG-gleiche Form des Adjektivs (<em>ingēns</em>, <em>multus</em>, <em>novus</em>, <em>omnis</em>) und bestimme Kasus, Numerus und Genus!
+          </p>
+        </div>
+
+        <div id="kngExerciseList" class="space-y-4"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="checkKngExercises()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow transition">
+            KNG-Aufgaben auswerten
+          </button>
+          <div id="kngScoreSummary" class="text-sm font-bold text-antique-800"></div>
+        </div>
+      </div>
+
+      <!-- Part B: Verbformen-Werkstatt (Aufgabentyp 4) -->
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-sand-200 pb-4">
+          <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold">Prüfungsaufgabe 4</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">Verbformen-Werkstatt (Aktiv &amp; Passiv, inkl. <em>esse</em>)</h2>
+          <p class="text-xs sm:text-sm text-sand-800 mt-1">
+            Genau wie in der Klassenarbeit: Ergänze die fehlende lateinische Form oder die deutsche Übersetzung. Nutze die angegebenen Hinweise in jeder Zeile! (Kein Futur!)
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-sand-300">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-antique-800 text-white">
+                <th class="p-3">Infinitiv / Hinweis</th>
+                <th class="p-3">Bestimmung</th>
+                <th class="p-3">Lateinische Form</th>
+                <th class="p-3">Deutsche Übersetzung</th>
+              </tr>
+            </thead>
+            <tbody id="verbWorkshopBody" class="divide-y divide-sand-200 bg-sand-50"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="checkVerbWorkshop()" class="px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow transition">
+            Tabelle überprüfen
+          </button>
+          <button onclick="revealVerbWorkshop()" class="px-4 py-2.5 rounded-xl bg-sand-200 hover:bg-sand-300 text-sand-900 font-semibold text-xs sm:text-sm transition">
+            Musterlösung einblenden
+          </button>
+        </div>
+        <div id="verbWorkshopFeedback" class="hidden p-4 rounded-2xl text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: PROBE-ÜBERSETZUNG & INTERPRETATION (AUFGABENTYP 2 & 5)     -->
+    <!-- ===================================================================== -->
+    <section id="section-translation" class="hidden space-y-8">
+      <!-- Probe-Übersetzung -->
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-sand-200 pb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold">Prüfungsaufgabe 2 (50% der Note)</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">Probe-Übersetzung: Trojas Fall &amp; die Flucht des Aeneas</h2>
+            <p class="text-xs sm:text-sm text-sand-800 mt-1">
+              Länge: 48 Wörter (genau wie in der Arbeit). Übersetze Satz für Satz und prüfe dich anschließend mit den Konstruktionshilfen!
+            </p>
+          </div>
+          <button onclick="document.getElementById('vocabHelperBox').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-antique-100 text-antique-900 border border-antique-700/20 text-xs sm:text-sm font-semibold hover:bg-antique-200 transition">
+            📖 Vokabel- &amp; „Freivokabel“-Hilfe
+          </button>
+        </div>
+
+        <!-- Collapsible Vocab Helper -->
+        <div id="vocabHelperBox" class="hidden bg-gold-100/70 border border-gold-500/30 rounded-2xl p-4 text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+          <div><strong>Trōia, -ae f:</strong> Troja</div>
+          <div><strong>Graecī, -ōrum m:</strong> die Griechen</div>
+          <div><strong>capere, capiō, cēpī, captum:</strong> einnehmen, erobern</div>
+          <div><strong>dēlēre, dēleō, dēlēvī, dēlētum:</strong> zerstören</div>
+          <div><strong>incendium, -ī n:</strong> Brand, Feuer</div>
+          <div><strong>penātēs, -ium m (Pl.):</strong> Hausgötter („Freivokabel“)</div>
+          <div><strong>cōnsilium, -ī n:</strong> Plan, Beschluss</div>
+          <div><strong>fātum, -ī n:</strong> Schicksal, Götterspruch</div>
+          <div><strong>servāre:</strong> hier: retten, bewahren</div>
+        </div>
+
+        <!-- Continuous Latin Text Box -->
+        <div class="bg-sand-100 border-2 border-sand-300 rounded-2xl p-5 sm:p-6 font-serif text-base sm:text-lg leading-relaxed text-antique-900 shadow-inner">
+          <p class="mb-2">
+            <span class="text-terracotta-600 font-bold mr-1">(1)</span> Postquam Trōia ā Graecīs capta et dēlēta est, multī Trōiānī in ingentī perīculō necātī sunt.
+            <span class="text-terracotta-600 font-bold ml-1 mr-1">(2)</span> Sed Aenēās ā deīs iussus erat patrem fīliumque ex incendiō servāre.
+            <span class="text-terracotta-600 font-bold ml-1 mr-1">(3)</span> Itaque is nōn sōlum eōs, sed etiam penātēs patriae in novam terram portāvit, nam id erat cōnsilium Iovis.
+          </p>
+          <p class="text-xs font-sans text-sand-800 text-right mt-3">Wortanzahl: 48 Wörter</p>
+        </div>
+
+        <!-- Sentence-by-Sentence Interactive Workspace -->
+        <div class="space-y-5" id="translationSentencesContainer"></div>
+      </div>
+
+      <!-- Interpretationsaufgabe (Aufgabentyp 5) -->
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-sand-200 pb-4">
+          <span class="px-3 py-1 rounded-full bg-antique-100 text-antique-800 text-xs font-bold">Prüfungsaufgabe 5</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-antique-900 mt-2">Interpretationsaufgaben zum Inhalt (Lektion 14)</h2>
+          <p class="text-xs sm:text-sm text-sand-800 mt-1">
+            Beantworte die Fragen kurz in eigenen Worten (bezogen auf den Text oben &amp; „Jupiters Plan“) und vergleiche deine Antwort mit der Musterlösung.
+          </p>
+        </div>
+
+        <div class="space-y-4" id="interpretationContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-sand-100 border-t border-sand-300 py-5 px-4 text-center text-xs text-sand-800 mt-10">
+    <p>Viel Erfolg bei der 2. Klassenarbeit am 14.12.2026! · <em>Per aspera ad astra!</em> 🌟</p>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm!) -->
+  <div id="resetModal" class="hidden fixed inset-0 bg-antique-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-sand-300 shadow-2xl space-y-4">
+      <h3 class="font-serif text-xl font-bold text-antique-900">Fortschritt zurücksetzen?</h3>
+      <p class="text-sm text-sand-800">
+        Möchtest du wirklich alle gesammelten Punkte und gelernten Vokabeln auf 0 zurücksetzen?
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-sand-200 hover:bg-sand-300 text-sand-900 font-semibold text-sm">
+          Abbrechen
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm">
+          Ja, zurücksetzen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS
+    // =========================================================================
+
+    // All 36 Vocabulary words from the official checklist
+    const VOCAB_DATA = [
+      { id: 1, la: "ā / ab", extra: "Präp. m. Abl.", de: "von, von ... her", type: "Präposition", tip: "Beim Passiv nennt ā/ab den Urheber (z.B. ā Graecīs = von den Griechen)." },
+      { id: 2, la: "autem", extra: "nachgestellt", de: "aber, andererseits", type: "Konjunktion", tip: "Steht im Lateinischen nie an 1. Stelle im Satz, wird aber vorne übersetzt." },
+      { id: 3, la: "bellum", extra: "bellī n", de: "der Krieg", type: "Nomen (o-Dekl. n)", tip: "Neutrum! Plural: bella = die Kriege." },
+      { id: 4, la: "cum", extra: "Präp. m. Abl.", de: "mit, zusammen mit", type: "Präposition", tip: "Regiert den Ablativ: cum patre = mit dem Vater." },
+      { id: 5, la: "deus", extra: "deī m", de: "der Gott, die Gottheit", type: "Nomen (o-Dekl. m)", tip: "Plural oft dī / deī (Nominativ) und dīs / deīs (Dat./Abl.)." },
+      { id: 6, la: "diū", extra: "Adv.", de: "lange, lange Zeit", type: "Adverb", tip: "Unveränderliches Adverb." },
+      { id: 7, la: "esse", extra: "sum, fuī", de: "sein, sich befinden", type: "Verb", tip: "Zusammen mit dem PPP bildet es das Perfekt & Plusquamperfekt Passiv!" },
+      { id: 8, la: "et", extra: "Konjunktion", de: "und, auch", type: "Konjunktion", tip: "et ... et = sowohl ... als auch." },
+      { id: 9, la: "etiam", extra: "Adv.", de: "auch, sogar", type: "Adverb", tip: "Steigert das folgende Wort: etiam fīlius = sogar der Sohn." },
+      { id: 10, la: "fīlius", extra: "fīliī m", de: "der Sohn", type: "Nomen (o-Dekl. m)", tip: "Aeneas flieht mit seinem Sohn Ascanius (Iulus) aus Troja." },
+      { id: 11, la: "in", extra: "Präp. m. Abl. (wo?)", de: "in, an, auf, bei", type: "Präposition", tip: "Mit Ablativ: wo? (in urbe = in der Stadt). Mit Akkusativ: wohin? (in terram = in das Land)." },
+      { id: 12, la: "ingēns", extra: "ingēns, ingēns (Gen. ingentis)", de: "gewaltig, riesig, ungeheuer", type: "Adjektiv (3. Dekl.)", tip: "Einendiges Adjektiv der 3. Deklination (Abl. Sg. ingentī)." },
+      { id: 13, la: "is, ea, id", extra: "Pronomen", de: "dieser, diese, dieses; er, sie, es", type: "Pronomen", tip: "Wichtig für KNG-Kongruenz (dieser) und als Personalpronomen (er, sie, es)." },
+      { id: 14, la: "iubēre", extra: "iubeō, iussī, iussum", de: "anordnen, befehlen", type: "Verb (e-Konj.)", tip: "PPP: iussus, -a, -um (z.B. iussus erat = ihm war befohlen worden)." },
+      { id: 15, la: "labor", extra: "labōris m", de: "die Arbeit, die Mühe, die Anstrengung", type: "Nomen (3. Dekl. m)", tip: "Maskulinum in der 3. Deklination (wie pater)." },
+      { id: 16, la: "multus", extra: "multa, multum", de: "viel", type: "Adjektiv (o-/a-Dekl.)", tip: "Im Plural: multī, multae, multa = viele." },
+      { id: 17, la: "nam", extra: "Konjunktion", de: "denn, nämlich", type: "Konjunktion", tip: "Begründet den vorangehenden Satz." },
+      { id: 18, la: "necāre", extra: "necō, necāvī, necātum", de: "töten", type: "Verb (a-Konj.)", tip: "PPP: necātus, -a, -um (z.B. necātī sunt = sie wurden getötet)." },
+      { id: 19, la: "nōn", extra: "Adverb", de: "nicht", type: "Adverb", tip: "nōn sōlum ..., sed etiam ... = nicht nur ..., sondern auch ..." },
+      { id: 20, la: "nōnnūllī", extra: "nōnnūllae, nōnnūlla", de: "einige, manche", type: "Adjektiv (o-/a-Dekl.)", tip: "Steht im Plural (wörtl. „nicht keine“ = einige)." },
+      { id: 21, la: "novus", extra: "nova, novum", de: "neu, ungewöhnlich", type: "Adjektiv (o-/a-Dekl.)", tip: "KNG-Kongruenz z.B. nova patria = neue Heimat." },
+      { id: 22, la: "omnis", extra: "omnis, omne", de: "jeder, ganz; Pl.: alle", type: "Adjektiv (3. Dekl.)", tip: "Zweiendiges Adjektiv der 3. Deklination (Neutrum Pl. omnia = alles)." },
+      { id: 23, la: "pārēre", extra: "pāreō, pāruī", de: "gehorchen", type: "Verb (e-Konj.)", tip: "Steht mit Dativ (deīs pārēre = den Göttern gehorchen). Hat kein PPP!" },
+      { id: 24, la: "pater", extra: "patris m", de: "der Vater", type: "Nomen (3. Dekl. m)", tip: "Stamm patr- (Gen. patris, Akk. patrem). Aeneas' Vater heißt Anchises." },
+      { id: 25, la: "patria", extra: "patriae f", de: "die Heimat", type: "Nomen (a-Dekl. f)", tip: "Weibliches Nomen der a-Deklination." },
+      { id: 26, la: "perīculum", extra: "perīculī n", de: "die Gefahr", type: "Nomen (o-Dekl. n)", tip: "Neutrum! Plural: perīcula = die Gefahren." },
+      { id: 27, la: "post", extra: "Präp. m. Akk.", de: "hinter, nach", type: "Präposition", tip: "Steht mit Akkusativ (z.B. post bellum = nach dem Krieg)." },
+      { id: 28, la: "pūgnāre", extra: "pūgnō, pūgnāvī, pūgnātum", de: "kämpfen", type: "Verb (a-Konj.)", tip: "PPP: pūgnātum (z.B. ācriter pūgnātum est = es wurde heftig gekämpft)." },
+      { id: 29, la: "quaerere", extra: "quaerō, quaesīvī, quaesītum", de: "fragen, suchen, erwerben wollen", type: "Verb (kons. Konj.)", tip: "Achte auf das -s- im Perfektstamm (quaesīvī) und PPP (quaesītum)." },
+      { id: 30, la: "quamquam", extra: "Subjunktion", de: "obwohl", type: "Subjunktion", tip: "Leitet einen Nebensatz ein (Prädikat steht am Ende)." },
+      { id: 31, la: "-que", extra: "angehängt", de: "und", type: "Konjunktion", tip: "Wird an das zweite Wort angehängt, aber DAVOR übersetzt: pater fīliusque = Vater und Sohn." },
+      { id: 32, la: "relinquere", extra: "relinquō, relīquī, relictum", de: "verlassen, zurücklassen", type: "Verb (kons. Konj.)", tip: "Wichtiges PPP: relictus, -a, -um (z.B. urbs relicta est = die Stadt wurde verlassen)." },
+      { id: 33, la: "sed", extra: "Konjunktion", de: "aber, sondern", type: "Konjunktion", tip: "Steht am Satz- oder Satzteilanfang." },
+      { id: 34, la: "servāre", extra: "servō, servāvī, servātum", de: "retten, bewahren; beobachten", type: "Verb (a-Konj.)", tip: "PPP: servātus, -a, -um (z.B. servātī sunt = sie sind gerettet worden)." },
+      { id: 35, la: "sustinēre", extra: "sustineō, sustinuī, sustentum", de: "ertragen, standhalten", type: "Verb (e-Konj.)", tip: "PPP: sustentus, -a, -um." },
+      { id: 36, la: "urbs", extra: "urbis f (Gen. Pl. -ium)", de: "die Stadt", type: "Nomen (3. Dekl. f)", tip: "Femininum! Daher: urbs capta est (weibliches PPP!)." }
+    ];
+
+    // is, ea, id paradigm table
+    const ISEAID_PARADIGM = [
+      { kasus: "Nominativ", forms: ["is", "ea", "id", "eī / iī", "eae", "ea"] },
+      { kasus: "Genitiv", forms: ["eius", "eius", "eius", "eōrum", "eārum", "eōrum"] },
+      { kasus: "Dativ", forms: ["eī", "eī", "eī", "eīs / iīs", "eīs / iīs", "eīs / iīs"] },
+      { kasus: "Akkusativ", forms: ["eum", "eam", "id", "eōs", "eās", "ea"] },
+      { kasus: "Ablativ", forms: ["eō", "eā", "eō", "eīs / iīs", "eīs / iīs", "eīs / iīs"] }
+    ];
+
+    // PPP + esse practice questions
+    const PPP_TASKS = [
+      {
+        form: "urbs Trōia dēlēta est",
+        hint: "dēlēre (zerstören) + est (Präsens von esse)",
+        question: "Welche Zeit und welches Genus Verbi liegt vor, und wie lautet die richtige Übersetzung?",
+        options: [
+          "Perfekt Passiv → Die Stadt Troja wurde zerstört / ist zerstört worden.",
+          "Plusquamperfekt Passiv → Die Stadt Troja war zerstört worden.",
+          "Imperfekt Aktiv → Die Stadt Troja zerstörte.",
+          "Perfekt Aktiv → Die Stadt Troja hat zerstört."
+        ],
+        correct: 0,
+        explanation: "PPP (dēlēta, angepasst an urbs f. Sg.) + Präsens von esse (est) = Perfekt Passiv!"
+      },
+      {
+        form: "Aenēās ā deīs iussus erat",
+        hint: "iubēre (befehlen, beauftragen) + erat (Imperfekt von esse)",
+        question: "Bestimme die Form 'iussus erat' genau:",
+        options: [
+          "Perfekt Passiv – Aeneas wurde beauftragt.",
+          "Plusquamperfekt Passiv – Aeneas war beauftragt worden.",
+          "Plusquamperfekt Aktiv – Aeneas hatte befohlen.",
+          "Präsens Passiv – Aeneas wird beauftragt."
+        ],
+        correct: 1,
+        explanation: "PPP (iussus) + Imperfekt von esse (erat) = Plusquamperfekt Passiv („war ... worden“)."
+      },
+      {
+        form: "multī Trōiānī necātī sunt",
+        hint: "necāre (töten) + sunt",
+        question: "Warum endet 'necātī' hier auf -ī?",
+        options: [
+          "Weil es Genitiv Singular ist.",
+          "Weil das Subjekt 'multī Trōiānī' Nominativ Plural Maskulinum ist (KNG-Kongruenz).",
+          "Weil es ein Infinitiv Passiv ist.",
+          "Weil 'sunt' immer -ī verlangt."
+        ],
+        correct: 1,
+        explanation: "Richtig! Das PPP passt sich in Kasus, Numerus und Genus an das Subjekt (multī Trōiānī = Nom. Pl. m) an."
+      },
+      {
+        form: "perīcula magna superāta erant",
+        hint: "perīculum, -ī n (Gefahr) → perīcula = Nom. Pl. Neutrum!",
+        question: "Übersetze 'perīcula magna superāta erant':",
+        options: [
+          "Große Gefahren werden überwunden.",
+          "Große Gefahren sind überwunden worden.",
+          "Große Gefahren waren überwunden worden.",
+          "Die große Gefahr war überwunden worden."
+        ],
+        correct: 2,
+        explanation: "perīcula magna ist Neutrum Plural (Endung -a!), superāta (PPP) + erant = Plusquamperfekt Passiv."
+      },
+      {
+        form: "pater et fīlius servātī sunt",
+        hint: "servāre (retten) + sunt",
+        question: "Welche Übersetzung stimmt?",
+        options: [
+          "Vater und Sohn sind gerettet worden / wurden gerettet.",
+          "Vater und Sohn waren gerettet worden.",
+          "Vater und Sohn retteten.",
+          "Vater und Sohn werden gerettet."
+        ],
+        correct: 0,
+        explanation: "PPP (servātī) + Präsens von esse (sunt) = Perfekt Passiv."
+      },
+      {
+        form: "patria ā Trōiānīs relicta erat",
+        hint: "relinquere (verlassen) + erat",
+        question: "Bestimme 'relicta erat':",
+        options: [
+          "3. Pers. Sg. Perfekt Passiv",
+          "3. Pers. Pl. Plusquamperfekt Passiv",
+          "3. Pers. Sg. Plusquamperfekt Passiv",
+          "3. Pers. Sg. Imperfekt Aktiv"
+        ],
+        correct: 2,
+        explanation: "relicta (Nom. Sg. f zu patria) + erat (3. Sg. Impf.) = 3. Pers. Sg. Plusquamperfekt Passiv („war verlassen worden“)."
+      }
+    ];
+
+    // Neutrum 3. Deklination Quiz
+    const NEUTRUM_QUIZ = [
+      {
+        prompt: "Was bedeutet <strong>tempora</strong> (von <em>tempus, temporis n</em>) und welcher Kasus/Numerus ist es?",
+        options: ["Nom./Akk. Plural (die Zeiten)", "Ablativ Singular (durch die Zeit)", "Genitiv Singular (der Zeit)"],
+        correct: 0
+      },
+      {
+        prompt: "Wie lautet der <strong>Akkusativ Singular</strong> von <em>nōmen, nōminis n</em> (der Name)?",
+        options: ["nōminem", "nōmen", "nōmina"],
+        correct: 1
+      },
+      {
+        prompt: "Welches Adjektiv passt in KNG-Kongruenz zu <strong>capite</strong> (Abl. Sg. von <em>caput, capitis n</em>)?",
+        options: ["ingentī", "ingēns", "ingentium"],
+        correct: 0
+      },
+      {
+        prompt: "Bestimme die Form <strong>corporum</strong> (von <em>corpus, corporis n</em>):",
+        options: ["Akkusativ Singular", "Genitiv Plural", "Dativ Plural"],
+        correct: 1
+      }
+    ];
+
+    // Section 3: Predicate Marking & Matrix Sentences
+    const PREDICATE_SENTENCES = [
+      {
+        words: ["Graecī", "urbem", "Trōiam", "diū", "oppūgnābant."],
+        predIndices: [4],
+        person: "3",
+        numerus: "Pl.",
+        tempus: "Imperfekt",
+        genus: "Aktiv",
+        explanation: "oppūgnābant (-ba- + -nt) = 3. Pers. Pl. Imperfekt Aktiv („sie belagerten / griffen an“)."
+      },
+      {
+        words: ["Tandem", "urbs", "ā", "Graecīs", "capta", "est."],
+        predIndices: [4, 5],
+        person: "3",
+        numerus: "Sg.",
+        tempus: "Perfekt",
+        genus: "Passiv",
+        explanation: "capta est (PPP + est) = 3. Pers. Sg. Perfekt Passiv („sie wurde eingenommen“)."
+      },
+      {
+        words: ["Aenēās", "ā", "deīs", "iussus", "erat", "patrem", "servāre."],
+        predIndices: [3, 4],
+        person: "3",
+        numerus: "Sg.",
+        tempus: "Plusquamperfekt",
+        genus: "Passiv",
+        explanation: "iussus erat (PPP + erat) = 3. Pers. Sg. Plusquamperfekt Passiv („er war beauftragt worden“). Achtung: servāre ist nur ein Infinitiv!"
+      },
+      {
+        words: ["Multī", "Trōiānī", "in", "bellō", "necātī", "sunt."],
+        predIndices: [4, 5],
+        person: "3",
+        numerus: "Pl.",
+        tempus: "Perfekt",
+        genus: "Passiv",
+        explanation: "necātī sunt (PPP + sunt) = 3. Pers. Pl. Perfekt Passiv („sie wurden getötet“)."
+      },
+      {
+        words: ["Nōs", "cōnsilium", "deōrum", "nōn", "intellegēbāmus."],
+        predIndices: [4],
+        person: "1",
+        numerus: "Pl.",
+        tempus: "Imperfekt",
+        genus: "Aktiv",
+        explanation: "intellegēbāmus (-ēbā- + -mus) = 1. Pers. Pl. Imperfekt Aktiv („wir verstanden nicht“)."
+      }
+    ];
+
+    // Section 4A: KNG-Kongruenz Exercises
+    const KNG_EXERCISES = [
+      {
+        noun: "urbēs",
+        nounInfo: "urbs, urbis f (3. Dekl.)",
+        adjBase: "multus, -a, -um",
+        adjOptions: ["multās", "multae", "multa"],
+        correctAdj: "multae",
+        kngOptions: ["Nom. Pl. f", "Akk. Pl. f", "Gen. Sg. f"],
+        correctKng: "Nom. Pl. f",
+        tip: "Bei urbēs (Nom. oder Akk. Pl. f) ist hier 'multae' (Nom. Pl. f) angeboten – für Akk. Pl. f müsste es 'multās' heißen."
+      },
+      {
+        noun: "perīculīs",
+        nounInfo: "perīculum, -ī n (o-Dekl.)",
+        adjBase: "ingēns, ingentis",
+        adjOptions: ["ingentēs", "ingentibus", "ingentī"],
+        correctAdj: "ingentibus",
+        kngOptions: ["Dat./Abl. Pl. n", "Nom. Pl. n", "Gen. Pl. n"],
+        correctKng: "Dat./Abl. Pl. n",
+        tip: "perīculīs ist Dativ oder Ablativ Plural Neutrum → in der 3. Dekl. lautet die Endung -ibus (ingentibus)."
+      },
+      {
+        noun: "rērum",
+        nounInfo: "rēs, reī f (e-Dekl. – die Sache/Lage)",
+        adjBase: "omnis, -e",
+        adjOptions: ["omnium", "omnibus", "omnem"],
+        correctAdj: "omnium",
+        kngOptions: ["Gen. Pl. f", "Akk. Sg. f", "Nom. Pl. n"],
+        correctKng: "Gen. Pl. f",
+        tip: "rērum ist Genitiv Plural Femininum (e-Dekl.) → omnis bildet den Gen. Pl. auf -ium (omnium)."
+      },
+      {
+        noun: "temporis",
+        nounInfo: "tempus, temporis n (3. Dekl. Neutrum)",
+        adjBase: "novus, -a, -um",
+        adjOptions: ["novae", "novī", "novōrum"],
+        correctAdj: "novī",
+        kngOptions: ["Gen. Sg. n", "Nom. Pl. m", "Dat. Sg. n"],
+        correctKng: "Gen. Sg. n",
+        tip: "temporis ist Genitiv Singular Neutrum → ein o-/a-Adjektiv hat im Gen. Sg. Neutrum die Endung -ī (novī)."
+      },
+      {
+        noun: "patriam",
+        nounInfo: "patria, -ae f (a-Dekl.)",
+        adjBase: "is, ea, id",
+        adjOptions: ["eum", "eam", "eā"],
+        correctAdj: "eam",
+        kngOptions: ["Akk. Sg. f", "Nom. Sg. f", "Abl. Sg. f"],
+        correctKng: "Akk. Sg. f",
+        tip: "patriam ist Akkusativ Singular Femininum → eam patriam (diese Heimat)."
+      }
+    ];
+
+    // Section 4B: Verb Workshop Table (Aufgabentyp 4)
+    const VERB_WORKSHOP_ROWS = [
+      {
+        hint: "necāre (töten)",
+        determination: "3. Pers. Pl. Perfekt Passiv (m.)",
+        latinPrefill: "",
+        latinAnswer: ["necātī sunt"],
+        germanPrefill: "sie sind getötet worden / wurden getötet",
+        germanAnswer: []
+      },
+      {
+        hint: "servāre (retten)",
+        determination: "3. Pers. Sg. Plusquamperfekt Passiv (f.)",
+        latinPrefill: "servāta erat",
+        latinAnswer: [],
+        germanPrefill: "",
+        germanAnswer: ["sie war gerettet worden"]
+      },
+      {
+        hint: "pūgnāre (kämpfen)",
+        determination: "3. Pers. Pl. Imperfekt Aktiv",
+        latinPrefill: "",
+        latinAnswer: ["pūgnābant"],
+        germanPrefill: "sie kämpften",
+        germanAnswer: []
+      },
+      {
+        hint: "relinquere (verlassen)",
+        determination: "3. Pers. Sg. Perfekt Passiv (f.)",
+        latinPrefill: "relicta est",
+        latinAnswer: [],
+        germanPrefill: "",
+        germanAnswer: ["sie ist verlassen worden", "sie wurde verlassen"]
+      },
+      {
+        hint: "iubēre (befehlen)",
+        determination: "1. Pers. Pl. Perfekt Aktiv",
+        latinPrefill: "",
+        latinAnswer: ["iussimus"],
+        germanPrefill: "wir haben befohlen / wir befahlen",
+        germanAnswer: []
+      },
+      {
+        hint: "esse (sein)",
+        determination: "3. Pers. Pl. Plusquamperfekt Aktiv",
+        latinPrefill: "fuerant",
+        latinAnswer: [],
+        germanPrefill: "",
+        germanAnswer: ["sie waren gewesen"]
+      },
+      {
+        hint: "esse (sein)",
+        determination: "3. Pers. Sg. Imperfekt Aktiv",
+        latinPrefill: "",
+        latinAnswer: ["erat"],
+        germanPrefill: "er/sie/es war",
+        germanAnswer: []
+      }
+    ];
+
+    // Section 5: Translation Sentences & Interpretation
+    const TRANSLATION_SENTENCES = [
+      {
+        num: 1,
+        latin: "Postquam Trōia ā Graecīs capta et dēlēta est, multī Trōiānī in ingentī perīculō necātī sunt.",
+        scaffold: "Prädikat Nebensatz: capta et dēlēta est (Perf. Passiv) · Subjekt: Trōia · Urheber: ā Graecīs | Prädikat Hauptsatz: necātī sunt (Perf. Passiv) · Subjekt: multī Trōiānī",
+        solution: "Nachdem Troja von den Griechen eingenommen und zerstört worden war (wörtl.: worden ist), wurden viele Trojaner (sind viele Trojaner) in gewaltiger Gefahr getötet (worden)."
+      },
+      {
+        num: 2,
+        latin: "Sed Aenēās ā deīs iussus erat patrem fīliumque ex incendiō servāre.",
+        scaffold: "Prädikat: iussus erat (Plusquamperfekt Passiv!) · Subjekt: Aenēās · Urheber: ā deīs · Infinitiv-Ergänzung: patrem fīliumque ex incendiō servāre",
+        solution: "Aber Aeneas war von den Göttern beauftragt worden (wörtl.: befohlen worden), seinen Vater und seinen Sohn aus dem Brand zu retten."
+      },
+      {
+        num: 3,
+        latin: "Itaque is nōn sōlum eōs, sed etiam penātēs patriae in novam terram portāvit, nam id erat cōnsilium Iovis.",
+        scaffold: "Prädikat 1: portāvit (Perfekt Aktiv) · Subjekt: is (= er) · Objekte: nōn sōlum eōs, sed etiam penātēs patriae · Wohin?: in novam terram | Begründung (nam): id erat cōnsilium Iovis",
+        solution: "Deshalb brachte er nicht nur diese (sie), sondern auch die Hausgötter der Heimat in ein neues Land, denn das war der Plan Jupiters."
+      }
+    ];
+
+    const INTERPRETATION_QUESTIONS = [
+      {
+        q: "1. Welche dramatische Situation wird zu Beginn des Textes für Troja und seine Bewohner geschildert?",
+        model: "Troja wurde von den Griechen gewaltsam erobert und zerstört; viele Trojaner gerieten in gewaltige Gefahr und wurden getötet."
+      },
+      {
+        q: "2. Warum flieht Aeneas nicht allein, und was zeigt das über seinen Charakter (pietas)?",
+        model: "Aeneas rettet auf Befehl der Götter seinen Vater (Anchises), seinen Sohn (Ascanius) und die Hausgötter (Penaten) seiner Heimat. Das zeigt sein Pflichtgefühl gegenüber Familie, Heimat und Göttern."
+      },
+      {
+        q: "3. Welche Rolle spielt Jupiter im letzten Satz für die Zukunft der Trojaner?",
+        model: "Die Flucht in ein neues Land (Italien) geschieht nach dem Plan Jupiters – der Untergang Trojas ist also nicht das endgültige Ende, sondern der Beginn einer neuen Zukunft für die Trojaner."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let state = {
+      score: 0,
+      learnedVocab: [],
+      completedTasks: {}
+    };
+
+    try {
+      const saved = localStorage.getItem("latin_ka2_2026_state");
+      if (saved) {
+        state = { ...state, ...JSON.parse(saved) };
+      }
+    } catch (e) {
+      // Fallback if localStorage is blocked
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("latin_ka2_2026_state", JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function addPoints(taskKey, pts) {
+      if (!state.completedTasks[taskKey]) {
+        state.completedTasks[taskKey] = true;
+        state.score += pts;
+        saveState();
+      }
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("scoreDisplay").textContent = state.score;
+      const learnedCount = state.learnedVocab.length;
+      document.getElementById("learnedVocabCount").textContent = learnedCount;
+      document.getElementById("badge-vocab").textContent = `${learnedCount}/36`;
+
+      // Compute overall progress (36 vocab + 20 interactive checks = 56 units)
+      const totalUnits = 56;
+      const doneUnits = learnedCount + Math.min(20, Object.keys(state.completedTasks).length);
+      const pct = Math.min(100, Math.round((doneUnits / totalUnits) * 100));
+      document.getElementById("globalProgressBar").style.width = `${pct}%`;
+      document.getElementById("globalProgressText").textContent = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 3. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      const sections = ["vocab", "grammar", "predicates", "workshop", "translation"];
+      sections.forEach(s => {
+        document.getElementById(`section-${s}`).classList.toggle("hidden", s !== tabId);
+        const btn = document.getElementById(`tab-${s}`);
+        if (s === tabId) {
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-sand-800", "hover:bg-sand-200");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-sand-800", "hover:bg-sand-200");
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. SECTION 1: VOCABULARY & IS, EA, ID
+    // =========================================================================
+    let currentFilter = "all";
+    let filteredCards = [...VOCAB_DATA];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+
+    function setVocabMode(mode) {
+      ["cards", "quiz", "iseaid"].forEach(m => {
+        document.getElementById(`vocab-${m}-view`).classList.toggle("hidden", m !== mode);
+        const btn = document.getElementById(`vmode-${m}`);
+        if (m === mode) {
+          btn.className = "px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta-500 text-white shadow-sm transition";
+        } else {
+          btn.className = "px-4 py-2 rounded-xl text-sm font-semibold bg-white text-sand-800 border border-sand-300 hover:bg-sand-200 transition";
+        }
+      });
+      if (mode === "quiz") nextVocabQuiz();
+    }
+
+    function filterCards(filterType) {
+      currentFilter = filterType;
+      ["all", "unlearned", "verbs"].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        btn.className = f === filterType
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-antique-800 text-white"
+          : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sand-300 text-sand-800";
+      });
+
+      if (filterType === "unlearned") {
+        filteredCards = VOCAB_DATA.filter(v => !state.learnedVocab.includes(v.id));
+        if (filteredCards.length === 0) filteredCards = [...VOCAB_DATA];
+      } else if (filterType === "verbs") {
+        filteredCards = VOCAB_DATA.filter(v => v.type.includes("Verb"));
+      } else {
+        filteredCards = [...VOCAB_DATA];
+      }
+      currentCardIdx = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = filteredCards[currentCardIdx] || VOCAB_DATA[0];
+      isFlipped = false;
+      document.getElementById("flashcardInner").classList.remove("rotate-y-180");
+
+      document.getElementById("cardIndexBadge").textContent = `Karte ${currentCardIdx + 1} / ${filteredCards.length}`;
+      document.getElementById("cardTypeBadge").textContent = card.type;
+      document.getElementById("cardLatinMain").textContent = card.la;
+      document.getElementById("cardLatinSub").textContent = card.extra;
+      document.getElementById("cardGerman").textContent = card.de;
+      document.getElementById("cardTipBox").textContent = card.tip;
+
+      const isMastered = state.learnedVocab.includes(card.id);
+      const statusBadge = document.getElementById("cardMasteredStatus");
+      const btnMark = document.getElementById("btnMarkLearned");
+
+      if (isMastered) {
+        statusBadge.textContent = "✓ Gelernt";
+        statusBadge.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold";
+        btnMark.innerHTML = "<span>✓ Gelernt (erneut üben?)</span>";
+        btnMark.className = "px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2";
+      } else {
+        statusBadge.textContent = "Noch üben";
+        statusBadge.className = "px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-500 font-semibold";
+        btnMark.innerHTML = "<span>✓ Kann ich sicher!</span>";
+        btnMark.className = "px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2";
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("flashcardInner").classList.toggle("rotate-y-180", isFlipped);
+    }
+
+    function nextCard() {
+      currentCardIdx = (currentCardIdx + 1) % filteredCards.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      currentCardIdx = (currentCardIdx - 1 + filteredCards.length) % filteredCards.length;
+      renderFlashcard();
+    }
+
+    function toggleCardLearned() {
+      const card = filteredCards[currentCardIdx];
+      const idx = state.learnedVocab.indexOf(card.id);
+      if (idx === -1) {
+        state.learnedVocab.push(card.id);
+        state.score += 5;
+      } else {
+        state.learnedVocab.splice(idx, 1);
+      }
+      saveState();
+      renderFlashcard();
+      renderVocabTable();
+    }
+
+    function renderVocabTable() {
+      const query = (document.getElementById("vocabSearchInput").value || "").toLowerCase().trim();
+      const tbody = document.getElementById("vocabTableBody");
+      tbody.innerHTML = "";
+
+      VOCAB_DATA.filter(v =>
+        v.la.toLowerCase().includes(query) ||
+        v.de.toLowerCase().includes(query) ||
+        v.extra.toLowerCase().includes(query)
+      ).forEach(v => {
+        const learned = state.learnedVocab.includes(v.id);
+        const tr = document.createElement("tr");
+        tr.className = learned ? "bg-emerald-50/50" : "hover:bg-sand-50";
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-antique-900">${v.la}</td>
+          <td class="p-3 text-sand-800">${v.extra}</td>
+          <td class="p-3 font-medium">${v.de}</td>
+          <td class="p-3 text-center">
+            <button onclick="toggleVocabRow(${v.id})" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${learned ? 'bg-emerald-100 text-emerald-800' : 'bg-sand-200 text-sand-800 hover:bg-sand-300'}">
+              ${learned ? '✓ Sitzt' : 'Markieren'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleVocabRow(id) {
+      const idx = state.learnedVocab.indexOf(id);
+      if (idx === -1) {
+        state.learnedVocab.push(id);
+        state.score += 5;
+      } else {
+        state.learnedVocab.splice(idx, 1);
+      }
+      saveState();
+      renderVocabTable();
+      renderFlashcard();
+    }
+
+    // Vocab Quiz Logic
+    let vQuizCurrent = null;
+    let vQuizStreak = 0;
+
+    function nextVocabQuiz() {
+      const item = VOCAB_DATA[Math.floor(Math.random() * VOCAB_DATA.length)];
+      vQuizCurrent = item;
+
+      document.getElementById("vQuizPrompt").textContent = item.la;
+      document.getElementById("vQuizSub").textContent = item.extra;
+      document.getElementById("vQuizFeedback").classList.add("hidden");
+      document.getElementById("vQuizNextBtn").classList.add("hidden");
+
+      // Pick 3 distractors
+      const others = VOCAB_DATA.filter(v => v.id !== item.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [...others, item].sort(() => Math.random() - 0.5);
+
+      const container = document.getElementById("vQuizOptions");
+      container.innerHTML = "";
+      choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "p-4 rounded-2xl border-2 border-sand-200 bg-white hover:border-antique-700 text-left font-semibold text-sm transition";
+        btn.textContent = c.de;
+        btn.onclick = () => handleVocabQuizAnswer(btn, c.id === item.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleVocabQuizAnswer(clickedBtn, isCorrect) {
+      const buttons = document.getElementById("vQuizOptions").querySelectorAll("button");
+      buttons.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("vQuizFeedback");
+      fb.classList.remove("hidden");
+
+      if (isCorrect) {
+        clickedBtn.className = "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-left font-bold text-sm";
+        vQuizStreak++;
+        state.score += 10;
+        saveState();
+        fb.className = "p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.innerHTML = `<strong>Richtig!</strong> ${vQuizCurrent.tip}`;
+      } else {
+        clickedBtn.className = "p-4 rounded-2xl border-2 border-red-500 bg-red-50 text-red-900 text-left font-bold text-sm";
+        vQuizStreak = 0;
+        fb.className = "p-4 rounded-2xl text-sm bg-red-50 border border-red-200 text-red-900";
+        fb.innerHTML = `<strong>Nicht ganz!</strong> Die richtige Bedeutung ist: <strong>${vQuizCurrent.de}</strong>. (${vQuizCurrent.tip})`;
+      }
+      document.getElementById("vQuizStreak").textContent = `Serie: ${vQuizStreak} 🔥`;
+      document.getElementById("vQuizNextBtn").classList.remove("hidden");
+    }
+
+    // is, ea, id Table Rendering & Gap Test
+    let iseaidGapMode = false;
+    // Blanks coordinates [row, col]
+    const ISEAID_GAPS = [
+      "0-0", "0-2", "0-3",
+      "1-0", "1-3", "1-4",
+      "2-1", "2-3",
+      "3-0", "3-1", "3-3", "3-5",
+      "4-0", "4-1"
+    ];
+
+    function renderIseaidTable() {
+      const tbody = document.getElementById("iseaidTableBody");
+      tbody.innerHTML = "";
+
+      ISEAID_PARADIGM.forEach((row, rIdx) => {
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-sand-200";
+        let html = `<td class="p-3 font-bold text-left bg-sand-100 text-antique-900 border-r border-sand-300">${row.kasus}</td>`;
+
+        row.forms.forEach((form, cIdx) => {
+          const key = `${rIdx}-${cIdx}`;
+          if (iseaidGapMode && ISEAID_GAPS.includes(key)) {
+            html += `
+              <td class="p-2 border-r border-sand-200">
+                <input type="text" data-answer="${form}" placeholder="?" class="iseaid-input w-20 sm:w-24 px-2 py-1.5 text-center rounded-lg border border-sand-300 bg-white font-bold text-antique-900 focus:outline-none focus:border-terracotta-500" />
+              </td>
+            `;
+          } else {
+            html += `<td class="p-3 border-r border-sand-200">${form}</td>`;
+          }
+        });
+
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleIseaidQuizMode(enableTest) {
+      iseaidGapMode = enableTest;
+      document.getElementById("iseaidTestControls").classList.toggle("hidden", !enableTest);
+      document.getElementById("iseaidFeedback").textContent = "";
+      renderIseaidTable();
+    }
+
+    function normalizeLatin(str) {
+      return str.toLowerCase().trim()
+        .replace(/ā/g, "a").replace(/ē/g, "e").replace(/ī/g, "i").replace(/ō/g, "o").replace(/ū/g, "u");
+    }
+
+    function checkIseaidTable() {
+      const inputs = document.querySelectorAll(".iseaid-input");
+      let correctCount = 0;
+
+      inputs.forEach(inp => {
+        const expectedRaw = inp.getAttribute("data-answer");
+        const accepted = expectedRaw.split("/").map(s => normalizeLatin(s));
+        const userVal = normalizeLatin(inp.value);
+
+        if (accepted.includes(userVal)) {
+          correctCount++;
+          inp.classList.remove("border-red-500", "bg-red-50");
+          inp.classList.add("border-emerald-600", "bg-emerald-50", "text-emerald-900");
+        } else {
+          inp.classList.remove("border-emerald-600", "bg-emerald-50");
+          inp.classList.add("border-red-500", "bg-red-50");
+        }
+      });
+
+      const fb = document.getElementById("iseaidFeedback");
+      if (correctCount === inputs.length) {
+        fb.className = "text-sm font-bold text-emerald-700";
+        fb.textContent = `Perfekt! Alle ${inputs.length} Formen von is, ea, id sind richtig! (+25 Punkte)`;
+        addPoints("iseaid_table", 25);
+      } else {
+        fb.className = "text-sm font-bold text-terracotta-600";
+        fb.textContent = `${correctCount} von ${inputs.length} richtig. Rot markierte Felder noch einmal prüfen!`;
+      }
+    }
+
+    // =========================================================================
+    // 5. SECTION 2: GRAMMAR (PPP + ESSE & NEUTRUM 3. DEKL.)
+    // =========================================================================
+    let currentPppIdx = 0;
+
+    function renderPppTask() {
+      const task = PPP_TASKS[currentPppIdx];
+      document.getElementById("pppProgress").textContent = `Aufgabe ${currentPppIdx + 1} / ${PPP_TASKS.length}`;
+
+      const container = document.getElementById("pppTaskContainer");
+      container.innerHTML = `
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-sand-200 space-y-2">
+          <p class="text-xs font-semibold text-terracotta-600">Hinweis: ${task.hint}</p>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-antique-900">${task.form}</p>
+          <p class="text-sm font-medium text-sand-900 pt-1">${task.question}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5" id="pppOptionsList">
+          ${task.options.map((opt, i) => `
+            <button onclick="answerPppTask(${i})" class="p-3.5 rounded-xl bg-white border-2 border-sand-200 hover:border-antique-700 text-left text-xs sm:text-sm font-medium transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="pppFeedback" class="hidden p-4 rounded-xl text-xs sm:text-sm"></div>
+        <div class="flex justify-end">
+          <button onclick="nextPppTask()" class="px-4 py-2 rounded-xl bg-antique-800 text-white text-xs sm:text-sm font-semibold hover:bg-antique-900">
+            Nächste Form →
+          </button>
+        </div>
+      `;
+    }
+
+    function answerPppTask(selectedIdx) {
+      const task = PPP_TASKS[currentPppIdx];
+      const buttons = document.getElementById("pppOptionsList").querySelectorAll("button");
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === task.correct) {
+          btn.className = "p-3.5 rounded-xl bg-emerald-50 border-2 border-emerald-600 text-emerald-900 text-left text-xs sm:text-sm font-bold";
+        } else if (i === selectedIdx) {
+          btn.className = "p-3.5 rounded-xl bg-red-50 border-2 border-red-500 text-red-900 text-left text-xs sm:text-sm font-bold";
+        }
+      });
+
+      const fb = document.getElementById("pppFeedback");
+      fb.classList.remove("hidden");
+      if (selectedIdx === task.correct) {
+        fb.className = "p-4 rounded-xl text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.innerHTML = `<strong>Super!</strong> ${task.explanation}`;
+        addPoints(`ppp_${currentPppIdx}`, 15);
+      } else {
+        fb.className = "p-4 rounded-xl text-xs sm:text-sm bg-red-50 border border-red-200 text-red-900";
+        fb.innerHTML = `<strong>Schau genau hin:</strong> ${task.explanation}`;
+      }
+    }
+
+    function nextPppTask() {
+      currentPppIdx = (currentPppIdx + 1) % PPP_TASKS.length;
+      renderPppTask();
+    }
+
+    function renderNeutrumQuiz() {
+      const container = document.getElementById("neutrumQuizList");
+      container.innerHTML = NEUTRUM_QUIZ.map((item, idx) => `
+        <div class="bg-white p-3.5 rounded-xl border border-sand-200 space-y-2">
+          <p class="text-xs sm:text-sm text-sand-900">${idx + 1}. ${item.prompt}</p>
+          <select id="neutrumSel-${idx}" class="w-full p-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs sm:text-sm font-medium focus:outline-none focus:border-antique-700">
+            <option value="">-- Bitte wählen --</option>
+            ${item.options.map((opt, oIdx) => `<option value="${oIdx}">${opt}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function checkNeutrumQuiz() {
+      let right = 0;
+      NEUTRUM_QUIZ.forEach((item, idx) => {
+        const sel = document.getElementById(`neutrumSel-${idx}`);
+        if (sel.value !== "" && Number(sel.value) === item.correct) {
+          right++;
+          sel.className = "w-full p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-xs sm:text-sm font-bold";
+        } else {
+          sel.className = "w-full p-2.5 rounded-xl border-2 border-red-500 bg-red-50 text-red-900 text-xs sm:text-sm font-bold";
+        }
+      });
+
+      const fb = document.getElementById("neutrumFeedback");
+      fb.classList.remove("hidden");
+      if (right === NEUTRUM_QUIZ.length) {
+        fb.className = "text-sm font-semibold p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.textContent = "Klasse! Alle 4 Aufgaben zum Neutrum der 3. Deklination richtig gelöst! (+20 Punkte)";
+        addPoints("neutrum_quiz", 20);
+      } else {
+        fb.className = "text-sm font-semibold p-3 rounded-xl bg-terracotta-100 text-terracotta-700";
+        fb.textContent = `${right} von ${NEUTRUM_QUIZ.length} richtig. Tipp: Nom. & Akk. sind im Neutrum immer gleich, Plural endet auf -a!`;
+      }
+    }
+
+    // =========================================================================
+    // 6. SECTION 3: PREDICATE MARKING & MATRIX (AUFGABENTYP 1)
+    // =========================================================================
+    let currentPredIdx = 0;
+    let selectedWordIndices = [];
+
+    function renderPredicateExercise() {
+      const item = PREDICATE_SENTENCES[currentPredIdx];
+      selectedWordIndices = [];
+
+      document.getElementById("predCurrentNum").textContent = currentPredIdx + 1;
+      document.getElementById("predFeedbackBox").classList.add("hidden");
+      document.getElementById("predStep1Status").textContent = "Wähle die Wörter des Prädikats im Satz aus.";
+
+      // Pills
+      const pills = document.getElementById("predSentencePills");
+      pills.innerHTML = PREDICATE_SENTENCES.map((_, idx) => `
+        <button onclick="jumpPredicate(${idx})" class="w-8 h-8 rounded-xl text-xs font-bold ${idx === currentPredIdx ? 'bg-antique-800 text-white' : 'bg-sand-200 text-sand-900'}">
+          ${idx + 1}
+        </button>
+      `).join("");
+
+      // Words
+      const wordsDiv = document.getElementById("predWordsContainer");
+      wordsDiv.innerHTML = item.words.map((w, idx) => `
+        <button onclick="togglePredWord(${idx}, this)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-sand-300 hover:border-terracotta-500 transition shadow-2xs">
+          ${w}
+        </button>
+      `).join("");
+
+      // Reset radio buttons
+      ["predPerson", "predNumerus", "predTempus", "predGenus"].forEach(name => {
+        document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.checked = false);
+      });
+    }
+
+    function jumpPredicate(idx) {
+      currentPredIdx = idx;
+      renderPredicateExercise();
+    }
+
+    function togglePredWord(wordIdx, btn) {
+      const pos = selectedWordIndices.indexOf(wordIdx);
+      if (pos === -1) {
+        selectedWordIndices.push(wordIdx);
+        btn.className = "px-3 py-1.5 rounded-xl bg-terracotta-500 text-white border-2 border-terracotta-600 transition shadow";
+      } else {
+        selectedWordIndices.splice(pos, 1);
+        btn.className = "px-3 py-1.5 rounded-xl bg-white border-2 border-sand-300 hover:border-terracotta-500 transition shadow-2xs";
+      }
+    }
+
+    function checkPredicateTask() {
+      const item = PREDICATE_SENTENCES[currentPredIdx];
+      const sortedSelected = [...selectedWordIndices].sort((a, b) => a - b);
+      const sortedExpected = [...item.predIndices].sort((a, b) => a - b);
+      const wordsCorrect = JSON.stringify(sortedSelected) === JSON.stringify(sortedExpected);
+
+      const pVal = document.querySelector('input[name="predPerson"]:checked')?.value;
+      const nVal = document.querySelector('input[name="predNumerus"]:checked')?.value;
+      const tVal = document.querySelector('input[name="predTempus"]:checked')?.value;
+      const gVal = document.querySelector('input[name="predGenus"]:checked')?.value;
+
+      const fb = document.getElementById("predFeedbackBox");
+      fb.classList.remove("hidden");
+
+      if (!pVal || !nVal || !tVal || !gVal) {
+        fb.className = "p-4 rounded-2xl text-sm bg-gold-100 border border-gold-500/40 text-sand-900";
+        fb.textContent = "Bitte kreuze in allen 4 Spalten (Person, Numerus, Tempus, Genus Verbi) eine Option an!";
+        return;
+      }
+
+      const matrixCorrect = (pVal === item.person && nVal === item.numerus && tVal === item.tempus && gVal === item.genus);
+
+      if (wordsCorrect && matrixCorrect) {
+        fb.className = "p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.innerHTML = `<strong>Volltreffer! (+20 Punkte)</strong> Prädikat richtig markiert und komplett richtig bestimmt: ${item.explanation}`;
+        addPoints(`pred_${currentPredIdx}`, 20);
+      } else {
+        const expectedWordsText = item.predIndices.map(i => item.words[i]).join(" ");
+        fb.className = "p-4 rounded-2xl text-sm bg-red-50 border border-red-200 text-red-900 space-y-1";
+        fb.innerHTML = `
+          <p><strong>Noch nicht ganz vollständig richtig:</strong></p>
+          <p>• Markiertes Prädikat: ${wordsCorrect ? '✓ Richtig!' : `✗ Richtig wäre: <strong>${expectedWordsText}</strong>`}</p>
+          <p>• Bestimmung: ${matrixCorrect ? '✓ Richtig!' : `✗ Richtig ist: <strong>${item.person}. Pers. ${item.numerus} ${item.tempus} ${item.genus}</strong> (${item.explanation})`}</p>
+        `;
+      }
+    }
+
+    function nextPredicateSentence() {
+      currentPredIdx = (currentPredIdx + 1) % PREDICATE_SENTENCES.length;
+      renderPredicateExercise();
+    }
+
+    // =========================================================================
+    // 7. SECTION 4: KNG & VERB WORKSHOP (AUFGABENTYPEN 3 & 4)
+    // =========================================================================
+    function renderKngExercises() {
+      const container = document.getElementById("kngExerciseList");
+      container.innerHTML = KNG_EXERCISES.map((ex, idx) => `
+        <div class="bg-sand-50 border border-sand-300 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-4">
+            <span class="text-xs font-bold text-terracotta-600">Aufgabe ${idx + 1}</span>
+            <p class="font-serif text-lg font-bold text-antique-900">${ex.noun}</p>
+            <p class="text-xs text-sand-800">${ex.nounInfo}</p>
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-xs font-semibold text-sand-800 mb-1">Passende Form von <em>${ex.adjBase}</em>:</label>
+            <select id="kngAdj-${idx}" class="w-full p-2.5 rounded-xl border border-sand-300 bg-white text-sm font-medium">
+              <option value="">-- Adjektiv wählen --</option>
+              ${ex.adjOptions.map(o => `<option value="${o}">${o}</option>`).join("")}
+            </select>
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-xs font-semibold text-sand-800 mb-1">KNG-Bestimmung:</label>
+            <select id="kngCase-${idx}" class="w-full p-2.5 rounded-xl border border-sand-300 bg-white text-sm font-medium">
+              <option value="">-- Kasus, Num., Gen. --</option>
+              ${ex.kngOptions.map(o => `<option value="${o}">${o}</option>`).join("")}
+            </select>
+          </div>
+          <div id="kngTip-${idx}" class="hidden md:col-span-12 text-xs p-2.5 rounded-xl bg-white border border-sand-200 text-sand-900"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkKngExercises() {
+      let perfectPairs = 0;
+      KNG_EXERCISES.forEach((ex, idx) => {
+        const adjSel = document.getElementById(`kngAdj-${idx}`);
+        const caseSel = document.getElementById(`kngCase-${idx}`);
+        const tipDiv = document.getElementById(`kngTip-${idx}`);
+
+        const adjOk = adjSel.value === ex.correctAdj;
+        const caseOk = caseSel.value === ex.correctKng;
+
+        adjSel.className = `w-full p-2.5 rounded-xl border-2 text-sm font-bold ${adjOk ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-red-500 bg-red-50 text-red-900'}`;
+        caseSel.className = `w-full p-2.5 rounded-xl border-2 text-sm font-bold ${caseOk ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-red-500 bg-red-50 text-red-900'}`;
+
+        tipDiv.classList.remove("hidden");
+        if (adjOk && caseOk) {
+          perfectPairs++;
+          tipDiv.innerHTML = `<span class="text-emerald-700 font-bold">✓ Richtig!</span> ${ex.tip}`;
+        } else {
+          tipDiv.innerHTML = `<span class="text-red-700 font-bold">✗ Lösung: ${ex.correctAdj} ${ex.noun} (${ex.correctKng}).</span> ${ex.tip}`;
+        }
+      });
+
+      const summary = document.getElementById("kngScoreSummary");
+      summary.textContent = `${perfectPairs} von ${KNG_EXERCISES.length} Paaren komplett richtig!`;
+      if (perfectPairs === KNG_EXERCISES.length) {
+        addPoints("kng_all", 25);
+        summary.textContent += " (+25 Punkte)";
+      }
+    }
+
+    function renderVerbWorkshop() {
+      const tbody = document.getElementById("verbWorkshopBody");
+      tbody.innerHTML = VERB_WORKSHOP_ROWS.map((row, idx) => {
+        const latinCell = row.latinPrefill
+          ? `<span class="font-serif font-bold text-antique-900 text-sm sm:text-base">${row.latinPrefill}</span>`
+          : `<input type="text" id="vwLat-${idx}" placeholder="Lateinische Form..." class="w-full p-2 rounded-xl border border-sand-300 bg-white font-serif font-bold text-antique-900 focus:outline-none focus:border-terracotta-500" />`;
+
+        const germanCell = row.germanPrefill
+          ? `<span class="text-sand-900 font-medium">${row.germanPrefill}</span>`
+          : `<input type="text" id="vwGer-${idx}" placeholder="Deutsche Übersetzung..." class="w-full p-2 rounded-xl border border-sand-300 bg-white text-sand-900 focus:outline-none focus:border-terracotta-500" />`;
+
+        return `
+          <tr>
+            <td class="p-3 font-medium text-sand-900">${row.hint}</td>
+            <td class="p-3 text-antique-800 font-semibold">${row.determination}</td>
+            <td class="p-3">${latinCell}</td>
+            <td class="p-3">${germanCell}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function checkVerbWorkshop() {
+      let correctRows = 0;
+
+      VERB_WORKSHOP_ROWS.forEach((row, idx) => {
+        if (row.latinAnswer.length > 0) {
+          const inp = document.getElementById(`vwLat-${idx}`);
+          const userVal = normalizeLatin(inp.value);
+          const ok = row.latinAnswer.some(ans => normalizeLatin(ans) === userVal);
+          if (ok) {
+            correctRows++;
+            inp.className = "w-full p-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-serif font-bold text-emerald-900";
+          } else {
+            inp.className = "w-full p-2 rounded-xl border-2 border-red-500 bg-red-50 font-serif font-bold text-red-900";
+          }
+        } else {
+          const inp = document.getElementById(`vwGer-${idx}`);
+          const userVal = inp.value.toLowerCase().trim();
+          const ok = row.germanAnswer.some(ans => userVal.includes(ans.toLowerCase()));
+          if (ok) {
+            correctRows++;
+            inp.className = "w-full p-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 font-bold text-emerald-900";
+          } else {
+            inp.className = "w-full p-2 rounded-xl border-2 border-red-500 bg-red-50 font-bold text-red-900";
+          }
+        }
+      });
+
+      const fb = document.getElementById("verbWorkshopFeedback");
+      fb.classList.remove("hidden");
+      if (correctRows === VERB_WORKSHOP_ROWS.length) {
+        fb.className = "p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold";
+        fb.textContent = "Hervorragend! Alle 7 Verbformen und Übersetzungen stimmen! (+30 Punkte)";
+        addPoints("verb_workshop", 30);
+      } else {
+        fb.className = "p-4 rounded-2xl text-sm bg-gold-100 border border-gold-500/40 text-sand-900 font-medium";
+        fb.textContent = `${correctRows} von ${VERB_WORKSHOP_ROWS.length} Zeilen richtig. Tipp: Plusquamperfekt Passiv wird mit 'war ... worden' übersetzt!`;
+      }
+    }
+
+    function revealVerbWorkshop() {
+      VERB_WORKSHOP_ROWS.forEach((row, idx) => {
+        if (row.latinAnswer.length > 0) {
+          const inp = document.getElementById(`vwLat-${idx}`);
+          inp.value = row.latinAnswer[0];
+          inp.className = "w-full p-2 rounded-xl border-2 border-antique-700 bg-antique-100 font-serif font-bold text-antique-900";
+        } else {
+          const inp = document.getElementById(`vwGer-${idx}`);
+          inp.value = row.germanAnswer[0];
+          inp.className = "w-full p-2 rounded-xl border-2 border-antique-700 bg-antique-100 font-bold text-antique-900";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. SECTION 5: PROBE-ÜBERSETZUNG & INTERPRETATION
+    // =========================================================================
+    function renderTranslationSection() {
+      const container = document.getElementById("translationSentencesContainer");
+      container.innerHTML = TRANSLATION_SENTENCES.map(s => `
+        <div class="bg-sand-50 border border-sand-300 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-antique-800 text-white text-xs font-bold">Satz ${s.num}</span>
+            <div class="flex gap-2">
+              <button onclick="document.getElementById('scaf-${s.num}').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 hover:bg-sand-200 text-xs font-semibold text-sand-900">
+                🔍 Konstruktionshilfe
+              </button>
+              <button onclick="revealTranslation(${s.num})" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold">
+                ✓ Musterlösung vergleichen
+              </button>
+            </div>
+          </div>
+
+          <p class="font-serif text-base sm:text-lg font-bold text-antique-900">${s.latin}</p>
+
+          <div id="scaf-${s.num}" class="hidden p-3 rounded-xl bg-antique-100/80 border border-antique-700/20 text-xs sm:text-sm text-antique-900">
+            <strong>Satzbau-Hilfe:</strong> ${s.scaffold}
+          </div>
+
+          <textarea rows="2" placeholder="Schreibe hier deine eigene deutsche Übersetzung für Satz ${s.num}..." class="w-full p-3 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:border-antique-700"></textarea>
+
+          <div id="sol-${s.num}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+            <strong>Musterübersetzung:</strong> ${s.solution}
+          </div>
+        </div>
+      `).join("");
+
+      const interpDiv = document.getElementById("interpretationContainer");
+      interpDiv.innerHTML = INTERPRETATION_QUESTIONS.map((item, idx) => `
+        <div class="bg-sand-50 border border-sand-300 rounded-2xl p-4 space-y-2.5">
+          <p class="font-bold text-sm sm:text-base text-antique-900">${item.q}</p>
+          <textarea rows="2" placeholder="Deine Antwort in Stichpunkten oder Sätzen..." class="w-full p-3 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:border-antique-700"></textarea>
+          <div>
+            <button onclick="revealInterp(${idx})" class="px-3.5 py-1.5 rounded-xl bg-antique-800 hover:bg-antique-900 text-white text-xs font-semibold">
+              Musterlösung anzeigen
+            </button>
+          </div>
+          <div id="interpSol-${idx}" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+            <strong>Erwartungshorizont:</strong> ${item.model}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function revealTranslation(num) {
+      document.getElementById(`sol-${num}`).classList.remove("hidden");
+      addPoints(`trans_${num}`, 15);
+    }
+
+    function revealInterp(idx) {
+      document.getElementById(`interpSol-${idx}`).classList.remove("hidden");
+      addPoints(`interp_${idx}`, 10);
+    }
+
+    // =========================================================================
+    // 9. RESET MODAL & INITIALIZATION
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      state = { score: 0, learnedVocab: [], completedTasks: {} };
+      saveState();
+      renderFlashcard();
+      renderVocabTable();
+      closeResetModal();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateHeaderStats();
+      renderFlashcard();
+      renderVocabTable();
+      renderIseaidTable();
+      renderPppTask();
+      renderNeutrumQuiz();
+      renderPredicateExercise();
+      renderKngExercises();
+      renderVerbWorkshop();
+      renderTranslationSection();
+    });
+  </script>
+</body>
+</html>
