@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politik-Trainer: Gemeinde & Kommunalpolitik (Niedersachsen)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+
+        /* 3D Flip-Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar for horizontal tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-800 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-blue-900/60 border border-blue-400/30 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+                        <span>📅 Klassenarbeit Nr. 1 • 21.12.2026</span>
+                        <span>•</span>
+                        <span>Niedersachsen (Sek I)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        🏛️ Kommunalpolitik & Gemeinde-Trainer
+                    </h1>
+                    <p class="text-blue-100 text-sm sm:text-base mt-1">
+                        Alle Themen der Arbeit interaktiv lernen, üben und testen.
+                    </p>
+                </div>
+
+                <!-- Overall Progress Pill -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3.5 min-w-[230px]">
+                    <div class="flex justify-between items-center text-xs font-semibold text-blue-100 mb-1.5">
+                        <span>Dein Lernfortschritt</span>
+                        <span id="global-progress-text">0%</span>
+                    </div>
+                    <div class="w-full bg-blue-950/60 rounded-full h-2.5 overflow-hidden">
+                        <div id="global-progress-bar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="global-progress-sub" class="text-[11px] text-blue-200 mt-1.5">Starte eine Übung in den Tabs!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-blue-900/40 border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar gap-1 sm:gap-2 py-2" id="tab-nav">
+                <button onclick="switchTab('tab1')" data-tab="tab1" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-blue-900 shadow-sm">
+                    <span>📚</span> 1. Spickzettel & Lernkarten
+                </button>
+                <button onclick="switchTab('tab2')" data-tab="tab2" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-blue-100 hover:bg-white/10">
+                    <span>🗂️</span> 2. Zuordnungs-Trainer
+                </button>
+                <button onclick="switchTab('tab3')" data-tab="tab3" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-blue-100 hover:bg-white/10">
+                    <span>🗳️</span> 3. Kommunalwahl-Simulator
+                </button>
+                <button onclick="switchTab('tab4')" data-tab="tab4" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-blue-100 hover:bg-white/10">
+                    <span>🔍</span> 4. Methoden-Werkstatt
+                </button>
+                <button onclick="switchTab('tab5')" data-tab="tab5" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-blue-100 hover:bg-white/10">
+                    <span>🏆</span> 5. Probe-Klassenarbeit
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: LERNKARTEN & WISSEN KOMPAKT                                    -->
+        <!-- ===================================================================== -->
+        <section id="tab1" class="tab-content animate-fade-in space-y-8">
+            
+            <!-- Intro & Flip-Cards Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">🃏 Interaktive Lernkarten (Flip-Cards)</h2>
+                        <p class="text-sm text-slate-600">Klicke auf eine Karte, um sie umzudrehen und dein Wissen zu prüfen.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="flashcard-filter" onchange="renderFlashcards()" class="bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Alle Themen (12 Karten)</option>
+                            <option value="aufgaben">Aufgaben der Gemeinde</option>
+                            <option value="organe">Organe & Aufbau</option>
+                            <option value="wahlen">Kommunalwahlen</option>
+                            <option value="methodik">Methodik (Karikatur & Urteil)</option>
+                        </select>
+                        <button onclick="shuffleFlashcards()" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-sm px-3.5 py-2 rounded-xl border border-blue-200 transition">
+                            🔀 Neu mischen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Flashcards Grid -->
+                <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Kompaktes Wissen (Spickzettel) -->
+            <div class="space-y-6">
+                <h2 class="text-xl font-bold text-slate-800 px-1">📖 Kompakt-Wissen: Dein Spickzettel für die Arbeit</h2>
+
+                <!-- Block 1: Aufgaben einer Gemeinde -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <span class="bg-blue-100 text-blue-700 p-2 rounded-xl text-lg">🏗️</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">1. Aufgaben einer Gemeinde (Folien 2.1.3 – 2.1.6)</h3>
+                            <p class="text-xs text-slate-500">Unterschieden wird nach gesetzlicher Verpflichtung und Entscheidungsspielraum:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                            <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg mb-2">1. Freiwillige Aufgaben</span>
+                            <p class="text-sm text-slate-700 mb-2"><strong>Ob & Wie</strong> entscheidet die Gemeinde selbst – je nachdem, wie viel Geld vorhanden ist (bei Sparzwang oft zuerst gekürzt!).</p>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                <li>Schwimmbäder / Freibäder</li>
+                                <li>Stadtbücherei / Bibliothek</li>
+                                <li>Jugendzentren / Jugendclubs</li>
+                                <li>Sportplätze & Sporthallen</li>
+                                <li>Musikschule, Theater, Museen</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                            <span class="inline-block bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg mb-2">2. Pflichtaufgaben</span>
+                            <p class="text-sm text-slate-700 mb-2"><strong>Ob:</strong> gesetzlich vorgeschrieben (muss erledigt werden).<br><strong>Wie:</strong> Gemeinde hat eigenen Gestaltungsspielraum.</p>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                <li>Bau & Unterhalt von Grundschulen</li>
+                                <li>Freiwillige Feuerwehr ausrüsten</li>
+                                <li>Abwasserentsorgung & Müllabfuhr</li>
+                                <li>Gemeindestraßen & Beleuchtung</li>
+                                <li>Bebauungspläne aufstellen</li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                            <span class="inline-block bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg mb-2">3. Auftragsaufgaben</span>
+                            <p class="text-sm text-slate-700 mb-2">Auch <em>übertragener Wirkungskreis</em>: Bund oder Land weisen die Aufgabe zu. <strong>Ob & Wie</strong> sind genau vorgeschrieben.</p>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                <li>Personalausweise & Pässe ausstellen</li>
+                                <li>Einwohnermeldewesen (An-/Ummelden)</li>
+                                <li>Wahlen organisieren & durchführen</li>
+                                <li>Standesamt (Geburten, Eheschließung)</li>
+                                <li>Gewerbeanmeldungen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block 2: Organe & Aufbau (Niedersachsen) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <span class="bg-indigo-100 text-indigo-700 p-2 rounded-xl text-lg">🏛️</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">2. Organe & Aufbau einer Gemeinde in Niedersachsen (Folien 2.2.2 – 2.2.4)</h3>
+                            <p class="text-xs text-slate-500">Nach dem Niedersächsischen Kommunalverfassungsgesetz (NKomVG) gibt es drei Hauptorgane:</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Organigramm Diagram -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+                        <div class="text-center mb-3">
+                            <span class="inline-block bg-slate-800 text-white text-xs font-bold px-4 py-1.5 rounded-full">👥 Wahlberechtigte Bürgerinnen und Bürger (ab 16 Jahren)</span>
+                            <div class="flex justify-around max-w-md mx-auto text-xs text-slate-500 font-semibold mt-1">
+                                <span>⬇️ wählen für 5 Jahre</span>
+                                <span>⬇️ wählen für 5 Jahre</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                            <!-- Rat -->
+                            <div class="bg-white border-2 border-indigo-500 rounded-xl p-4 shadow-sm">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="font-bold text-indigo-900">1. Rat (Gemeinde-/Stadtrat)</h4>
+                                    <span class="text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-semibold">Hauptorgan</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-2"><strong>Zusammensetzung:</strong> Ehrenamtliche Ratsfrauen & Ratsherren (gewählt für 5 Jahre) + Bürgermeister/in (kraft Amtes).</p>
+                                <p class="text-xs text-slate-700"><strong>Aufgaben:</strong> Wichtigstes Beschlussorgan; beschließt Satzungen (Ortsgesetze), den Haushaltsplan (Geld), Bebauungspläne und kontrolliert die Verwaltung.</p>
+                            </div>
+
+                            <!-- Verwaltungsausschuss -->
+                            <div class="bg-white border-2 border-purple-500 rounded-xl p-4 shadow-sm">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="font-bold text-purple-900">2. Verwaltungsausschuss (VA)</h4>
+                                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">Bindeglied</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-2"><strong>Zusammensetzung:</strong> Bürgermeister/in (Vorsitz), Beigeordnete (aus dem Rat nach Fraktionsstärke gewählt) + weitere Mitglieder (ohne Stimmrecht).</p>
+                                <p class="text-xs text-slate-700"><strong>Aufgaben:</strong> Bereitet alle Beschlüsse des Rates <em>nicht-öffentlich</em> vor und entscheidet über weniger wichtige Angelegenheiten selbst.</p>
+                            </div>
+
+                            <!-- Bürgermeister -->
+                            <div class="bg-white border-2 border-sky-500 rounded-xl p-4 shadow-sm">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="font-bold text-sky-900">3. Bürgermeister/in</h4>
+                                    <span class="text-xs bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-semibold">Verwaltungschef</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-2"><strong>Zusammensetzung:</strong> Hauptamtliche Einzelperson, direkt von den Bürgern für 5 Jahre gewählt.</p>
+                                <p class="text-xs text-slate-700"><strong>Aufgaben:</strong> Leitet die Gemeindeverwaltung (Rathaus), bereitet Beschlüsse von VA und Rat vor und führt sie aus, vertritt die Gemeinde nach außen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block 3 & 4: Kommunalwahlen & Methodik -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Kommunalwahlen -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="bg-emerald-100 text-emerald-700 p-2 rounded-xl text-lg">🗳️</span>
+                            <h3 class="text-lg font-bold text-slate-800">3. Kommunalwahlen in Nds. (Folien 2.3.2 – 2.3.3)</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>Wahlberechtigung (aktives Wahlrecht):</strong> Wer am Wahltag mindestens <strong>16 Jahre</strong> alt ist, die <strong>deutsche oder eine EU-Staatsangehörigkeit</strong> besitzt und seit mindestens <strong>3 Monaten</strong> in der Gemeinde wohnt. (Wählbar / passiv: ab 18 Jahren).
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>3 Stimmen:</strong> Jede wahlberechtigte Person hat bei der Ratswahl <strong>genau 3 Stimmen</strong> (mehr als 3 = ungültig!).
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>Kumulieren („Häufen“):</strong> Alle 3 Stimmen oder 2 Stimmen einer einzigen Kandidatin / einem einzigen Kandidaten geben.
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>Panaschieren („Mischen“):</strong> Die 3 Stimmen auf Kandidatinnen und Kandidaten <strong>verschiedener Parteien/Listen</strong> verteilen.
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>Bürgermeisterwahl:</strong> Direkte Mehrheitswahl (1 Stimme). Erreicht niemand im 1. Wahlgang über 50 % (absolute Mehrheit), gibt es eine <strong>Stichwahl</strong> zwischen den beiden Bestplatzierten.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Methodik -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="bg-amber-100 text-amber-700 p-2 rounded-xl text-lg">✍️</span>
+                            <h3 class="text-lg font-bold text-slate-800">4. Methodik (Folien 1.3.8 & 2.1.7)</h3>
+                        </div>
+                        <div class="space-y-3 text-sm text-slate-700">
+                            <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3.5">
+                                <h4 class="font-bold text-amber-900 mb-1">A) Karikaturenanalyse in 3 Schritten</h4>
+                                <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
+                                    <li><strong>Beschreibung (Einleitung + Bild):</strong> Zeichner, Datum, Quelle nennen; danach sachlich und genau beschreiben, was zu sehen ist (Personen, Gegenstände, Größe, Mimik, Sprechblasen) – <em>noch nicht deuten!</em></li>
+                                    <li><strong>Deutung / Interpretation:</strong> Wofür stehen die Symbole? Welches aktuelle politische Problem wird dargestellt? Welche Kritik / Botschaft will der Zeichner vermitteln?</li>
+                                    <li><strong>Bewertung / Stellungnahme:</strong> Ist die Kritik berechtigt oder übertrieben/einseitig? Eigene begründete Meinung formulieren.</li>
+                                </ol>
+                            </div>
+                            <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-3.5">
+                                <h4 class="font-bold text-blue-900 mb-1">B) Argumentieren & Urteilen (B-B-B-Schema)</h4>
+                                <p class="text-xs sm:text-sm mb-2">Ein vollständiges Argument besteht aus 3 Teilen:</p>
+                                <ul class="space-y-1 text-xs sm:text-sm">
+                                    <li><span class="font-bold text-blue-700">1. Behauptung (These):</span> Was fordere/meine ich?</li>
+                                    <li><span class="font-bold text-blue-700">2. Begründung:</span> Warum ist das so? (Signalwort: <em>weil, denn...</em>)</li>
+                                    <li><span class="font-bold text-blue-700">3. Beispiel / Beleg:</span> Konkreter Beweis aus der Praxis (Signalwort: <em>zum Beispiel...</em>)</li>
+                                </ul>
+                                <p class="text-xs text-slate-600 mt-2">Für das <strong>eigene Urteil</strong> am Ende Pro- und Contra-Argumente gegeneinander abwägen und begründet Position beziehen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: ZUORDNUNGS-TRAINER                                             -->
+        <!-- ===================================================================== -->
+        <section id="tab2" class="tab-content hidden animate-fade-in space-y-8">
+            
+            <!-- Übung A: Aufgaben einer Gemeinde -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Übung A • Aufgaben der Kommune</span>
+                        <h2 class="text-xl font-bold text-slate-800">Freiwillig, Pflicht oder Auftragsaufgabe?</h2>
+                        <p class="text-sm text-slate-600">Ordne alle 12 Aufgaben per Klick der richtigen Kategorie zu. Du erhältst sofort eine Rückmeldung!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700">
+                            Punkte: <span id="tasks-score" class="text-blue-600">0</span> / 12
+                        </div>
+                        <button onclick="resetTasksGame()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                            🔄 Neu mischen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Banner -->
+                <div id="tasks-feedback" class="hidden mb-4 p-3.5 rounded-xl text-sm font-medium border"></div>
+
+                <!-- Task Cards List -->
+                <div id="tasks-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Übung B: Organe der Gemeinde -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Übung B • Organe der Gemeinde (NKomVG)</span>
+                        <h2 class="text-xl font-bold text-slate-800">Wer ist wofür zuständig?</h2>
+                        <p class="text-sm text-slate-600">Ordne die 9 Aussagen dem richtigen Gemeindeorgan zu: <strong>Gemeinderat</strong>, <strong>Bürgermeister/in</strong> oder <strong>Verwaltungsausschuss</strong>.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700">
+                            Punkte: <span id="organs-score" class="text-indigo-600">0</span> / 9
+                        </div>
+                        <button onclick="resetOrgansGame()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                            🔄 Neu mischen
+                        </button>
+                    </div>
+                </div>
+
+                <div id="organs-feedback" class="hidden mb-4 p-3.5 rounded-xl text-sm font-medium border"></div>
+
+                <div id="organs-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: KOMMUNALWAHL-SIMULATOR                                         -->
+        <!-- ===================================================================== -->
+        <section id="tab3" class="tab-content hidden animate-fade-in space-y-8">
+            
+            <!-- Stimmzettel Simulator -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Interaktiver Stimmzettel (Niedersachsen)</span>
+                        <h2 class="text-xl font-bold text-slate-800">🗳️ Kommunalwahl-Simulator: Kumulieren & Panaschieren</h2>
+                        <p class="text-sm text-slate-600">Wähle eine Aufgabe aus oder teste frei, wie du deine <strong>3 Stimmen</strong> auf dem Stimmzettel verteilen kannst.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="clearBallot()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold px-4 py-2 rounded-xl transition">
+                            🗑️ Stimmzettel leeren
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mission Selector -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-blue-700">Aktuelle Übungs-Mission:</span>
+                            <p id="ballot-mission-text" class="text-sm sm:text-base font-bold text-slate-800 mt-0.5">
+                                Freies Ausprobieren: Verteile deine 3 Stimmen beliebig auf dem Stimmzettel!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setBallotMission(0)" class="mission-btn bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Frei</button>
+                            <button onclick="setBallotMission(1)" class="mission-btn bg-white text-blue-800 border border-blue-300 text-xs font-semibold px-3 py-1.5 rounded-lg">Mission 1: Kumulieren</button>
+                            <button onclick="setBallotMission(2)" class="mission-btn bg-white text-blue-800 border border-blue-300 text-xs font-semibold px-3 py-1.5 rounded-lg">Mission 2: Panaschieren</button>
+                            <button onclick="setBallotMission(3)" class="mission-btn bg-white text-blue-800 border border-blue-300 text-xs font-semibold px-3 py-1.5 rounded-lg">Mission 3: Kombi</button>
+                        </div>
+                    </div>
+                    <div id="ballot-mission-result" class="hidden mt-3 pt-3 border-t border-blue-200 text-sm font-semibold"></div>
+                </div>
+
+                <!-- Live Status Bar -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-600">Vergebene Stimmen:</span>
+                        <span id="ballot-count" class="text-xl font-extrabold text-blue-700">0 / 3</span>
+                    </div>
+                    <div id="ballot-validity-box" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Stimmzettel-Status:</span>
+                        <span id="ballot-validity" class="text-sm font-bold text-amber-700">Noch keine Stimme</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-600">Angewandte Regel:</span>
+                        <span id="ballot-technique" class="text-sm font-bold text-indigo-700">–</span>
+                    </div>
+                </div>
+
+                <!-- Ballot Paper UI -->
+                <div class="border-2 border-slate-300 rounded-2xl bg-amber-50/30 p-4 sm:p-6">
+                    <div class="text-center border-b-2 border-slate-300 pb-3 mb-5">
+                        <h3 class="text-lg font-extrabold uppercase tracking-wide text-slate-800">Stimmzettel für die Wahl des Gemeinderates</h3>
+                        <p class="text-xs text-slate-600 mt-1">Sie haben <strong>3 Stimmen</strong>. Sie können bis zu 3 Stimmen einer Bewerberin / einem Bewerber geben (Kumulieren) oder Ihre Stimmen auf verschiedene Listen verteilen (Panaschieren).</p>
+                    </div>
+
+                    <div id="ballot-lists" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wahlberechtigung & Bürgermeisterwahl Quick-Check -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-1">✅ Quick-Check: Wahlberechtigung & Bürgermeisterwahl</h3>
+                <p class="text-sm text-slate-600 mb-4">Entscheide bei diesen 5 Fällen, was gilt!</p>
+                <div id="election-cases" class="space-y-3">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: METHODEN-WERKSTATT (KARIKATUR & ARGUMENTIEREN)                 -->
+        <!-- ===================================================================== -->
+        <section id="tab4" class="tab-content hidden animate-fade-in space-y-8">
+            
+            <!-- Teil 1: Karikaturenanalyse -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Methodenleitfaden 1.3.8.1 + 1.3.8.2</span>
+                    <h2 class="text-xl font-bold text-slate-800">🎨 Interaktive Karikaturenanalyse</h2>
+                    <p class="text-sm text-slate-600">Betrachte die politische Karikatur genau und ordne die Aussagen den drei Analyseschritten zu.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Custom SVG Political Cartoon -->
+                    <div class="lg:col-span-6 bg-slate-50 border-2 border-slate-300 rounded-2xl p-4">
+                        <svg viewBox="0 0 500 360" class="w-full h-auto rounded-xl bg-white border border-slate-200 shadow-inner" role="img" aria-label="Karikatur zur Finanzlage einer Gemeinde">
+                            <!-- Background sky/ground -->
+                            <rect x="0" y="0" width="500" height="295" fill="#f8fafc"/>
+                            <line x1="0" y1="295" x2="500" y2="295" stroke="#334155" stroke-width="3"/>
+                            <rect x="0" y="295" width="500" height="65" fill="#e2e8f0"/>
+
+                            <!-- Huge Rock / Heavy Load on the left: Pflichtaufgaben & Auftragsaufgaben -->
+                            <path d="M 35 295 Q 20 180 75 110 Q 145 45 225 95 Q 275 155 250 295 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+                            <path d="M 65 160 L 110 185 M 180 120 L 150 155 M 90 230 L 140 220" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+                            <text x="142" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#0f172a">PFLICHTAUFGABEN</text>
+                            <text x="142" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#1e293b">(Grundschulen, Feuerwehr,</text>
+                            <text x="142" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#1e293b">Abwasser, Straßen)</text>
+                            <text x="142" y="205" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#0f172a">+ AUFTRAGSAUFGABEN</text>
+                            <text x="142" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#334155">(Pässe, Wahlen, Meldewesen)</text>
+                            <!-- Weight label -->
+                            <rect x="92" y="242" width="100" height="24" rx="6" fill="#dc2626"/>
+                            <text x="142" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12" fill="#ffffff">95 % DES ETATS</text>
+
+                            <!-- Mayor Character in the middle pushing/sweating -->
+                            <!-- Body -->
+                            <rect x="272" y="205" width="34" height="55" rx="8" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Tie -->
+                            <polygon points="289,210 285,235 289,242 293,235" fill="#ef4444"/>
+                            <!-- Legs -->
+                            <line x1="280" y1="260" x2="274" y2="295" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="298" y1="260" x2="305" y2="295" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Arms pushing against rock -->
+                            <line x1="274" y1="215" x2="245" y2="205" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="274" y1="228" x2="248" y2="225" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Head -->
+                            <circle cx="290" cy="182" r="19" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Mayor Sash / Badge -->
+                            <text x="290" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" fill="#1e293b">Bürgermeister</text>
+                            <!-- Worried face -->
+                            <circle cx="284" cy="179" r="2" fill="#0f172a"/>
+                            <circle cx="295" cy="179" r="2" fill="#0f172a"/>
+                            <path d="M 283 191 Q 290 185 297 191" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Sweat drops -->
+                            <path d="M 313 172 Q 317 180 313 183 Q 309 180 313 172 Z" fill="#38bdf8"/>
+                            <path d="M 318 188 Q 321 194 318 196 Q 315 194 318 188 Z" fill="#38bdf8"/>
+
+                            <!-- Speech Bubble -->
+                            <rect x="275" y="20" width="205" height="68" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                            <polygon points="310,88 300,112 325,88" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                            <line x1="311" y1="88" x2="324" y2="88" stroke="#ffffff" stroke-width="3"/>
+                            <text x="377" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" fill="#0f172a">„Wenn Bund und Land uns</text>
+                            <text x="377" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" fill="#0f172a">immer mehr Pflichten aufpacken,</text>
+                            <text x="377" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" fill="#dc2626">bleibt für euch nichts übrig!“</text>
+
+                            <!-- Tiny Piggy Bank on the right: Freiwillige Aufgaben -->
+                            <ellipse cx="415" cy="268" rx="34" ry="22" fill="#fbcfe8" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Piggy snout -->
+                            <ellipse cx="449" cy="268" rx="6" ry="9" fill="#f472b6" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Piggy ear -->
+                            <polygon points="430,248 438,238 441,250" fill="#f472b6" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Piggy legs -->
+                            <line x1="398" y1="287" x2="398" y2="295" stroke="#0f172a" stroke-width="3"/>
+                            <line x1="430" y1="287" x2="430" y2="295" stroke="#0f172a" stroke-width="3"/>
+                            <!-- Coin slot & cobweb -->
+                            <line x1="406" y1="247" x2="422" y2="247" stroke="#0f172a" stroke-width="3"/>
+                            <text x="415" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="10" fill="#831843">LEER!</text>
+                            <!-- Sign next to piggy bank -->
+                            <line x1="415" y1="215" x2="415" y2="245" stroke="#475569" stroke-width="2"/>
+                            <rect x="352" y="168" width="132" height="48" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                            <text x="418" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="10.5" fill="#92400e">FREIWILLIGE AUFGABEN</text>
+                            <text x="418" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#78350f">Freibad, Jugendclub,</text>
+                            <text x="418" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#78350f">Bücherei, Sportverein</text>
+                        </svg>
+                        <p class="text-xs text-slate-500 mt-2 text-center italic">
+                            Quelle: Übungskarikatur „Kommunale Finanznot“, 2026.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Step Classification -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-base">Ordne diese 6 Textbausteine dem richtigen Schritt der Karikaturenanalyse zu:</h3>
+                        <div id="cartoon-statements" class="space-y-3">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <!-- Musterlösung Accordion -->
+                        <div class="pt-2">
+                            <button onclick="toggleModelSolution('cartoon-solution')" class="w-full flex items-center justify-between bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm px-4 py-3 rounded-xl transition">
+                                <span>💡 Musterlösung für die Klassenarbeit anzeigen</span>
+                                <span id="cartoon-solution-icon">▼</span>
+                            </button>
+                            <div id="cartoon-solution" class="hidden mt-2 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-2.5">
+                                <p><strong>1. Beschreibung:</strong> Die vorliegende Karikatur „Kommunale Finanznot“ aus dem Jahr 2026 zeigt auf der linken Seite einen riesigen Felsbrocken mit der Aufschrift „Pflichtaufgaben“ und „Auftragsaufgaben“ (95 % des Etats). In der Bildmitte stemmt sich ein schwitzender Mann im Anzug (der Bürgermeister) gegen diesen Brocken. In einer Sprechblase sagt er, dass für die anderen Dinge nichts mehr übrig bleibe, wenn Bund und Land immer mehr Pflichten aufpacken. Rechts steht ein kleines, leeres rosa Sparschwein mit dem Schild „Freiwillige Aufgaben (Freibad, Jugendclub, Bücherei, Sportverein)“.</p>
+                                <p><strong>2. Deutung:</strong> Der riesige Felsbrocken symbolisiert die erdrückende finanzielle Belastung der Gemeinden durch gesetzlich vorgeschriebene Pflicht- und Auftragsaufgaben. Das winzige, leere Sparschwein steht für die freiwilligen Aufgaben, für die kein Geld mehr im Gemeindehaushalt übrig ist. Der Zeichner kritisiert, dass Bund und Land den Kommunen immer mehr Aufgaben übertragen, ohne ausreichend Geld bereitzustellen – darunter leiden die Angebote für Bürgerinnen und Bürger vor Ort.</p>
+                                <p><strong>3. Bewertung:</strong> Die Darstellung ist zwar durch den riesigen Felsen überspitzt, trifft aber ein reales Problem vieler niedersächsischer Gemeinden: Wenn Steuereinnahmen sinken oder Pflichtkosten (z. B. für Schulen oder Energie) steigen, müssen Kommunen oft zuerst bei freiwilligen Angeboten wie Schwimmbädern oder Jugendzentren sparen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teil 2: Argumentieren & Urteilsbildung (B-B-B-Schema) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Folie 2.1.7 • Argumentieren & Urteilen</span>
+                    <h2 class="text-xl font-bold text-slate-800">⚖️ Argumentations-Baukasten (B-B-B-Schema)</h2>
+                    <p class="text-sm text-slate-600">
+                        Streitfrage: <strong>„Soll unsere Gemeinde das veraltete Freibad wegen leerer Kassen schließen?“</strong><br>
+                        Bringe die Sätze in die richtige Reihenfolge des <strong>B-B-B-Schemas</strong> (Behauptung – Begründung – Beispiel)!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pro-Argument -->
+                    <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-emerald-900 mb-2">👍 Pro-Argument (Für den Erhalt des Freibads)</h3>
+                        <p class="text-xs text-slate-600 mb-3">Ordne jedem Satz den Baustein zu:</p>
+                        <div id="bbb-pro-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Contra-Argument -->
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-rose-900 mb-2">👎 Contra-Argument (Für die Schließung / Sparen)</h3>
+                        <p class="text-xs text-slate-600 mb-3">Ordne jedem Satz den Baustein zu:</p>
+                        <div id="bbb-contra-list" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- Muster-Urteil -->
+                <div class="mt-5">
+                    <button onclick="toggleModelSolution('judgment-solution')" class="w-full flex items-center justify-between bg-blue-50 hover:bg-blue-100 border border-blue-300 text-blue-900 font-bold text-sm px-4 py-3 rounded-xl transition">
+                        <span>🏆 Beispiel für ein begründetes Fazit / Werturteil anzeigen</span>
+                        <span id="judgment-solution-icon">▼</span>
+                    </button>
+                    <div id="judgment-solution" class="hidden mt-2 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong>Muster-Urteil:</strong> „Zwar verursacht das Freibad als freiwillige Aufgabe hohe jährliche Kosten, die die Gemeinde angesichts wichtiger Pflichtaufgaben wie der Grundschulsanierung kaum allein tragen kann. Dennoch überwiegt aus meiner Sicht der gesellschaftliche Nutzen: Ein Freibad ist ein zentraler Treffpunkt für Jugendliche und Familien und ermöglicht Kindern vor Ort, sicher schwimmen zu lernen. Deshalb sollte das Freibad nicht komplett geschlossen werden, sondern durch einen Förderverein, etwas höhere Eintrittspreise für Erwachsene oder Energieeinsparungen erhalten bleiben.“
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: PROBE-KLASSENARBEIT (QUIZ-MODUS)                               -->
+        <!-- ===================================================================== -->
+        <section id="tab5" class="tab-content hidden animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 max-w-4xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Generalprobe für den 21.12.2026</span>
+                        <h2 class="text-2xl font-extrabold text-slate-800">🏆 Probe-Klassenarbeit (12 Fragen)</h2>
+                        <p class="text-sm text-slate-600">Teste dein Wissen zu allen 5 Themenbereichen der Klassenarbeit.</p>
+                    </div>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition self-start sm:self-auto">
+                        🔄 Quiz neu starten
+                    </button>
+                </div>
+
+                <!-- Quiz Progress -->
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                        <span id="quiz-progress-label">Frage 1 von 12</span>
+                        <span id="quiz-score-live">Aktuelle Punkte: 0</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 8.33%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Container -->
+                <div id="quiz-container" class="space-y-5">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Final Result Screen -->
+                <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                    <div id="quiz-grade-badge" class="inline-block px-6 py-3 rounded-2xl text-2xl font-extrabold"></div>
+                    <h3 id="quiz-result-title" class="text-2xl font-bold text-slate-800"></h3>
+                    <p id="quiz-result-desc" class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base"></p>
+                    
+                    <div id="quiz-review-list" class="text-left space-y-3 mt-6 border-t border-slate-200 pt-6">
+                        <h4 class="font-bold text-slate-800 text-lg">📋 Auswertung aller Fragen:</h4>
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <button onclick="resetQuiz()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition">
+                        🔁 Probe-Klassenarbeit wiederholen
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+        Politik-Klassenarbeit Nr. 1 (21.12.2026) • Kommunalpolitik in Niedersachsen • Viel Erfolg beim Lernen! 🍀
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // GLOBAL STATE & PROGRESS TRACKING
+        // ---------------------------------------------------------------------
+        const progressState = {
+            flippedCards: new Set(),
+            tasksSolved: new Set(),
+            organsSolved: new Set(),
+            missionsCompleted: new Set(),
+            electionCasesSolved: new Set(),
+            cartoonSolved: new Set(),
+            bbbSolved: new Set(),
+            quizScore: 0,
+            quizFinished: false
+        };
+
+        function updateGlobalProgress() {
+            const totalUnits = 12 + 12 + 9 + 3 + 5 + 6 + 6 + 12; // 65 interactive items
+            const completedUnits =
+                progressState.flippedCards.size +
+                progressState.tasksSolved.size +
+                progressState.organsSolved.size +
+                progressState.missionsCompleted.size +
+                progressState.electionCasesSolved.size +
+                progressState.cartoonSolved.size +
+                progressState.bbbSolved.size +
+                (progressState.quizFinished ? 12 : currentQuizIndex);
+
+            const percent = Math.min(100, Math.round((completedUnits / totalUnits) * 100));
+            document.getElementById('global-progress-text').textContent = percent + '%';
+            document.getElementById('global-progress-bar').style.width = percent + '%';
+
+            const sub = document.getElementById('global-progress-sub');
+            if (percent === 0) sub.textContent = 'Starte eine Übung in den Tabs!';
+            else if (percent < 40) sub.textContent = 'Guter Anfang – bleib dran!';
+            else if (percent < 80) sub.textContent = 'Stark! Du bist schon richtig fit.';
+            else sub.textContent = 'Top vorbereitet für die Klassenarbeit! 🌟';
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB NAVIGATION
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-white', 'text-blue-900', 'shadow-sm');
+                    btn.classList.remove('text-blue-100', 'hover:bg-white/10');
+                } else {
+                    btn.classList.remove('bg-white', 'text-blue-900', 'shadow-sm');
+                    btn.classList.add('text-blue-100', 'hover:bg-white/10');
+                }
+            });
+        }
+
+        // Utility: Fisher-Yates Shuffle
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 1: FLASHCARDS
+        // ---------------------------------------------------------------------
+        let flashcardsData = [
+            { id: 1, cat: 'aufgaben', tag: 'Aufgaben', q: 'Was sind freiwillige Aufgaben einer Gemeinde?', a: 'Aufgaben, bei denen die Gemeinde selbst entscheidet, OB und WIE sie sie erfüllt (z. B. Freibad, Bücherei, Jugendzentrum). Bei Geldmangel wird hier oft zuerst gespart.' },
+            { id: 2, cat: 'aufgaben', tag: 'Aufgaben', q: 'Was unterscheidet Pflichtaufgaben von Auftragsaufgaben?', a: 'Pflichtaufgaben: Das OB ist gesetzlich vorgeschrieben, das WIE entscheidet die Gemeinde (z. B. Grundschulen, Feuerwehr). Auftragsaufgaben: Bund/Land schreiben OB und WIE exakt vor (z. B. Personalausweise, Wahlen).' },
+            { id: 3, cat: 'aufgaben', tag: 'Aufgaben', q: 'Nenne 3 Beispiele für Auftragsaufgaben (übertragener Wirkungskreis).', a: '1. Ausstellen von Personalausweisen und Reisepässen\n2. Einwohnermeldewesen (An- und Abmeldungen)\n3. Durchführung von Bundestags- oder Landtagswahlen (auch: Standesamt).' },
+            { id: 4, cat: 'organe', tag: 'Organe', q: 'Welche 3 Hauptorgane hat eine Gemeinde in Niedersachsen?', a: '1. Der Rat (Gemeinderat / Stadtrat)\n2. Der Verwaltungsausschuss (VA)\n3. Die Bürgermeisterin / der Bürgermeister' },
+            { id: 5, cat: 'organe', tag: 'Organe', q: 'Welche Aufgaben hat der Gemeinderat (Stadtrat)?', a: 'Er ist das wichtigste Organ (Hauptorgan): Er beschließt Satzungen (Ortsgesetze), den Haushaltsplan (Geld), Bebauungspläne und kontrolliert die Gemeindeverwaltung.' },
+            { id: 6, cat: 'organe', tag: 'Organe', q: 'Welche Aufgaben hat die Bürgermeisterin / der Bürgermeister in Nds.?', a: 'Sie/Er wird direkt für 5 Jahre gewählt, leitet die Gemeindeverwaltung (Rathaus), bereitet Beschlüsse von VA und Rat vor, führt sie aus und vertritt die Gemeinde nach außen.' },
+            { id: 7, cat: 'organe', tag: 'Organe', q: 'Was ist der Verwaltungsausschuss (VA)?', a: 'Das Bindeglied zwischen Rat und Bürgermeister. Er besteht aus dem Bürgermeister (Vorsitz) und Beigeordneten aus dem Rat. Er bereitet Ratsbeschlüsse nicht-öffentlich vor.' },
+            { id: 8, cat: 'wahlen', tag: 'Kommunalwahl', q: 'Wer darf bei Kommunalwahlen in Niedersachsen wählen?', a: 'Alle Deutschen und EU-Bürgerinnen/-Bürger, die am Wahltag mindestens 16 Jahre alt sind und seit mindestens 3 Monaten ihren Wohnsitz in der Gemeinde haben.' },
+            { id: 9, cat: 'wahlen', tag: 'Kommunalwahl', q: 'Was bedeutet „Kumulieren“ bei der Gemeinderatswahl?', a: '„Häufen“: Man hat 3 Stimmen und darf einer einzigen Kandidatin / einem einzigen Kandidaten 2 oder alle 3 Stimmen geben.' },
+            { id: 10, cat: 'wahlen', tag: 'Kommunalwahl', q: 'Was bedeutet „Panaschieren“ bei der Gemeinderatswahl?', a: '„Mischen“: Man verteilt seine 3 Stimmen auf Bewerberinnen und Bewerber verschiedener Parteien oder Wählergruppen.' },
+            { id: 11, cat: 'methodik', tag: 'Methodik', q: 'Wie lauten die 3 Schritte der Karikaturenanalyse?', a: '1. Beschreibung (Einleitung + sachliche Bildbeschreibung ohne Deutung)\n2. Deutung / Interpretation (Symbole erklären, politische Aussage/Kritik herausarbeiten)\n3. Bewertung / Stellungnahme (eigene begründete Meinung).' },
+            { id: 12, cat: 'methodik', tag: 'Methodik', q: 'Wofür steht das B-B-B-Schema beim Argumentieren?', a: '1. Behauptung (These aufstellen)\n2. Begründung (warum? -> „weil...“)\n3. Beispiel / Beleg (konkreter Nachweis -> „zum Beispiel...“).' }
+        ];
+
+        function renderFlashcards() {
+            const filter = document.getElementById('flashcard-filter').value;
+            const grid = document.getElementById('flashcards-grid');
+            const filtered = filter === 'all' ? flashcardsData : flashcardsData.filter(c => c.cat === filter);
+
+            grid.innerHTML = filtered.map(card => `
+                <div class="flip-card h-56 cursor-pointer perspective-1000" onclick="toggleFlashcard(this, ${card.id})">
+                    <div class="flip-card-inner shadow-sm">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-gradient-to-br from-white to-slate-50 border-2 border-slate-200 hover:border-blue-400 p-5 flex flex-col justify-between transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">${card.tag}</span>
+                                <span class="text-xs text-slate-400 font-medium">🔄 Umdrehen</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-base leading-snug my-auto">${card.q}</p>
+                            <div class="text-[11px] text-slate-400 text-right">Klicken für Antwort</div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-gradient-to-br from-blue-700 to-indigo-800 text-white p-5 flex flex-col justify-between shadow-md">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white/20 text-blue-100">Antwort</span>
+                                <span class="text-xs text-blue-200">✓ Gelernt</span>
+                            </div>
+                            <p class="text-sm leading-relaxed whitespace-pre-line my-auto font-medium">${card.a}</p>
+                            <div class="text-[11px] text-blue-200 text-right">Klicken für Frage</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFlashcard(el, id) {
+            el.classList.toggle('flipped');
+            progressState.flippedCards.add(id);
+            updateGlobalProgress();
+        }
+
+        function shuffleFlashcards() {
+            flashcardsData = shuffleArray(flashcardsData);
+            renderFlashcards();
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 2: ZUORDNUNGS-TRAINER (AUFGABEN & ORGANE)
+        // ---------------------------------------------------------------------
+        const tasksItemsSource = [
+            { id: 't1', text: 'Freibad sanieren und betreiben', answer: 'freiwillig', reason: 'Kein Gesetz zwingt eine Gemeinde zum Betrieb eines Freibads – es ist eine freiwillige Aufgabe.' },
+            { id: 't2', text: 'Personalausweis und Reisepass ausstellen', answer: 'auftrag', reason: 'Auftragsaufgabe (übertragener Wirkungskreis): Bund/Land geben genau vor, wie Ausweise ausgestellt werden.' },
+            { id: 't3', text: 'Grundschule bauen und instand halten', answer: 'pflicht', reason: 'Pflichtaufgabe: Gemeinden sind gesetzlich als Schulträger für Grundschulen verpflichtet.' },
+            { id: 't4', text: 'Freiwillige Feuerwehr mit Fahrzeugen ausrüsten', answer: 'pflicht', reason: 'Pflichtaufgabe: Der Brandschutz ist eine gesetzliche Pflichtaufgabe jeder Gemeinde.' },
+            { id: 't5', text: 'Stadtbücherei / Gemeindebibliothek fördern', answer: 'freiwillig', reason: 'Freiwillige Aufgabe: Kultur- und Freizeitangebote entscheidet die Gemeinde nach Kassenlage selbst.' },
+            { id: 't6', text: 'Bundestags- und Landtagswahlen organisieren', answer: 'auftrag', reason: 'Auftragsaufgabe: Die Gemeinde führt Wahlen im Auftrag von Bund/Land nach strengen Regeln durch.' },
+            { id: 't7', text: 'Abwasserentsorgung und Kanalisation sichern', answer: 'pflicht', reason: 'Pflichtaufgabe: Die Daseinsvorsorge (Abwasser/Müll) ist gesetzlich vorgeschrieben.' },
+            { id: 't8', text: 'Jugendzentrum / Jugendclub finanzieren', answer: 'freiwillig', reason: 'Freiwillige Aufgabe: Offene Jugendarbeit in einem Jugendclub ist eine freiwillige Leistung.' },
+            { id: 't9', text: 'Einwohnermeldewesen (Wohnsitz an-/ummelden)', answer: 'auftrag', reason: 'Auftragsaufgabe: Das Melderegister wird im Auftrag des Staates nach festen Gesetzen geführt.' },
+            { id: 't10', text: 'Bebauungspläne für neue Wohngebiete aufstellen', answer: 'pflicht', reason: 'Pflichtaufgabe der Bauleitplanung: Das Baugesetzbuch verpflichtet Gemeinden dazu, sie gestalten aber selbst.' },
+            { id: 't11', text: 'Städtische Musikschule bezuschussen', answer: 'freiwillig', reason: 'Freiwillige Aufgabe: Musikschulen sind tolle Angebote, aber gesetzlich nicht vorgeschrieben.' },
+            { id: 't12', text: 'Eheschließungen und Geburten im Standesamt beurkunden', answer: 'auftrag', reason: 'Auftragsaufgabe: Das Personenstandswesen ist eine staatliche Aufgabe, die an die Gemeinde übertragen wurde.' }
+        ];
+
+        let tasksItems = [];
+
+        function renderTasksGame() {
+            const container = document.getElementById('tasks-list');
+            container.innerHTML = tasksItems.map(item => `
+                <div id="task-card-${item.id}" class="border border-slate-200 bg-slate-50/70 rounded-xl p-4 flex flex-col justify-between gap-3 transition">
+                    <div class="font-semibold text-slate-800 text-sm sm:text-base">${item.text}</div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="checkTask('${item.id}', 'freiwillig', this)" class="task-btn-${item.id} bg-white hover:bg-emerald-50 border border-slate-300 text-slate-700 text-xs font-bold py-2 px-2 rounded-lg transition">
+                            Freiwillig
+                        </button>
+                        <button onclick="checkTask('${item.id}', 'pflicht', this)" class="task-btn-${item.id} bg-white hover:bg-blue-50 border border-slate-300 text-slate-700 text-xs font-bold py-2 px-2 rounded-lg transition">
+                            Pflicht
+                        </button>
+                        <button onclick="checkTask('${item.id}', 'auftrag', this)" class="task-btn-${item.id} bg-white hover:bg-amber-50 border border-slate-300 text-slate-700 text-xs font-bold py-2 px-2 rounded-lg transition">
+                            Auftrag
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkTask(id, choice, btnEl) {
+            const item = tasksItems.find(x => x.id === id);
+            const card = document.getElementById(`task-card-${id}`);
+            const feedback = document.getElementById('tasks-feedback');
+            const buttons = document.querySelectorAll(`.task-btn-${id}`);
+
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white', 'border-emerald-600', 'border-rose-600');
+            });
+
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (choice === item.answer) {
+                btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                card.classList.add('border-emerald-300', 'bg-emerald-50/40');
+                card.classList.remove('border-rose-300');
+                progressState.tasksSolved.add(id);
+                feedback.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                feedback.innerHTML = `✅ <strong>Richtig!</strong> (${item.text}): ${item.reason}`;
+            } else {
+                btnEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                card.classList.add('border-rose-300');
+                feedback.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                feedback.innerHTML = `❌ <strong>Leider falsch.</strong> ${item.reason}`;
+            }
+
+            document.getElementById('tasks-score').textContent = progressState.tasksSolved.size;
+            updateGlobalProgress();
+        }
+
+        function resetTasksGame() {
+            progressState.tasksSolved.clear();
+            document.getElementById('tasks-score').textContent = '0';
+            document.getElementById('tasks-feedback').classList.add('hidden');
+            tasksItems = shuffleArray(tasksItemsSource);
+            renderTasksGame();
+            updateGlobalProgress();
+        }
+
+        // Übung B: Organe
+        const organsItemsSource = [
+            { id: 'o1', text: 'Beschließt den Haushaltsplan (Einnahmen & Ausgaben) der Gemeinde.', answer: 'rat', reason: 'Der Rat besitzt das Budgetrecht und beschließt den Haushalt.' },
+            { id: 'o2', text: 'Leitet die Gemeindeverwaltung im Rathaus als hauptamtlicher Chef.', answer: 'bm', reason: 'Die Bürgermeisterin / der Bürgermeister ist Leiter/in der Verwaltung.' },
+            { id: 'o3', text: 'Bereitet Beschlüsse des Rates in nicht-öffentlichen Sitzungen vor.', answer: 'va', reason: 'Der Verwaltungsausschuss (VA) berät alle Ratsvorlagen nicht-öffentlich vor.' },
+            { id: 'o4', text: 'Vertritt die Gemeinde repräsentativ nach außen (z. B. bei Festen oder Verträgen).', answer: 'bm', reason: 'Die Außenvertretung der Gemeinde gehört zu den Kernaufgaben der Bürgermeisterin / des Bürgermeisters.' },
+            { id: 'o5', text: 'Erlässt Satzungen (Ortsgesetze, z. B. zur Straßenreinigung oder Hundesteuer).', answer: 'rat', reason: 'Nur der gewählte Rat darf Ortsgesetze (Satzungen) erlassen.' },
+            { id: 'o6', text: 'Besteht aus Bürgermeister/in (Vorsitz) und den Beigeordneten aus dem Rat.', answer: 'va', reason: 'So setzt sich der Verwaltungsausschuss nach dem NKomVG zusammen.' },
+            { id: 'o7', text: 'Kontrolliert die Arbeit der Gemeindeverwaltung.', answer: 'rat', reason: 'Der Rat überwacht, ob die Verwaltung seine Beschlüsse richtig umsetzt.' },
+            { id: 'o8', text: 'Führt die Beschlüsse des Rates und des Verwaltungsausschusses praktisch aus.', answer: 'bm', reason: 'Der Rat beschließt, die Bürgermeisterin / der Bürgermeister setzt es mit der Verwaltung um.' },
+            { id: 'o9', text: 'Entscheidet über weniger wichtige Angelegenheiten eigenständig, damit der Rat entlastet wird.', answer: 'va', reason: 'Der VA ist für alle Angelegenheiten zuständig, die weder dem Rat vorbehalten noch laufende Verwaltung sind.' }
+        ];
+
+        let organsItems = [];
+
+        function renderOrgansGame() {
+            const container = document.getElementById('organs-list');
+            container.innerHTML = organsItems.map(item => `
+                <div id="organ-card-${item.id}" class="border border-slate-200 bg-slate-50/70 rounded-xl p-4 flex flex-col justify-between gap-3 transition">
+                    <div class="font-semibold text-slate-800 text-sm">${item.text}</div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="checkOrgan('${item.id}', 'rat', this)" class="organ-btn-${item.id} bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 text-xs font-bold py-2 px-1.5 rounded-lg transition">
+                            Rat
+                        </button>
+                        <button onclick="checkOrgan('${item.id}', 'bm', this)" class="organ-btn-${item.id} bg-white hover:bg-sky-50 border border-slate-300 text-slate-700 text-xs font-bold py-2 px-1.5 rounded-lg transition">
+                            Bürgerm.
+                        </button>
+                        <button onclick="checkOrgan('${item.id}', 'va', this)" class="organ-btn-${item.id} bg-white hover:bg-purple-50 border border-slate-300 text-slate-700 text-xs font-bold py-2 px-1.5 rounded-lg transition">
+                            Verw.-Aussch.
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkOrgan(id, choice, btnEl) {
+            const item = organsItems.find(x => x.id === id);
+            const card = document.getElementById(`organ-card-${id}`);
+            const feedback = document.getElementById('organs-feedback');
+            const buttons = document.querySelectorAll(`.organ-btn-${id}`);
+
+            buttons.forEach(b => b.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white', 'border-emerald-600', 'border-rose-600'));
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (choice === item.answer) {
+                btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                card.classList.add('border-emerald-300', 'bg-emerald-50/40');
+                card.classList.remove('border-rose-300');
+                progressState.organsSolved.add(id);
+                feedback.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                feedback.innerHTML = `✅ <strong>Korrekt!</strong> ${item.reason}`;
+            } else {
+                btnEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                card.classList.add('border-rose-300');
+                feedback.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                feedback.innerHTML = `❌ <strong>Nicht ganz.</strong> ${item.reason}`;
+            }
+
+            document.getElementById('organs-score').textContent = progressState.organsSolved.size;
+            updateGlobalProgress();
+        }
+
+        function resetOrgansGame() {
+            progressState.organsSolved.clear();
+            document.getElementById('organs-score').textContent = '0';
+            document.getElementById('organs-feedback').classList.add('hidden');
+            organsItems = shuffleArray(organsItemsSource);
+            renderOrgansGame();
+            updateGlobalProgress();
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 3: KOMMUNALWAHL-SIMULATOR
+        // ---------------------------------------------------------------------
+        const candidates = [
+            { id: 'c1', party: 'Liste 1: Zukunftspartei (ZP)', color: 'bg-red-600', name: '101. Anna Meyer', votes: 0 },
+            { id: 'c2', party: 'Liste 1: Zukunftspartei (ZP)', color: 'bg-red-600', name: '102. Lukas Becker', votes: 0 },
+            { id: 'c3', party: 'Liste 1: Zukunftspartei (ZP)', color: 'bg-red-600', name: '103. Samira Yilmaz', votes: 0 },
+            { id: 'c4', party: 'Liste 2: BürgerUnion (BU)', color: 'bg-slate-800', name: '201. Thomas Weber', votes: 0 },
+            { id: 'c5', party: 'Liste 2: BürgerUnion (BU)', color: 'bg-slate-800', name: '202. Clara Hoffmann', votes: 0 },
+            { id: 'c6', party: 'Liste 2: BürgerUnion (BU)', color: 'bg-slate-800', name: '203. Janik Schulz', votes: 0 },
+            { id: 'c7', party: 'Liste 3: Grüne Initiative (GI)', color: 'bg-emerald-600', name: '301. Mia Lindner', votes: 0 },
+            { id: 'c8', party: 'Liste 3: Grüne Initiative (GI)', color: 'bg-emerald-600', name: '302. Noah Richter', votes: 0 },
+            { id: 'c9', party: 'Liste 3: Grüne Initiative (GI)', color: 'bg-emerald-600', name: '303. Elena Koch', votes: 0 }
+        ];
+
+        let currentBallotMission = 0;
+        const ballotMissions = [
+            'Freies Ausprobieren: Verteile deine 3 Stimmen beliebig auf dem Stimmzettel!',
+            'Mission 1 (Kumulieren): Gib einer einzigen Person auf dem Stimmzettel alle deine 3 Stimmen!',
+            'Mission 2 (Panaschieren): Verteile deine 3 Stimmen auf 3 Personen aus allen 3 verschiedenen Listen (je 1 Stimme)!',
+            'Mission 3 (Kombination): Gib Anna Meyer (Liste 1) 2 Stimmen und Mia Lindner (Liste 3) 1 Stimme!'
+        ];
+
+        function renderBallot() {
+            const parties = [...new Set(candidates.map(c => c.party))];
+            const container = document.getElementById('ballot-lists');
+
+            container.innerHTML = parties.map(party => {
+                const listCands = candidates.filter(c => c.party === party);
+                const badgeColor = listCands[0].color;
+                return `
+                    <div class="bg-white border border-slate-300 rounded-xl overflow-hidden shadow-sm">
+                        <div class="${badgeColor} text-white font-bold text-xs px-3.5 py-2.5">
+                            ${party}
+                        </div>
+                        <div class="divide-y divide-slate-200">
+                            ${listCands.map(c => `
+                                <div class="p-3 flex items-center justify-between gap-2">
+                                    <span class="text-xs sm:text-sm font-medium text-slate-800">${c.name}</span>
+                                    <div class="flex items-center gap-1">
+                                        ${[1, 2, 3].map(boxNum => `
+                                            <button onclick="toggleVote('${c.id}', ${boxNum})"
+                                                class="w-7 h-7 rounded-full border-2 font-extrabold text-xs flex items-center justify-center transition
+                                                ${c.votes >= boxNum ? 'border-blue-700 bg-blue-50 text-blue-800' : 'border-slate-400 bg-white text-transparent hover:border-blue-400'}">
+                                                ✕
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            evaluateBallot();
+        }
+
+        function toggleVote(candId, boxNum) {
+            const cand = candidates.find(c => c.id === candId);
+            if (cand.votes === boxNum) {
+                cand.votes = boxNum - 1;
+            } else {
+                cand.votes = boxNum;
+            }
+            renderBallot();
+        }
+
+        function clearBallot() {
+            candidates.forEach(c => c.votes = 0);
+            renderBallot();
+        }
+
+        function setBallotMission(idx) {
+            currentBallotMission = idx;
+            document.getElementById('ballot-mission-text').textContent = ballotMissions[idx];
+            document.querySelectorAll('.mission-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-white', 'text-blue-800', 'border', 'border-blue-300');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-blue-800', 'border', 'border-blue-300');
+                }
+            });
+            clearBallot();
+        }
+
+        function evaluateBallot() {
+            const totalVotes = candidates.reduce((sum, c) => sum + c.votes, 0);
+            const activeCandidates = candidates.filter(c => c.votes > 0);
+            const activeParties = new Set(activeCandidates.map(c => c.party));
+            const hasKumuliert = activeCandidates.some(c => c.votes > 1);
+            const hasPanaschiert = activeParties.size > 1;
+
+            // Count display
+            const countEl = document.getElementById('ballot-count');
+            countEl.textContent = `${totalVotes} / 3`;
+            countEl.className = totalVotes > 3 ? 'text-xl font-extrabold text-rose-600' : 'text-xl font-extrabold text-blue-700';
+
+            // Validity display
+            const valBox = document.getElementById('ballot-validity-box');
+            const valText = document.getElementById('ballot-validity');
+            valBox.className = 'rounded-xl p-3.5 flex items-center justify-between border ';
+
+            if (totalVotes === 0) {
+                valBox.classList.add('bg-amber-50', 'border-amber-200');
+                valText.className = 'text-sm font-bold text-amber-700';
+                valText.textContent = 'Noch keine Stimme';
+            } else if (totalVotes <= 3) {
+                valBox.classList.add('bg-emerald-50', 'border-emerald-300');
+                valText.className = 'text-sm font-bold text-emerald-700';
+                valText.textContent = '✅ Gültiger Stimmzettel';
+            } else {
+                valBox.classList.add('bg-rose-50', 'border-rose-300');
+                valText.className = 'text-sm font-bold text-rose-700';
+                valText.textContent = '❌ UNGÜLTIG (> 3 Stimmen!)';
+            }
+
+            // Technique display
+            const techEl = document.getElementById('ballot-technique');
+            if (totalVotes === 0 || totalVotes > 3) {
+                techEl.textContent = '–';
+            } else if (hasKumuliert && hasPanaschiert) {
+                techEl.textContent = 'Kumuliert & Panaschiert!';
+            } else if (hasKumuliert) {
+                techEl.textContent = 'Kumuliert (gehäuft)';
+            } else if (hasPanaschiert) {
+                techEl.textContent = 'Panaschiert (gemischt)';
+            } else {
+                techEl.textContent = 'Einzelstimmen (1 Liste)';
+            }
+
+            // Check Mission
+            const resBox = document.getElementById('ballot-mission-result');
+            if (currentBallotMission === 0) {
+                resBox.classList.add('hidden');
+                return;
+            }
+
+            resBox.classList.remove('hidden', 'text-emerald-700', 'text-slate-600');
+            let solved = false;
+            if (currentBallotMission === 1 && totalVotes === 3 && activeCandidates.length === 1) {
+                solved = true;
+            } else if (currentBallotMission === 2 && totalVotes === 3 && activeParties.size === 3) {
+                solved = true;
+            } else if (currentBallotMission === 3 && totalVotes === 3 && candidates.find(c => c.id === 'c1').votes === 2 && candidates.find(c => c.id === 'c7').votes === 1) {
+                solved = true;
+            }
+
+            if (solved) {
+                resBox.classList.add('text-emerald-700');
+                resBox.textContent = '🎉 Super! Du hast die Mission exakt richtig gelöst!';
+                progressState.missionsCompleted.add(currentBallotMission);
+                updateGlobalProgress();
+            } else {
+                resBox.classList.add('text-slate-600');
+                resBox.textContent = '⏳ Setze die Kreuze passend zur Aufgabenstellung oben.';
+            }
+        }
+
+        // 5 Election Cases
+        const electionCasesData = [
+            {
+                id: 'ec1',
+                q: '1. Leonie ist 16 Jahre alt, hat die deutsche Staatsangehörigkeit und wohnt seit 2 Jahren in Wunstorf. Darf sie den Stadtrat wählen?',
+                options: ['Ja, sie ist wahlberechtigt', 'Nein, erst ab 18 Jahren'],
+                correct: 0,
+                exp: 'Richtig! In Niedersachsen gilt bei Kommunalwahlen das aktive Wahlrecht ab 16 Jahren (bei mind. 3 Monaten Wohnsitz).'
+            },
+            {
+                id: 'ec2',
+                q: '2. Tomasz (24) ist polnischer Staatsbürger (EU) und lebt seit 8 Monaten in der Gemeinde. Darf er bei der Kommunalwahl wählen?',
+                options: ['Ja, EU-Bürger dürfen wählen', 'Nein, nur mit deutschem Pass'],
+                correct: 0,
+                exp: 'Richtig! Staatsangehörige eines EU-Mitgliedstaates sind bei Kommunalwahlen unter denselben Bedingungen wahlberechtigt wie Deutsche.'
+            },
+            {
+                id: 'ec3',
+                q: '3. Familie Kraft ist erst vor 4 Wochen neu in die Gemeinde gezogen. Dürfen die Eltern (40 & 42) am Sonntag den Gemeinderat wählen?',
+                options: ['Ja, sofort nach Umzug', 'Nein, erst ab 3 Monaten Wohnsitz'],
+                correct: 1,
+                exp: 'Genau! Man muss vor der Wahl mindestens 3 Monate seinen Wohnsitz in der Gemeinde haben.'
+            },
+            {
+                id: 'ec4',
+                q: '4. Bei der Bürgermeisterwahl treten 3 Kandidaten an. Kandidat A erhält 44 %, B erhält 36 %, C erhält 20 %. Wer hat gewonnen?',
+                options: ['Kandidat A ist sofort gewählt', 'Es gibt eine Stichwahl zwischen A und B'],
+                correct: 1,
+                exp: 'Richtig! Für den Sieg im 1. Wahlgang braucht man über 50 % (absolute Mehrheit). Sonst findet eine Stichwahl zwischen den beiden Bestplatzierten statt.'
+            },
+            {
+                id: 'ec5',
+                q: '5. Jonas (17) möchte selbst als Ratsherr für den Gemeinderat kandidieren. Geht das?',
+                options: ['Ja, passives Wahlrecht ab 16', 'Nein, wählbar ist man erst ab 18 Jahren'],
+                correct: 1,
+                exp: 'Richtig! Wählen (aktives Wahlrecht) darf man ab 16 Jahren, selbst gewählt werden (passives Wahlrecht) erst ab 18 Jahren.'
+            }
+        ];
+
+        function renderElectionCases() {
+            const container = document.getElementById('election-cases');
+            container.innerHTML = electionCasesData.map(item => `
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+                    <p class="font-semibold text-slate-800 text-sm mb-2.5">${item.q}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${item.options.map((opt, idx) => `
+                            <button onclick="checkElectionCase('${item.id}', ${idx}, this)"
+                                class="ec-btn-${item.id} bg-white hover:bg-blue-50 border border-slate-300 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="ec-exp-${item.id}" class="hidden mt-2.5 text-xs font-medium p-2.5 rounded-lg"></p>
+                </div>
+            `).join('');
+        }
+
+        function checkElectionCase(id, idx, btnEl) {
+            const item = electionCasesData.find(x => x.id === id);
+            const expEl = document.getElementById(`ec-exp-${id}`);
+            document.querySelectorAll(`.ec-btn-${id}`).forEach(b => b.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white'));
+            expEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (idx === item.correct) {
+                btnEl.classList.add('bg-emerald-600', 'text-white');
+                expEl.classList.add('bg-emerald-100', 'text-emerald-900');
+                expEl.textContent = '✅ ' + item.exp;
+                progressState.electionCasesSolved.add(id);
+                updateGlobalProgress();
+            } else {
+                btnEl.classList.add('bg-rose-600', 'text-white');
+                expEl.classList.add('bg-rose-100', 'text-rose-900');
+                expEl.textContent = '❌ Nicht ganz: ' + item.exp;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 4: METHODEN-WERKSTATT
+        // ---------------------------------------------------------------------
+        const cartoonStatementsData = [
+            { id: 'cs1', text: '„Links im Bild liegt ein großer Felsbrocken mit der Aufschrift Pflichtaufgaben (95 % des Etats).“', step: 'beschreibung' },
+            { id: 'cs2', text: '„Das winzige, leere Sparschwein symbolisiert, dass für Kultur- und Freizeitangebote kein Geld mehr da ist.“', step: 'deutung' },
+            { id: 'cs3', text: '„Meiner Meinung nach trifft die Kritik zu, weil viele Städte tatsächlich Schwimmbäder schließen müssen.“', step: 'bewertung' },
+            { id: 'cs4', text: '„In der Mitte steht ein schwitzender Mann im Anzug, der sich gegen den Felsen stemmt.“', step: 'beschreibung' },
+            { id: 'cs5', text: '„Der Karikaturist kritisiert, dass Bund und Land den Gemeinden immer mehr Aufgaben ohne ausreichende Finanzierung aufbürden.“', step: 'deutung' },
+            { id: 'cs6', text: '„Allerdings ist die Darstellung etwas einseitig, da Gemeinden auch selbst durch kluge Haushaltsplanung Prioritäten setzen können.“', step: 'bewertung' }
+        ];
+
+        function renderCartoonStatements() {
+            const container = document.getElementById('cartoon-statements');
+            container.innerHTML = cartoonStatementsData.map(item => `
+                <div id="cs-card-${item.id}" class="border border-slate-200 bg-slate-50 rounded-xl p-3.5 space-y-2">
+                    <p class="text-xs sm:text-sm font-medium text-slate-800">${item.text}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="checkCartoonStep('${item.id}', 'beschreibung', this)" class="cs-btn-${item.id} bg-white border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-blue-50">1. Beschreibung</button>
+                        <button onclick="checkCartoonStep('${item.id}', 'deutung', this)" class="cs-btn-${item.id} bg-white border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-amber-50">2. Deutung</button>
+                        <button onclick="checkCartoonStep('${item.id}', 'bewertung', this)" class="cs-btn-${item.id} bg-white border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-emerald-50">3. Bewertung</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkCartoonStep(id, choice, btnEl) {
+            const item = cartoonStatementsData.find(x => x.id === id);
+            document.querySelectorAll(`.cs-btn-${id}`).forEach(b => b.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white'));
+            if (choice === item.step) {
+                btnEl.classList.add('bg-emerald-600', 'text-white');
+                progressState.cartoonSolved.add(id);
+                updateGlobalProgress();
+            } else {
+                btnEl.classList.add('bg-rose-600', 'text-white');
+            }
+        }
+
+        // B-B-B Schema Data
+        const bbbProData = [
+            { id: 'bp1', text: '„...zum Beispiel lernen in unserem Freibad jeden Sommer über 150 Grundschulkinder im Schwimmkurs sicher zu schwimmen.“', part: 'beispiel' },
+            { id: 'bp2', text: '„Unsere Gemeinde sollte das Freibad unbedingt erhalten und sanieren.“', part: 'behauptung' },
+            { id: 'bp3', text: '„...weil das Bad ein unverzichtbarer Treffpunkt für Jugendliche ist und der Gesundheit sowie Sicherheit der Kinder dient.“', part: 'begruendung' }
+        ];
+
+        const bbbContraData = [
+            { id: 'bc1', text: '„...denn die jährlichen Betriebskosten von 250.000 Euro fehlen an anderer Stelle für gesetzliche Pflichtaufgaben.“', part: 'begruendung' },
+            { id: 'bc2', text: '„...beispielsweise warten zwei Grundschulen dringend auf neue Dächer und digitale Tafeln.“', part: 'beispiel' },
+            { id: 'bc3', text: '„Das defizitäre Freibad muss aus Kostengründen leider geschlossen werden.“', part: 'behauptung' }
+        ];
+
+        function renderBBBSection(data, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = data.map(item => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-xs">
+                    <p class="text-xs sm:text-sm text-slate-800 font-medium">${item.text}</p>
+                    <div class="grid grid-cols-3 gap-1">
+                        <button onclick="checkBBB('${item.id}', '${item.part}', 'behauptung', this)" class="bbb-btn-${item.id} bg-slate-50 border border-slate-300 text-[11px] font-bold py-1.5 rounded-lg">Behauptung</button>
+                        <button onclick="checkBBB('${item.id}', '${item.part}', 'begruendung', this)" class="bbb-btn-${item.id} bg-slate-50 border border-slate-300 text-[11px] font-bold py-1.5 rounded-lg">Begründung</button>
+                        <button onclick="checkBBB('${item.id}', '${item.part}', 'beispiel', this)" class="bbb-btn-${item.id} bg-slate-50 border border-slate-300 text-[11px] font-bold py-1.5 rounded-lg">Beispiel</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkBBB(id, correctPart, choice, btnEl) {
+            document.querySelectorAll(`.bbb-btn-${id}`).forEach(b => b.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white'));
+            if (choice === correctPart) {
+                btnEl.classList.add('bg-emerald-600', 'text-white');
+                progressState.bbbSolved.add(id);
+                updateGlobalProgress();
+            } else {
+                btnEl.classList.add('bg-rose-600', 'text-white');
+            }
+        }
+
+        function toggleModelSolution(elId) {
+            const box = document.getElementById(elId);
+            const icon = document.getElementById(elId + '-icon');
+            box.classList.toggle('hidden');
+            icon.textContent = box.classList.contains('hidden') ? '▼' : '▲';
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 5: PROBE-KLASSENARBEIT (12 FRAGEN)
+        // ---------------------------------------------------------------------
+        const quizQuestions = [
+            {
+                q: 'Welche Aussage über freiwillige Aufgaben einer Gemeinde trifft zu?',
+                options: [
+                    'Sie sind vom Bund gesetzlich vorgeschrieben und dürfen nie gekürzt werden.',
+                    'Die Gemeinde entscheidet selbst, ob und wie sie diese Aufgaben erfüllt – bei Geldmangel wird hier oft zuerst gespart.',
+                    'Dazu gehören z. B. das Ausstellen von Personalausweisen und die Feuerwehr.',
+                    'Der Verwaltungsausschuss bezahlt sie aus privaten Mitteln.'
+                ],
+                correct: 1,
+                explanation: 'Freiwillige Aufgaben (z. B. Freibad, Bibliothek, Jugendclub) liegen im Ermessen der Gemeinde. Bei knappen Kassen werden sie oft zuerst gekürzt.'
+            },
+            {
+                q: 'Wozu gehört das Ausstellen von Personalausweisen und Reisepässen im Bürgerbüro?',
+                options: [
+                    'Zu den freiwilligen Aufgaben',
+                    'Zu den Pflichtaufgaben der Selbstverwaltung',
+                    'Zu den Auftragsaufgaben (übertragener Wirkungskreis)',
+                    'Zu den Aufgaben des Gemeinderates'
+                ],
+                correct: 2,
+                explanation: 'Das Pass- und Meldewesen ist eine Auftragsaufgabe: Bund und Land schreiben genau vor, wie sie erledigt werden muss.'
+            },
+            {
+                q: 'Welches Organ ist in Niedersachsen das wichtigste Beschlussorgan (Hauptorgan) einer Gemeinde?',
+                options: [
+                    'Der Verwaltungsausschuss',
+                    'Der Rat (Gemeinderat bzw. Stadtrat)',
+                    'Die Gemeindeverwaltung',
+                    'Der Landkreis'
+                ],
+                correct: 1,
+                explanation: 'Der direkt gewählte Rat (Gemeinderat / Stadtrat) ist das Hauptorgan der Gemeinde und trifft die wichtigsten Grundsatzentscheidungen.'
+            },
+            {
+                q: 'Für wie viele Jahre werden der Gemeinderat und die Bürgermeisterin / der Bürgermeister in Niedersachsen gewählt?',
+                options: [
+                    'Für 4 Jahre',
+                    'Für 5 Jahre',
+                    'Für 6 Jahre',
+                    'Auf Lebenszeit'
+                ],
+                correct: 1,
+                explanation: 'In Niedersachsen beträgt die Wahlperiode für den Rat und die Bürgermeisterin / den Bürgermeister 5 Jahre.'
+            },
+            {
+                q: 'Welche Aufgabe hat der Verwaltungsausschuss (VA) in einer niedersächsischen Gemeinde?',
+                options: [
+                    'Er vertritt die Gemeinde auf internationalen Konferenzen.',
+                    'Er bereitet Beschlüsse des Rates nicht-öffentlich vor und entscheidet über weniger wichtige Angelegenheiten.',
+                    'Er kontrolliert die Bundesregierung.',
+                    'Er wählt alle 5 Jahre die Bürgerinnen und Bürger.'
+                ],
+                correct: 1,
+                explanation: 'Der VA ist das Bindeglied zwischen Rat und Bürgermeister und bereitet die Sitzungen des Rates nicht-öffentlich vor.'
+            },
+            {
+                q: 'Wer ist Chef/in der Gemeindeverwaltung und vertritt die Gemeinde nach außen?',
+                options: [
+                    'Die älteste Ratsfrau / der älteste Ratsherr',
+                    'Die Bürgermeisterin / der Bürgermeister',
+                    'Der Bundeskanzler',
+                    'Der Vorsitzende des Sportvereins'
+                ],
+                correct: 1,
+                explanation: 'Die direkt gewählte Bürgermeisterin / der Bürgermeister leitet die Verwaltung und vertritt die Gemeinde nach außen.'
+            },
+            {
+                q: 'Ab welchem Alter darf man bei Kommunalwahlen in Niedersachsen wählen (aktives Wahlrecht)?',
+                options: [
+                    'Ab 14 Jahren',
+                    'Ab 16 Jahren',
+                    'Ab 18 Jahren',
+                    'Ab 21 Jahren'
+                ],
+                correct: 1,
+                explanation: 'In Niedersachsen darf man ab 16 Jahren bei Kommunalwahlen wählen (sofern man Deutsche/r oder EU-Bürger/in ist und seit mind. 3 Monaten in der Gemeinde wohnt).'
+            },
+            {
+                q: 'Was bedeutet „Kumulieren“ auf dem Stimmzettel zur Gemeinderatswahl?',
+                options: [
+                    'Man streicht alle Kandidaten durch, die man nicht mag.',
+                    'Man gibt einer Kandidatin / einem Kandidaten 2 oder alle 3 Stimmen („Häufen“).',
+                    'Man verteilt seine Stimmen auf 3 verschiedene Parteien.',
+                    'Man gibt 4 Stimmen ab, damit die Stimme doppelt zählt.'
+                ],
+                correct: 1,
+                explanation: 'Kumulieren heißt „Häufen“: Man darf bis zu 3 Stimmen auf eine einzige Person vereinen.'
+            },
+            {
+                q: 'Was bedeutet „Panaschieren“ bei der Kommunalwahl?',
+                options: [
+                    'Man wählt nur den Bürgermeister.',
+                    'Man verteilt seine 3 Stimmen auf Bewerberinnen und Bewerber verschiedener Parteien/Listen („Mischen“).',
+                    'Man gibt den Stimmzettel leer ab.',
+                    'Man darf zweimal ins Wahllokal gehen.'
+                ],
+                correct: 1,
+                explanation: 'Panaschieren heißt „Mischen“: Man ist nicht an eine Partei gebunden, sondern kann Personen verschiedener Listen wählen.'
+            },
+            {
+                q: 'Wann ist ein Stimmzettel bei der Gemeinderatswahl in Niedersachsen UNGÜLTIG?',
+                options: [
+                    'Wenn man nur 2 statt 3 Stimmen vergibt.',
+                    'Wenn man insgesamt 4 oder mehr Kreuze setzt.',
+                    'Wenn man 2 Stimmen auf Liste A und 1 Stimme auf Liste B verteilt.',
+                    'Wenn man einer Person alle 3 Stimmen gibt.'
+                ],
+                correct: 1,
+                explanation: 'Man hat maximal 3 Stimmen. Wer weniger (1 oder 2) vergibt, wählt gültig; wer mehr als 3 vergibt, macht den Stimmzettel ungültig.'
+            },
+            {
+                q: 'Was gehört in den ERSTEN Schritt einer Karikaturenanalyse?',
+                options: [
+                    'Die eigene politische Meinung und Kritik an der Zeichnung.',
+                    'Die Erklärung aller versteckten Symbole.',
+                    'Einleitung (Zeichner/Jahr) und eine genaue, sachliche Beschreibung dessen, was auf dem Bild zu sehen ist.',
+                    'Ein Vorschlag für ein neues Gesetz.'
+                ],
+                correct: 2,
+                explanation: 'Im ersten Schritt wird das Bild nur genau beschrieben (Personen, Gegenstände, Text) – gedeutet wird erst im zweiten Schritt!'
+            },
+            {
+                q: 'Aus welchen drei Bausteinen besteht ein vollständiges Argument nach dem B-B-B-Schema?',
+                options: [
+                    'Bild – Betrachtung – Bewertung',
+                    'Behauptung – Begründung – Beispiel',
+                    'Bürger – Bürgermeister – Bundesrat',
+                    'Beginn – Bedenken – Beschluss'
+                ],
+                correct: 1,
+                explanation: 'Das B-B-B-Schema steht für: 1. Behauptung (These), 2. Begründung (warum?), 3. Beispiel / Beleg (konkreter Nachweis).'
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let userQuizAnswers = [];
+
+        function renderQuizQuestion() {
+            const container = document.getElementById('quiz-container');
+            const resultBox = document.getElementById('quiz-result');
+            container.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+
+            const qObj = quizQuestions[currentQuizIndex];
+            const progressPct = ((currentQuizIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-label').textContent = `Frage ${currentQuizIndex + 1} von ${quizQuestions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('quiz-score-live').textContent = `Aktuelle Punkte: ${progressState.quizScore}`;
+
+            const answeredIdx = userQuizAnswers[currentQuizIndex];
+            const isAnswered = answeredIdx !== undefined;
+
+            container.innerHTML = `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">${currentQuizIndex + 1}. ${qObj.q}</h3>
+                    <div class="space-y-2.5">
+                        ${qObj.options.map((opt, idx) => {
+                            let btnClass = 'bg-white hover:bg-blue-50 border-slate-300 text-slate-800';
+                            if (isAnswered) {
+                                if (idx === qObj.correct) {
+                                    btnClass = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                                } else if (idx === answeredIdx) {
+                                    btnClass = 'bg-rose-600 border-rose-600 text-white';
+                                } else {
+                                    btnClass = 'bg-white border-slate-200 text-slate-400';
+                                }
+                            }
+                            return `
+                                <button ${isAnswered ? 'disabled' : ''} onclick="selectQuizOption(${idx})"
+                                    class="w-full text-left p-3.5 rounded-xl border-2 text-sm font-medium transition flex items-center gap-3 ${btnClass}">
+                                    <span class="w-7 h-7 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">
+                                        ${String.fromCharCode(65 + idx)}
+                                    </span>
+                                    <span>${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${isAnswered ? `
+                        <div class="mt-4 p-4 rounded-xl text-sm ${answeredIdx === qObj.correct ? 'bg-emerald-50 border border-emerald-300 text-emerald-900' : 'bg-amber-50 border border-amber-300 text-amber-900'}">
+                            <strong>${answeredIdx === qObj.correct ? '✅ Richtig!' : '💡 Erklärung:'}</strong> ${qObj.explanation}
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button onclick="nextQuizQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition">
+                                ${currentQuizIndex < quizQuestions.length - 1 ? 'Nächste Frage ➡️' : 'Ergebnis anzeigen 🏁'}
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function selectQuizOption(idx) {
+            if (userQuizAnswers[currentQuizIndex] !== undefined) return;
+            userQuizAnswers[currentQuizIndex] = idx;
+            if (idx === quizQuestions[currentQuizIndex].correct) {
+                progressState.quizScore++;
+            }
+            updateGlobalProgress();
+            renderQuizQuestion();
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            progressState.quizFinished = true;
+            updateGlobalProgress();
+
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+
+            const score = progressState.quizScore;
+            const total = quizQuestions.length;
+            const pct = Math.round((score / total) * 100);
+
+            const badge = document.getElementById('quiz-grade-badge');
+            const title = document.getElementById('quiz-result-title');
+            const desc = document.getElementById('quiz-result-desc');
+
+            badge.className = 'inline-block px-6 py-3 rounded-2xl text-2xl font-extrabold ';
+            if (pct >= 88) {
+                badge.classList.add('bg-emerald-100', 'text-emerald-800');
+                badge.textContent = `Note 1 (Sehr gut) • ${score} / ${total} Punkte`;
+                title.textContent = 'Herausragend! Du bist topfit für die Klassenarbeit!';
+                desc.textContent = 'Du beherrschst alle Aufgaben der Gemeinde, die Organe in Niedersachsen, die Wahlregeln und die Methodik sicher.';
+            } else if (pct >= 75) {
+                badge.classList.add('bg-blue-100', 'text-blue-800');
+                badge.textContent = `Note 2 (Gut) • ${score} / ${total} Punkte`;
+                title.textContent = 'Starkes Ergebnis! Fast alles sitzt!';
+                desc.textContent = 'Schau dir unten noch kurz die Fragen an, bei denen du unsicher warst, dann steht einer Top-Note nichts im Weg.';
+            } else if (pct >= 58) {
+                badge.classList.add('bg-amber-100', 'text-amber-800');
+                badge.textContent = `Note 3 (Befriedigend) • ${score} / ${total} Punkte`;
+                title.textContent = 'Gute Basis – ein bisschen Übung lohnt sich noch!';
+                desc.textContent = 'Nutze nochmal den Spickzettel in Tab 1 und den Zuordnungs-Trainer in Tab 2.';
+            } else {
+                badge.classList.add('bg-rose-100', 'text-rose-800');
+                badge.textContent = `Noch üben • ${score} / ${total} Punkte`;
+                title.textContent = 'Kein Problem – dafür ist diese Probe da!';
+                desc.textContent = 'Gehe die Lernkarten in Tab 1 Schritt für Schritt durch und wiederhole danach das Quiz.';
+            }
+
+            const reviewList = document.getElementById('quiz-review-list');
+            reviewList.innerHTML = `<h4 class="font-bold text-slate-800 text-lg mb-3">📋 Auswertung aller Fragen:</h4>` +
+                quizQuestions.map((q, i) => {
+                    const userIdx = userQuizAnswers[i];
+                    const isRight = userIdx === q.correct;
+                    return `
+                        <div class="p-3.5 rounded-xl border ${isRight ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                            <p class="font-bold text-sm text-slate-800">${isRight ? '✅' : '❌'} ${i + 1}. ${q.q}</p>
+                            <p class="text-xs text-slate-600 mt-1">Deine Antwort: <strong>${q.options[userIdx]}</strong></p>
+                            ${!isRight ? `<p class="text-xs text-emerald-800 mt-0.5">Richtig wäre: <strong>${q.options[q.correct]}</strong></p>` : ''}
+                            <p class="text-xs text-slate-500 mt-1 italic">${q.explanation}</p>
+                        </div>
+                    `;
+                }).join('');
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            userQuizAnswers = [];
+            progressState.quizScore = 0;
+            progressState.quizFinished = false;
+            updateGlobalProgress();
+            renderQuizQuestion();
+        }
+
+        // ---------------------------------------------------------------------
+        // INITIALIZE APP
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFlashcards();
+            resetTasksGame();
+            resetOrgansGame();
+            renderBallot();
+            renderElectionCases();
+            renderCartoonStatements();
+            renderBBBSection(bbbProData, 'bbb-pro-list');
+            renderBBBSection(bbbContraData, 'bbb-contra-list');
+            renderQuizQuestion();
+            updateGlobalProgress();
+        });
+    </script>
+</body>
+</html>
