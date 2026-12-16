@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaktiver Deutsch-Trainer – Klassenarbeit Teil 2</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 28px 32px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+  }
+
+  header h1 {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+
+  .scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .score-badge {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    min-width: 200px;
+    height: 10px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .section {
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  .info-box {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 24px;
+    font-size: 0.93rem;
+  }
+
+  .info-box h3 {
+    color: #b45309;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  .info-box ul {
+    margin-left: 20px;
+  }
+
+  .info-box li {
+    margin-bottom: 4px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .task-num {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+  }
+
+  .prompt-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .direct-quote {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-style: italic;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--muted);
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    text-align: left;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+    font-weight: 600;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  input[type="text"], select {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus, select:focus {
+    border-color: var(--primary);
+  }
+
+  input[type="text"].wide {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.93rem;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.success {
+    background: var(--success-bg);
+    color: #14532d;
+    border: 1px solid #86efac;
+  }
+
+  .feedback.error {
+    background: var(--error-bg);
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+  }
+
+  /* Komma-Click-Trainer */
+  .comma-sentence {
+    font-size: 1.15rem;
+    line-height: 2.2;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    user-select: none;
+  }
+
+  .comma-slot {
+    display: inline-block;
+    min-width: 18px;
+    height: 28px;
+    line-height: 26px;
+    text-align: center;
+    margin: 0 2px;
+    border-radius: 5px;
+    border: 1px dashed #94a3b8;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--primary);
+    vertical-align: middle;
+    transition: all 0.15s;
+  }
+
+  .comma-slot:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .comma-slot.active {
+    background: var(--primary);
+    color: white;
+    border-style: solid;
+    border-color: var(--primary);
+  }
+
+  .comma-slot.slot-correct {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+  }
+
+  .comma-slot.slot-wrong {
+    background: var(--error);
+    color: white;
+    border-color: var(--error);
+  }
+
+  .comma-slot.slot-missed {
+    background: var(--warning);
+    color: white;
+    border-color: var(--warning);
+  }
+
+  .footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    header { padding: 20px; }
+    .comma-sentence { font-size: 1.02rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Deutsch-Trainer: Klassenarbeit Teil 2</h1>
+    <p>Interaktive Übungen zu indirekter Rede, Konjunktiv I &amp; II (+ würde-Ersatzform) und Kommasetzung</p>
+  </header>
+
+  <div class="scoreboard">
+    <div class="score-badge">Punkte: <span id="score">0</span> / <span id="total">18</span></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="resetAll()">Alles zurücksetzen</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab1', this)">1. Direkte → Indirekte Rede</button>
+    <button class="tab-btn" onclick="switchTab('tab2', this)">2. Konjunktiv I, II &amp; würde</button>
+    <button class="tab-btn" onclick="switchTab('tab3', this)">3. Kommasetzung-Klicker</button>
+  </div>
+
+  <!-- TAB 1: INDIREKTE REDE -->
+  <div id="tab1" class="section active">
+    <div class="info-box">
+      <h3>Merkhilfe: Direkte Rede → Indirekte Rede</h3>
+      <ul>
+        <li><strong>Kein Doppelpunkt und keine Anführungszeichen</strong> mehr; stattdessen meist ein Komma nach dem Redebegleitsatz.</li>
+        <li><strong>Pronomen &amp; Orts-/Zeitangaben anpassen:</strong> <em>ich → er/sie</em>, <em>gestern → am Tag zuvor</em>, <em>morgen → am nächsten Tag</em>.</li>
+        <li><strong>Modus:</strong> Standardmäßig <strong>Konjunktiv I</strong>. Wenn der Konjunktiv I identisch mit dem Indikativ ist (z. B. <em>sie haben</em>), weicht man auf den <strong>Konjunktiv II</strong> (<em>sie hätten</em>) oder die <strong>würde-Ersatzform</strong> aus.</li>
+        <li><strong>Fragen &amp; Aufforderungen:</strong> Ja/Nein-Fragen mit <em>ob</em> einleiten; Imperative mit <em>sollen</em> oder <em>mögen</em> umschreiben.</li>
+      </ul>
+    </div>
+
+    <div id="tab1-tasks"></div>
+  </div>
+
+  <!-- TAB 2: KONJUNKTIV I, II & WÜRDE -->
+  <div id="tab2" class="section">
+    <div class="info-box">
+      <h3>Merkhilfe: Konjunktiv I, Konjunktiv II &amp; würde-Ersatzform</h3>
+      <ul>
+        <li><strong>Konjunktiv I (Stamm + -e / -est / -e / -en / -et / -en):</strong> Dient der neutralen Wiedergabe von Aussagen (<em>er gehe, sie sei, er habe</em>).</li>
+        <li><strong>Konjunktiv II (Präteritumstamm + Umlaut + -e):</strong> Für Irreales, Wünsche (<em>Wenn ich Zeit hätte ...</em>) oder als Ersatz, wenn Konjunktiv I = Indikativ ist (<em>sie gingen</em> statt <em>sie gehen</em>).</li>
+        <li><strong>würde-Ersatzform:</strong> Nutzt man, wenn auch der Konjunktiv II wie der Indikativ aussieht (z. B. <em>sie lernten</em> → <em>sie würden lernen</em>) oder veraltet/gestelzt klingt (z. B. <em>hülfe, stürbe</em>). Bei <em>sein, haben</em> und Modalverben (<em>könnte, müsste</em>) nutzt man <strong>keine</strong> würde-Form!</li>
+      </ul>
+    </div>
+
+    <div id="tab2-tasks"></div>
+  </div>
+
+  <!-- TAB 3: KOMMASETZUNG -->
+  <div id="tab3" class="section">
+    <div class="info-box">
+      <h3>Merkhilfe: Wichtige Kommaregeln (AH S. 96–101)</h3>
+      <ul>
+        <li><strong>Nebensätze</strong> (eingeleitet durch Konjunktionen wie <em>dass, weil, obwohl, wenn, als, ob</em> oder Relativpronomen <em>der, die, das, welcher</em>) werden immer durch Kommas abgetrennt.</li>
+        <li><strong>Infinitivgruppen mit „zu“</strong> erhalten ein Komma, wenn sie mit <em>um, ohne, statt, anstatt, außer, als</em> eingeleitet werden oder von einem hinweisenden Wort (<em>daran, darauf, es, vorhaben</em>) abhängen.</li>
+        <li><strong>Aufzählungen:</strong> Komma zwischen gleichrangigen Wörtern/Wortgruppen, aber <strong>kein Komma</strong> vor <em>und</em> oder <em>oder</em>.</li>
+      </ul>
+    </div>
+
+    <div id="tab3-tasks"></div>
+  </div>
+</div>
+
+<script>
+  let score = 0;
+  const solvedTasks = new Set();
+
+  function addPoint(taskId) {
+    if (!solvedTasks.has(taskId)) {
+      solvedTasks.add(taskId);
+      score++;
+      document.getElementById('score').textContent = score;
+      const total = parseInt(document.getElementById('total').textContent, 10);
+      document.getElementById('progress-fill').style.width = Math.round((score / total) * 100) + '%';
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // --- DATEN FÜR TAB 1: INDIREKTE REDE ---
+  const tab1Data = [
+    {
+      id: 't1_1',
+      type: 'mc',
+      title: 'Aussagesatz umformen',
+      quote: 'Jonas sagt: „Ich bin gestern zu spät zum Training gekommen.“',
+      prompt: 'Welche Umformung in die indirekte Rede ist grammatisch und stilistisch korrekt?',
+      options: [
+        { text: 'Jonas sagt, er sei am Tag zuvor zu spät zum Training gekommen.', correct: true },
+        { text: 'Jonas sagt, er ist gestern zu spät zum Training gekommen.', correct: false },
+        { text: 'Jonas sagt, ich sei am Tag zuvor zu spät zum Training gekommen.', correct: false }
+      ],
+      explanation: 'Richtig! „Ich“ wird zu „er“, „bin gekommen“ wird zum Konjunktiv I („sei gekommen“) und „gestern“ wird zu „am Tag zuvor“.'
+    },
+    {
+      id: 't1_2',
+      type: 'mc',
+      title: 'Ersatzregel bei Identität mit Indikativ',
+      quote: 'Die Schülerinnen erklären: „Wir haben alle Aufgaben schon erledigt.“',
+      prompt: 'Warum heißt es hier „hätten“ statt „haben“?',
+      options: [
+        { text: 'Die Schülerinnen erklären, sie hätten alle Aufgaben schon erledigt. (Konjunktiv II als Ersatz, da „sie haben“ Indikativ wäre)', correct: true },
+        { text: 'Die Schülerinnen erklären, sie haben alle Aufgaben schon erledigt. (Konjunktiv I)', correct: false },
+        { text: 'Die Schülerinnen erklären, wir hätten alle Aufgaben schon erledigt.', correct: false }
+      ],
+      explanation: 'Genau! In der 3. Person Plural sind Indikativ („sie haben“) und Konjunktiv I („sie haben“) identisch – deshalb weicht man auf den Konjunktiv II („sie hätten“) aus.'
+    },
+    {
+      id: 't1_3',
+      type: 'mc',
+      title: 'Fragesatz in indirekter Rede',
+      quote: 'Mia fragt ihren Bruder: „Kannst du mir heute Abend helfen?“',
+      prompt: 'Wähle die passende indirekte Frage:',
+      options: [
+        { text: 'Mia fragt ihren Bruder, ob er ihr am Abend helfen könne.', correct: true },
+        { text: 'Mia fragt ihren Bruder, kann er ihr am Abend helfen.', correct: false },
+        { text: 'Mia fragt ihren Bruder, dass er ihr am Abend helfen kann.', correct: false }
+      ],
+      explanation: 'Richtig! Entscheidungsfragen (Ja/Nein-Fragen) werden mit „ob“ eingeleitet und das finite Verb steht im Konjunktiv I („könne“) am Ende.'
+    },
+    {
+      id: 't1_4',
+      type: 'mc',
+      title: 'Aufforderung (Imperativ) umformen',
+      quote: 'Der Lehrer ruft: „Lest die Aufgabe vor dem Schreiben genau durch!“',
+      prompt: 'Wie lautet die richtige indirekte Rede?',
+      options: [
+        { text: 'Der Lehrer ruft, sie sollten die Aufgabe vor dem Schreiben genau durchlesen.', correct: true },
+        { text: 'Der Lehrer ruft, lest die Aufgabe vor dem Schreiben genau durch.', correct: false },
+        { text: 'Der Lehrer ruft, ob sie die Aufgabe durchlesen.', correct: false }
+      ],
+      explanation: 'Super! Imperative werden in der indirekten Rede mit Modalverben wie „sollen“ oder „mögen“ im Konjunktiv umschrieben.'
+    },
+    {
+      id: 't1_5',
+      type: 'gap',
+      title: 'Lückentext: Verbform einsetzen',
+      quote: 'Frau Weber berichtet: „Der Test fiel insgesamt sehr gut aus.“',
+      before: 'Frau Weber berichtet, der Test ',
+      after: ' insgesamt sehr gut ausgefallen.',
+      answers: ['sei'],
+      hint: 'Konjunktiv I von „sein“ (Perfektbildung: ... ausgefallen)',
+      explanation: 'Richtig! Vergangenes wird in der indirekten Rede immer mit dem Konjunktiv I von „haben“ oder „sein“ + Partizip II gebildet („sei ausgefallen“).'
+    },
+    {
+      id: 't1_6',
+      type: 'gap',
+      title: 'Lückentext: Konjunktiv I von „wissen“',
+      quote: 'Tim meint: „Ich weiß die Lösung leider nicht.“',
+      before: 'Tim meint, er ',
+      after: ' die Lösung leider nicht.',
+      answers: ['wisse'],
+      hint: 'Stamm von „wissen“ (wiss-) + Endung -e',
+      explanation: 'Perfekt! Der Konjunktiv I in der 3. Person Singular lautet „er wisse“.'
+    }
+  ];
+
+  // --- DATEN FÜR TAB 2: KONJUNKTIV I, II & WÜRDE ---
+  const tab2Data = [
+    {
+      id: 't2_1',
+      type: 'gap',
+      title: 'Konjunktiv II bilden (Irrealis)',
+      before: 'Wenn ich mehr Freizeit ',
+      after: ' (haben), würde ich öfter ins Kino gehen.',
+      answers: ['hätte'],
+      hint: 'Konjunktiv II von „haben“ (1. Person Singular)',
+      explanation: 'Richtig! Bei „haben“ nutzt man immer den reinen Konjunktiv II („hätte“), niemals „würde haben“.'
+    },
+    {
+      id: 't2_2',
+      type: 'gap',
+      title: 'Konjunktiv II bilden (starkes Verb)',
+      before: 'An deiner Stelle ',
+      after: ' (gehen) ich sofort zum Arzt.',
+      answers: ['ginge', 'würde gehen'],
+      hint: 'Präteritum „ging“ + -e → ginge',
+      explanation: 'Sehr gut! „ginge“ ist die elegante Form des Konjunktiv II von „gehen“.'
+    },
+    {
+      id: 't2_3',
+      type: 'mc',
+      title: 'Wann braucht man die würde-Ersatzform?',
+      prompt: 'Welcher Satz zeigt die sinnvollste Verwendung der würde-Ersatzform?',
+      options: [
+        { text: 'Wenn sie jeden Tag vokabeln lernten, ... → Wenn sie jeden Tag Vokabeln lernen würden, bekämen sie bessere Noten.', correct: true },
+        { text: 'Wenn er reich sein würde, würde er sich ein Haus kaufen.', correct: false },
+        { text: 'Sie sagt, er würde gestern krank gewesen sein.', correct: false }
+      ],
+      explanation: 'Richtig! Bei schwachen Verben wie „lernen“ ist der Konjunktiv II („lernten“) identisch mit dem Indikativ Präteritum – hier sorgt „lernen würden“ für Klarheit. Bei „sein“ hingegen nutzt man immer „wäre“ statt „sein würde“.'
+    },
+    {
+      id: 't2_4',
+      type: 'mc',
+      title: 'Konjunktiv I oder Konjunktiv II erkennen',
+      prompt: 'Bestimme die Verbform im folgenden Satz: „Er behauptet, sie kämen morgen zu Besuch.“',
+      options: [
+        { text: 'Konjunktiv II (Ersatzform für „sie kommen“, da Konjunktiv I = Indikativ)', correct: true },
+        { text: 'Konjunktiv I', correct: false },
+        { text: 'Indikativ Präteritum', correct: false }
+      ],
+      explanation: 'Genau! „kommen“ → Präteritum „kamen“ → Umlaut + -en = „kämen“ (Konjunktiv II).'
+    },
+    {
+      id: 't2_5',
+      type: 'gap',
+      title: 'Konjunktiv I bilden (Modalverb)',
+      before: 'Die Trainerin sagt, jeder Spieler ',
+      after: ' (müssen) pünktlich erscheinen.',
+      answers: ['müsse'],
+      hint: 'Stamm von „müssen“ (müss-) + -e',
+      explanation: 'Richtig! Der Konjunktiv I von „müssen“ (3. Person Singular) lautet „er/sie/es müsse“.'
+    },
+    {
+      id: 't2_6',
+      type: 'mc',
+      title: 'Veralteten Konjunktiv II vermeiden',
+      prompt: 'Welcher Satz klingt im modernen Deutsch am natürlichsten und ist grammatisch korrekt?',
+      options: [
+        { text: 'Wenn du mir dabei helfen würdest, wäre ich dir sehr dankbar.', correct: true },
+        { text: 'Wenn du mir dabei hülfest, wäre ich dir sehr dankbar.', correct: false },
+        { text: 'Wenn du mir dabei helfen würdest, würde ich dir sehr dankbar sein.', correct: false }
+      ],
+      explanation: 'Stimmt! „hülfest“ ist zwar der historische Konjunktiv II von „helfen“, klingt heute aber veraltet – deshalb nutzt man im Nebensatz „helfen würdest“, während im Hauptsatz „wäre“ steht.'
+    }
+  ];
+
+  // --- DATEN FÜR TAB 3: KOMMASETZUNG ---
+  // Jedes Segment nach einem Wort kann ein Komma haben (correct: true/false)
+  const tab3Data = [
+    {
+      id: 't3_1',
+      title: 'Nebensatz mit Konjunktion',
+      words: ['Obwohl', 'das', 'Diktat', 'schwierig', 'war', 'fühlte', 'sich', 'Tom', 'gut', 'vorbereitet.'],
+      correctSlots: [4], // nach "war"
+      explanation: 'Nach „war“ endet der vorangestellte Nebensatz („Obwohl ... war“) und der Hauptsatz beginnt.'
+    },
+    {
+      id: 't3_2',
+      title: 'Infinitivgruppe mit „zu“',
+      words: ['Ich', 'habe', 'vor', 'nach', 'dem', 'Unterricht', 'noch', 'in', 'die', 'Bibliothek', 'zu', 'gehen.'],
+      correctSlots: [2], // nach "vor"
+      explanation: 'Nach „vor“ (vom Verb „vorhaben“) wird die Infinitivgruppe mit „zu“ durch ein Komma abgetrennt.'
+    },
+    {
+      id: 't3_3',
+      title: 'Relativsatz (eingeschobener Nebensatz)',
+      words: ['Das', 'Arbeitsheft', 'das', 'auf', 'dem', 'Schreibtisch', 'liegt', 'gehört', 'meiner', 'Schwester.'],
+      correctSlots: [1, 6], // nach "Arbeitsheft" und nach "liegt"
+      explanation: 'Der Relativsatz „das auf dem Schreibtisch liegt“ ist in den Hauptsatz eingeschoben und braucht vorne und hinten ein Komma.'
+    },
+    {
+      id: 't3_4',
+      title: 'Infinitivgruppe mit „um ... zu“',
+      words: ['Um', 'keine', 'Flüchtigkeitsfehler', 'zu', 'machen', 'las', 'sie', 'den', 'Text', 'noch', 'einmal', 'durch.'],
+      correctSlots: [4], // nach "machen"
+      explanation: 'Infinitivgruppen, die mit „um ... zu“ eingeleitet werden, verlangen immer ein Komma.'
+    },
+    {
+      id: 't3_5',
+      title: 'Aufzählung und Konjunktion „und“',
+      words: ['Lena', 'übte', 'die', 'Konjunktivformen', 'schrieb', 'einen', 'Text', 'und', 'kontrollierte', 'alle', 'Kommas.'],
+      correctSlots: [3], // nach "Konjunktivformen", KEIN Komma vor "und"
+      explanation: 'Zwischen den ersten beiden Prädikaten („übte ... , schrieb ...“) steht ein Komma; vor „und“ steht bei gleichrangigen Aufzählungen kein Komma.'
+    },
+    {
+      id: 't3_6',
+      title: 'Satzgefüge mit „dass“ und „weil“',
+      words: ['Er', 'sagte', 'dass', 'er', 'früher', 'gehe', 'weil', 'sein', 'Zug', 'sonst', 'abfahre.'],
+      correctSlots: [1, 5], // nach "sagte" und nach "gehe"
+      explanation: 'Sowohl vor dem „dass“-Nebensatz als auch vor dem „weil“-Nebensatz muss ein Komma gesetzt werden.'
+    }
+  ];
+
+  function renderMcAndGap(containerId, items) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    items.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      let html = `
+        <div class="card-header">
+          <span class="task-num">Aufgabe ${idx + 1} · ${item.title}</span>
+        </div>
+      `;
+      if (item.quote) {
+        html += `<div class="direct-quote">${item.quote}</div>`;
+      }
+      if (item.prompt) {
+        html += `<div class="prompt-text">${item.prompt}</div>`;
+      }
+
+      if (item.type === 'mc') {
+        html += `<div class="options-grid" id="opts_${item.id}">`;
+        item.options.forEach((opt, oIdx) => {
+          html += `<button class="option-btn" onclick="checkMc('${item.id}', ${oIdx}, ${opt.correct})">${opt.text}</button>`;
+        });
+        html += `</div>`;
+      } else if (item.type === 'gap') {
+        html += `
+          <div class="prompt-text">
+            ${item.before}
+            <input type="text" id="in_${item.id}" placeholder="..." onkeydown="if(event.key==='Enter') checkGap('${item.id}')">
+            ${item.after}
+          </div>
+          <div class="input-row">
+            <button class="btn btn-primary" onclick="checkGap('${item.id}')">Prüfen</button>
+            <span style="font-size:0.85rem; color:var(--muted);">Tipp: ${item.hint}</span>
+          </div>
+        `;
+      }
+
+      html += `<div class="feedback" id="fb_${item.id}"></div>`;
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  function checkMc(taskId, optIdx, isCorrect) {
+    const allItems = [...tab1Data, ...tab2Data];
+    const item = allItems.find(x => x.id === taskId);
+    const btns = document.querySelectorAll(`#opts_${taskId} .option-btn`);
+    const fb = document.getElementById(`fb_${taskId}`);
+
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (item.options[i].correct) {
+        b.classList.add('correct');
+      } else if (i === optIdx && !isCorrect) {
+        b.classList.add('wrong');
+      }
+    });
+
+    fb.className = 'feedback show ' + (isCorrect ? 'success' : 'error');
+    fb.textContent = (isCorrect ? '✓ ' : '✗ Nicht ganz. ') + item.explanation;
+    if (isCorrect) addPoint(taskId);
+  }
+
+  function checkGap(taskId) {
+    const allItems = [...tab1Data, ...tab2Data];
+    const item = allItems.find(x => x.id === taskId);
+    const input = document.getElementById(`in_${taskId}`);
+    const fb = document.getElementById(`fb_${taskId}`);
+    const val = input.value.trim().toLowerCase();
+
+    if (!val) return;
+
+    const isCorrect = item.answers.some(ans => ans.toLowerCase() === val);
+    fb.className = 'feedback show ' + (isCorrect ? 'success' : 'error');
+    if (isCorrect) {
+      input.style.borderColor = 'var(--success)';
+      input.style.backgroundColor = 'var(--success-bg)';
+      fb.textContent = '✓ ' + item.explanation;
+      addPoint(taskId);
+    } else {
+      input.style.borderColor = 'var(--error)';
+      fb.textContent = `✗ Deine Eingabe „${input.value.trim()}“ stimmt noch nicht. Richtige Lösung: ${item.answers.join(' / ')}. (${item.explanation})`;
+    }
+  }
+
+  function renderCommaTasks() {
+    const container = document.getElementById('tab3-tasks');
+    container.innerHTML = '';
+    tab3Data.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      let sentenceHtml = '';
+      item.words.forEach((word, wIdx) => {
+        sentenceHtml += `<span>${word}</span>`;
+        if (wIdx < item.words.length - 1) {
+          sentenceHtml += `<span class="comma-slot" id="slot_${item.id}_${wIdx}" onclick="toggleSlot(this)" title="Klicken für Komma">&nbsp;</span>`;
+        }
+      });
+
+      card.innerHTML = `
+        <div class="card-header">
+          <span class="task-num">Aufgabe ${idx + 1} · ${item.title}</span>
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">Klicke auf die Kästchen zwischen den Wörtern, an denen ein Komma stehen muss:</p>
+        <div class="comma-sentence" id="sent_${item.id}">${sentenceHtml}</div>
+        <div class="input-row">
+          <button class="btn btn-primary" onclick="checkComma('${item.id}')">Kommas prüfen</button>
+          <button class="btn btn-secondary" onclick="clearComma('${item.id}')">Auswahl löschen</button>
+        </div>
+        <div class="feedback" id="fb_${item.id}"></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function toggleSlot(el) {
+    if (el.dataset.locked === 'true') return;
+    el.classList.remove('slot-correct', 'slot-wrong', 'slot-missed');
+    if (el.classList.contains('active')) {
+      el.classList.remove('active');
+      el.innerHTML = '&nbsp;';
+    } else {
+      el.classList.add('active');
+      el.textContent = ',';
+    }
+  }
+
+  function clearComma(taskId) {
+    const slots = document.querySelectorAll(`[id^="slot_${taskId}_"]`);
+    slots.forEach(s => {
+      s.dataset.locked = 'false';
+      s.className = 'comma-slot';
+      s.innerHTML = '&nbsp;';
+    });
+    const fb = document.getElementById(`fb_${taskId}`);
+    fb.className = 'feedback';
+  }
+
+  function checkComma(taskId) {
+    const item = tab3Data.find(x => x.id === taskId);
+    const slots = document.querySelectorAll(`[id^="slot_${taskId}_"]`);
+    const fb = document.getElementById(`fb_${taskId}`);
+    let allRight = true;
+
+    slots.forEach((s, idx) => {
+      const selected = s.classList.contains('active');
+      const shouldBe = item.correctSlots.includes(idx);
+
+      s.classList.remove('active', 'slot-correct', 'slot-wrong', 'slot-missed');
+      if (selected && shouldBe) {
+        s.classList.add('slot-correct');
+        s.textContent = ',';
+      } else if (selected && !shouldBe) {
+        s.classList.add('slot-wrong');
+        s.textContent = ',';
+        allRight = false;
+      } else if (!selected && shouldBe) {
+        s.classList.add('slot-missed');
+        s.textContent = ',';
+        allRight = false;
+      } else {
+        s.innerHTML = '&nbsp;';
+      }
+    });
+
+    fb.className = 'feedback show ' + (allRight ? 'success' : 'error');
+    if (allRight) {
+      fb.textContent = '✓ Alle Kommas richtig gesetzt! ' + item.explanation;
+      addPoint(taskId);
+    } else {
+      fb.textContent = '✗ Noch nicht ganz (Grün = richtig, Rot = falsches Komma, Gelb = fehlendes Komma). ' + item.explanation;
+    }
+  }
+
+  function resetAll() {
+    score = 0;
+    solvedTasks.clear();
+    document.getElementById('score').textContent = '0';
+    document.getElementById('progress-fill').style.width = '0%';
+    init();
+  }
+
+  function init() {
+    renderMcAndGap('tab1-tasks', tab1Data);
+    renderMcAndGap('tab2-tasks', tab2Data);
+    renderCommaTasks();
+  }
+
+  init();
+</script>
+</body>
+</html>
