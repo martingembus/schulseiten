@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physik 9. Klasse: Grundlagen des Elektromagnetismus</title>
+    <style>
+        /* --- GRUNDLAGEN & FARBPALETTE --- */
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #16a34a;
+            --success-light: #dcfce7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
+            --border: #cbd5e1;
+            --radius: 14px;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --font: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- KOPFZEILE & FORTSCHRITT --- */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            font-size: 28px;
+            background: rgba(255,255,255,0.2);
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .progress-box {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 14px;
+            border-radius: 10px;
+            min-width: 220px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .progress-track {
+            background: rgba(255,255,255,0.3);
+            height: 10px;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4ade80;
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            transition: width 0.5s ease;
+        }
+
+        /* --- NAVIGATION (TABS) --- */
+        nav {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            overflow-x: auto;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+        }
+
+        .tab-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            background: rgba(0,0,0,0.08);
+        }
+
+        .tab-btn.active .tab-status {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .tab-status.done {
+            background: var(--success);
+            color: white;
+        }
+
+        /* --- HAUPTBEREICH --- */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        .station {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .station.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        /* --- MERKSATZ BOX --- */
+        .merksatz {
+            background: var(--warning-light);
+            border-left: 6px solid var(--warning);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+        }
+
+        .merksatz strong {
+            color: #92400e;
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-success:hover { background: #15803d; }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover { background: #b91c1c; }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 2px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .btn-lg {
+            padding: 14px 24px;
+            font-size: 1.05rem;
+        }
+
+        .station-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- STATION 1: START & ÜBERBLICK --- */
+        .hero-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #bfdbfe;
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .overview-card {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .overview-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .overview-card.done {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 10px;
+            align-self: flex-start;
+        }
+
+        .badge-open { background: #e2e8f0; color: #475569; }
+        .badge-done { background: var(--success); color: white; }
+
+        /* --- SIMULATIONEN (SVG) --- */
+        .sim-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .sim-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .svg-stage {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .svg-stage svg {
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+        }
+
+        .controls-panel {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .control-group label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 10px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toggle-row .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.92rem;
+        }
+
+        .status-pill {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* Animierte Elektronen-Flusslinien */
+        @keyframes flowForward {
+            from { stroke-dashoffset: 36; }
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes flowReverse {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: 36; }
+        }
+        .current-line-fwd {
+            animation: flowForward 0.8s linear infinite;
+        }
+        .current-line-rev {
+            animation: flowReverse 0.8s linear infinite;
+        }
+
+        /* Kompassnadel Animation */
+        #compass-needle {
+            transform-origin: 250px 175px;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Kraftanzeige */
+        .power-meter {
+            width: 100%;
+            background: #e2e8f0;
+            height: 18px;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+        .power-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            transition: width 0.4s ease, background-color 0.4s ease;
+        }
+
+        /* Forscheraufträge */
+        .mission-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .mission-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+        .mission-item.done {
+            background: var(--success-light);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        /* --- CHECK FRAGEN (STATION 2) --- */
+        .check-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            margin-top: 8px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+            color: #14532d;
+            font-weight: 700;
+        }
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-light);
+            color: #7f1d1d;
+        }
+        .feedback-msg {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* --- STATION 4: ZUORDNUNGSSPIEL --- */
+        .sort-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px;
+            background: #f1f5f9;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            min-height: 70px;
+            margin-bottom: 18px;
+        }
+        .sort-card {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+        }
+        .sort-card:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .sort-card.selected {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 3px #93c5fd;
+        }
+        .sort-card.placed-ok {
+            background: var(--success-light);
+            border-color: var(--success);
+            color: #14532d;
+            cursor: default;
+            transform: none;
+        }
+
+        .sort-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        @media (max-width: 720px) {
+            .sort-columns { grid-template-columns: 1fr; }
+        }
+        .drop-zone {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            min-height: 180px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .drop-zone.highlight {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .drop-zone h4 {
+            text-align: center;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            font-size: 1rem;
+        }
+        .drop-zone-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Vergleichstabelle */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
+        .compare-table th, .compare-table td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .compare-table th {
+            background: #1e3a8a;
+            color: white;
+        }
+        .compare-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        /* --- STATION 5: ANWENDUNGEN & QUIZ --- */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .app-card {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .app-card:hover {
+            border-color: var(--primary);
+        }
+        .app-card-header {
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            background: white;
+        }
+        .app-card-body {
+            padding: 14px;
+            border-top: 1px solid var(--border);
+            display: none;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            background: #eff6ff;
+        }
+        .app-card.open .app-card-body {
+            display: block;
+        }
+        .app-card.open {
+            border-color: var(--primary);
+        }
+
+        .quiz-question {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .quiz-result {
+            text-align: center;
+            padding: 24px;
+            border-radius: 12px;
+            background: #eff6ff;
+            border: 2px solid var(--primary);
+            margin-top: 18px;
+            display: none;
+        }
+        .quiz-score {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 8px 0;
+        }
+
+        /* Büroklammer-Übergang */
+        .paperclip {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- KOPFZEILE -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🧲</div>
+                <div>
+                    <h1>Grundlagen des Elektromagnetismus</h1>
+                    <p>Physik • 9. Klasse Hauptschule • Interaktive Lernwerkstatt</p>
+                </div>
+            </div>
+            <div class="progress-box">
+                <div class="progress-label">
+                    <span>Dein Fortschritt</span>
+                    <span id="progress-text">0 / 4 Stationen</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Stationen">
+        <div class="nav-inner">
+            <button class="tab-btn active" onclick="showStation(1)" id="tab-1">
+                <span>1. Start & Überblick</span>
+            </button>
+            <button class="tab-btn" onclick="showStation(2)" id="tab-2">
+                <span>2. Oersted-Versuch</span>
+                <span class="tab-status" id="status-2">○</span>
+            </button>
+            <button class="tab-btn" onclick="showStation(3)" id="tab-3">
+                <span>3. Elektromagnet-Labor</span>
+                <span class="tab-status" id="status-3">○</span>
+            </button>
+            <button class="tab-btn" onclick="showStation(4)" id="tab-4">
+                <span>4. Vergleich</span>
+                <span class="tab-status" id="status-4">○</span>
+            </button>
+            <button class="tab-btn" onclick="showStation(5)" id="tab-5">
+                <span>5. Alltag & Quiz</span>
+                <span class="tab-status" id="status-5">○</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==================== STATION 1: START & ÜBERBLICK ==================== -->
+        <section id="station-1" class="station active">
+            <div class="card">
+                <div class="hero-box">
+                    <h2>⚡ Was passiert, wenn Strom fließt?</h2>
+                    <p style="font-size: 1.05rem; color: #1e293b;">
+                        Strom kann Licht machen (Lampe) oder Wärme (Föhn). Aber Strom kann noch mehr: 
+                        <strong>Er kann Magnetismus erzeugen!</strong> Das nennt man <em>Elektromagnetismus</em>.
+                    </p>
+                    <p style="margin-bottom: 0; color: #1e293b;">
+                        In dieser interaktiven Lernwerkstatt erforschst du selbst an 4 Stationen, wie aus einem einfachen Draht ein starker Magnet wird und wo uns das jeden Tag begegnet.
+                    </p>
+                </div>
+
+                <h3>Deine 4 Themen-Stationen</h3>
+                <p>Klicke auf eine Station, um zu starten. Wenn du eine Aufgabe löst, bekommst du einen grünen Haken (✓)!</p>
+
+                <div class="overview-grid">
+                    <div class="overview-card" onclick="showStation(2)" id="ov-card-2">
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 6px;">🧭</div>
+                            <h3>2. Der Oersted-Versuch</h3>
+                            <p style="font-size: 0.9rem;">Beobachte im Versuch, wie elektrischer Strom eine Kompassnadel ablenkt.</p>
+                        </div>
+                        <span class="badge badge-open" id="ov-badge-2">Offen</span>
+                    </div>
+
+                    <div class="overview-card" onclick="showStation(3)" id="ov-card-3">
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 6px;">🧪</div>
+                            <h3>3. Elektromagnet-Baukasten</h3>
+                            <p style="font-size: 0.9rem;">Baue deinen eigenen Elektromagneten und teste, wie er möglichst viele Büroklammern hält.</p>
+                        </div>
+                        <span class="badge badge-open" id="ov-badge-3">Offen</span>
+                    </div>
+
+                    <div class="overview-card" onclick="showStation(4)" id="ov-card-4">
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 6px;">⚖️</div>
+                            <h3>4. Dauer- vs. Elektromagnet</h3>
+                            <p style="font-size: 0.9rem;">Sortiere die Eigenschaften richtig ein und entdecke die Unterschiede.</p>
+                        </div>
+                        <span class="badge badge-open" id="ov-badge-4">Offen</span>
+                    </div>
+
+                    <div class="overview-card" onclick="showStation(5)" id="ov-card-5">
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: 6px;">🏆</div>
+                            <h3>5. Alltag & Abschluss-Quiz</h3>
+                            <p style="font-size: 0.9rem;">Entdecke Elektromagnete im Alltag und teste dein Wissen im kurzen Quiz.</p>
+                        </div>
+                        <span class="badge badge-open" id="ov-badge-5">Offen</span>
+                    </div>
+                </div>
+
+                <div class="station-footer" style="justify-content: flex-end;">
+                    <button class="btn btn-primary btn-lg" onclick="showStation(2)">Los geht’s mit Station 2 ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STATION 2: OERSTED-VERSUCH ==================== -->
+        <section id="station-2" class="station">
+            <div class="card">
+                <h2>🧭 Der Oersted-Versuch (1820)</h2>
+                <p>
+                    Der dänische Lehrer <strong>Hans Christian Oersted</strong> machte eine wichtige Entdeckung: 
+                    Er legte einen Kompass direkt unter einen Draht. Schalte den Strom ein und beobachte die Kompassnadel!
+                </p>
+
+                <div class="sim-layout">
+                    <!-- SVG Simulation -->
+                    <div class="svg-stage">
+                        <svg viewBox="0 0 500 320" role="img" aria-label="Simulation Oersted-Versuch">
+                            <!-- Hintergrund-Raster -->
+                            <rect x="0" y="0" width="500" height="320" fill="#f8fafc"/>
+
+                            <!-- Kompass-Gehäuse (unter dem Draht) -->
+                            <circle cx="250" cy="175" r="78" fill="#ffffff" stroke="#334155" stroke-width="5"/>
+                            <circle cx="250" cy="175" r="70" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+                            <text x="250" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">N</text>
+                            <text x="250" y="247" text-anchor="middle" font-size="16" font-weight="bold" fill="#334155">S</text>
+                            <text x="188" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">W</text>
+                            <text x="312" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">O</text>
+
+                            <!-- Kompassnadel (drehbar) -->
+                            <g id="compass-needle">
+                                <!-- Nordpol (rot) -->
+                                <polygon points="250,118 240,175 260,175" fill="#dc2626"/>
+                                <!-- Südpol (blau/grau) -->
+                                <polygon points="250,232 240,175 260,175" fill="#334155"/>
+                                <circle cx="250" cy="175" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Magnetfeld-Ringe um den Draht (nur sichtbar wenn Strom EIN) -->
+                            <g id="oersted-field" opacity="0" style="transition: opacity 0.4s;">
+                                <ellipse cx="250" cy="145" rx="45" ry="14" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+                                <ellipse cx="250" cy="205" rx="45" ry="14" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+                            </g>
+
+                            <!-- Stromkabel (Schleife) -->
+                            <path id="oersted-wire" d="M 110 270 L 70 270 L 70 60 L 250 60 L 250 270 L 180 270"
+                                  fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Stromfluss-Pfeile (animiert wenn Strom EIN) -->
+                            <path id="oersted-flow" d="M 110 270 L 70 270 L 70 60 L 250 60 L 250 270 L 180 270"
+                                  fill="none" stroke="#facc15" stroke-width="4" stroke-dasharray="10 18" opacity="0"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Schalter -->
+                            <circle cx="110" cy="270" r="6" fill="#334155"/>
+                            <circle cx="180" cy="270" r="6" fill="#334155"/>
+                            <line id="oersted-switch-arm" x1="110" y1="270" x2="170" y2="245" stroke="#0f172a" stroke-width="6" stroke-linecap="round" style="transition: all 0.25s;"/>
+                            <text x="145" y="298" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Schalter</text>
+
+                            <!-- Batterie -->
+                            <g transform="translate(360, 225)">
+                                <rect x="0" y="0" width="90" height="54" rx="8" fill="#1e293b"/>
+                                <rect x="8" y="8" width="74" height="38" rx="4" fill="#334155"/>
+                                <text x="45" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#facc15">Batterie</text>
+                                <text id="bat-left-pol" x="16" y="-8" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">+</text>
+                                <text id="bat-right-pol" x="74" y="-8" text-anchor="middle" font-size="20" font-weight="bold" fill="#2563eb">−</text>
+                            </g>
+                            <!-- Kabel zur Batterie -->
+                            <path d="M 250 270 L 360 270" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M 450 250 L 470 250 L 470 60 L 250 60" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path id="oersted-flow-2" d="M 450 250 L 470 250 L 470 60 L 250 60" fill="none" stroke="#facc15" stroke-width="4" stroke-dasharray="10 18" opacity="0" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Steuerung -->
+                    <div class="controls-panel">
+                        <h3>Steuerung</h3>
+                        <div class="status-pill" id="oersted-status" style="background: #e2e8f0; color: #334155;">
+                            Strom ist AUS – Nadel zeigt nach Norden.
+                        </div>
+
+                        <button class="btn btn-success btn-lg" id="btn-oersted-power" onclick="toggleOerstedPower()">
+                            ⚡ Strom EIN schalten
+                        </button>
+
+                        <button class="btn btn-outline btn-lg" id="btn-oersted-dir" onclick="reverseOerstedDir()">
+                            🔄 Stromrichtung umkehren (+ / − tauschen)
+                        </button>
+
+                        <div style="font-size: 0.9rem; color: var(--text-muted); background: white; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <strong>Beobachte genau:</strong><br>
+                            1. Was passiert mit der Nadel, wenn du den Strom einschaltest?<br>
+                            2. Was passiert, wenn du + und − vertauschst?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="merksatz">
+                    <strong>💡 Merksatz:</strong>
+                    Um jeden stromdurchflossenen Leiter (Draht) entsteht ein <strong>Magnetfeld</strong>! 
+                    Dreht man die Stromrichtung um, dreht sich auch die Kompassnadel in die andere Richtung.
+                </div>
+
+                <!-- 2-Fragen-Verständnischeck -->
+                <h3>Kurzer Verständnis-Check (2 Fragen)</h3>
+                <div class="check-box" id="oersted-q1">
+                    <strong>Frage 1:</strong> Was passiert mit der Kompassnadel unter dem Draht, wenn der Strom eingeschaltet wird?
+                    <button class="option-btn" onclick="checkOerstedQ(1, false, this)">Sie bleibt einfach still nach Norden stehen.</button>
+                    <button class="option-btn" onclick="checkOerstedQ(1, true, this)">Sie dreht sich deutlich zur Seite, weil um den Draht ein Magnetfeld entsteht.</button>
+                    <button class="option-btn" onclick="checkOerstedQ(1, false, this)">Sie fängt an zu leuchten.</button>
+                    <div class="feedback-msg" id="oersted-fb-1"></div>
+                </div>
+
+                <div class="check-box" id="oersted-q2">
+                    <strong>Frage 2:</strong> Was passiert, wenn man die Pole (+ und −) der Batterie vertauscht?
+                    <button class="option-btn" onclick="checkOerstedQ(2, false, this)">Die Kompassnadel dreht sich gar nicht mehr.</button>
+                    <button class="option-btn" onclick="checkOerstedQ(2, true, this)">Die Kompassnadel schlägt in die genau entgegengesetzte Richtung aus.</button>
+                    <button class="option-btn" onclick="checkOerstedQ(2, false, this)">Der Draht schmilzt sofort.</button>
+                    <div class="feedback-msg" id="oersted-fb-2"></div>
+                </div>
+
+                <div class="station-footer">
+                    <button class="btn btn-outline" onclick="showStation(1)">⬅ Zurück zum Überblick</button>
+                    <button class="btn btn-primary btn-lg" onclick="showStation(3)">Weiter zum Labor ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STATION 3: ELEKTROMAGNET-BAUKASTEN ==================== -->
+        <section id="station-3" class="station">
+            <div class="card">
+                <h2>🧪 Der Elektromagnet-Baukasten (Labor)</h2>
+                <p>
+                    Ein einzelner Draht hat nur ein schwaches Magnetfeld. Wickelt man den Draht aber zu einer <strong>Spule</strong> auf, 
+                    wird das Magnetfeld viel stärker! Teste alle Regler aus.
+                </p>
+
+                <div class="sim-layout">
+                    <!-- SVG Simulation -->
+                    <div class="svg-stage">
+                        <svg viewBox="0 0 500 320" role="img" aria-label="Simulation Elektromagnet">
+                            <rect x="0" y="0" width="500" height="320" fill="#f8fafc"/>
+
+                            <!-- Magnetfeld-Linien (Anzahl & Deckkraft je nach Stärke) -->
+                            <g id="em-field-lines" opacity="0" style="transition: opacity 0.4s;">
+                                <ellipse cx="250" cy="110" rx="145" ry="62" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4"/>
+                                <ellipse cx="250" cy="110" rx="185" ry="86" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6 4" id="em-field-2"/>
+                                <ellipse cx="250" cy="110" rx="220" ry="105" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6 4" id="em-field-3"/>
+                            </g>
+
+                            <!-- Kabel von Batterie zur Spule -->
+                            <path d="M 100 110 L 60 110 L 60 270 L 140 270" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M 400 110 L 440 110 L 440 270 L 360 270" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+
+                            <!-- Batterie unten -->
+                            <rect x="190" y="246" width="120" height="44" rx="8" fill="#1e293b"/>
+                            <text x="250" y="273" text-anchor="middle" font-size="14" font-weight="bold" fill="#facc15">Stromquelle</text>
+                            <path d="M 140 270 L 190 270 M 310 270 L 360 270" stroke="#b45309" stroke-width="6"/>
+
+                            <!-- Eisenkern (Nagel) - sichtbar je nach Einstellung -->
+                            <g id="em-core-iron" opacity="0" style="transition: opacity 0.3s;">
+                                <rect x="115" y="92" width="270" height="36" rx="6" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                                <rect x="100" y="80" width="18" height="60" rx="4" fill="#475569" stroke="#334155" stroke-width="2"/>
+                                <text x="250" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Eisenkern (Nagel)</text>
+                            </g>
+                            <!-- Luft-Spulenkörper (wenn kein Eisenkern) -->
+                            <g id="em-core-air">
+                                <rect x="135" y="92" width="230" height="36" rx="4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+                                <text x="250" y="115" text-anchor="middle" font-size="12" fill="#64748b">Nur Luft (kein Kern)</text>
+                            </g>
+
+                            <!-- Spulen-Windungen (werden per JS gezeichnet) -->
+                            <g id="em-coils"></g>
+
+                            <!-- Pole-Anzeige wenn Strom an -->
+                            <g id="em-poles" opacity="0" style="transition: opacity 0.3s;">
+                                <rect x="92" y="50" width="32" height="24" rx="4" fill="#dc2626"/>
+                                <text x="108" y="67" text-anchor="middle" font-size="14" font-weight="bold" fill="white">N</text>
+                                <rect x="376" y="50" width="32" height="24" rx="4" fill="#2563eb"/>
+                                <text x="392" y="67" text-anchor="middle" font-size="14" font-weight="bold" fill="white">S</text>
+                            </g>
+
+                            <!-- Büroklammern (werden per JS platziert & animiert) -->
+                            <g id="em-paperclips"></g>
+                        </svg>
+
+                        <div style="width: 100%; margin-top: 8px; padding: 0 8px;">
+                            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
+                                <span>Magnetkraft: <span id="em-strength-label">Keine (0 Büroklammern)</span></span>
+                                <span id="em-clip-count">0 / 12 Klammern</span>
+                            </div>
+                            <div class="power-meter">
+                                <div class="power-fill" id="em-power-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Regler -->
+                    <div class="controls-panel">
+                        <div class="control-group">
+                            <label>1. Strom einschalten</label>
+                            <div class="toggle-row">
+                                <button class="btn btn-danger" id="btn-em-off" onclick="setEmPower(false)">AUS</button>
+                                <button class="btn btn-outline" id="btn-em-on" onclick="setEmPower(true)">AN ⚡</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>2. Kern in der Spule</label>
+                            <div class="toggle-row">
+                                <button class="btn btn-primary" id="btn-core-air" onclick="setEmCore(false)">Ohne (Luft)</button>
+                                <button class="btn btn-outline" id="btn-core-iron" onclick="setEmCore(true)">Mit Eisenkern</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>
+                                <span>3. Windungszahl (Draht)</span>
+                                <span id="val-turns">10 Windungen</span>
+                            </label>
+                            <input type="range" id="slider-turns" min="1" max="3" step="1" value="1" oninput="updateEm()">
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b;">
+                                <span>10</span><span>30</span><span>60</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>
+                                <span>4. Stromstärke</span>
+                                <span id="val-current">Niedrig</span>
+                            </label>
+                            <input type="range" id="slider-current" min="1" max="3" step="1" value="1" oninput="updateEm()">
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b;">
+                                <span>Niedrig</span><span>Mittel</span><span>Hoch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forscheraufträge -->
+                <h3 style="margin-top: 20px;">Deine 3 Forscheraufträge (erfüllen sich automatisch beim Ausprobieren!)</h3>
+                <ul class="mission-list">
+                    <li class="mission-item" id="mission-1">
+                        <span id="m-icon-1">⬜</span>
+                        <strong>Auftrag 1:</strong> Schalte den Strom AN und schiebe den <em>Eisenkern</em> in die Spule.
+                    </li>
+                    <li class="mission-item" id="mission-2">
+                        <span id="m-icon-2">⬜</span>
+                        <strong>Auftrag 2:</strong> Stelle die <em>höchste Windungszahl (60)</em> ein.
+                    </li>
+                    <li class="mission-item" id="mission-3">
+                        <span id="m-icon-3">⬜</span>
+                        <strong>Auftrag 3:</strong> Schaffe es, alle <strong>12 Büroklammern</strong> gleichzeitig anzuziehen!
+                    </li>
+                </ul>
+
+                <div class="merksatz">
+                    <strong>💡 Merksatz – So machst du einen Elektromagneten stärker:</strong>
+                    1. <strong>Eisenkern</strong> in die Spule stecken (verstärkt das Feld riesig!).<br>
+                    2. Mehr <strong>Windungen</strong> wickeln.<br>
+                    3. Die <strong>Stromstärke</strong> erhöhen.
+                </div>
+
+                <div class="station-footer">
+                    <button class="btn btn-outline" onclick="showStation(2)">⬅ Zurück zum Oersted-Versuch</button>
+                    <button class="btn btn-primary btn-lg" onclick="showStation(4)">Weiter zum Vergleich ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STATION 4: VERGLEICH ==================== -->
+        <section id="station-4" class="station">
+            <div class="card">
+                <h2>⚖️ Dauermagnet vs. Elektromagnet</h2>
+                <p>
+                    <strong>Spiel-Anleitung:</strong> Klicke zuerst oben eine Eigenschaft an (sie wird blau markiert) 
+                    und klicke dann auf die passende Spalte unten: <em>Dauermagnet</em>, <em>Elektromagnet</em> oder <em>Beide</em>.
+                </p>
+
+                <!-- Karten-Pool -->
+                <div class="sort-pool" id="sort-pool"></div>
+
+                <!-- 3 Spalten -->
+                <div class="sort-columns">
+                    <div class="drop-zone" onclick="placeCard('dauer')" id="zone-dauer">
+                        <h4>🧲 Nur Dauermagnet</h4>
+                        <div class="drop-zone-items" id="items-dauer"></div>
+                    </div>
+                    <div class="drop-zone" onclick="placeCard('elektro')" id="zone-elektro">
+                        <h4>⚡ Nur Elektromagnet</h4>
+                        <div class="drop-zone-items" id="items-elektro"></div>
+                    </div>
+                    <div class="drop-zone" onclick="placeCard('beide')" id="zone-beide">
+                        <h4>🤝 Beide Magnet-Arten</h4>
+                        <div class="drop-zone-items" id="items-beide"></div>
+                    </div>
+                </div>
+
+                <div class="feedback-msg" id="sort-feedback" style="margin-top: 14px;"></div>
+
+                <!-- Merkblatt-Tabelle (erscheint, wenn alles sortiert ist) -->
+                <div id="compare-summary" style="display: none; margin-top: 24px;">
+                    <h3>🎉 Super gemacht! Hier ist dein Merkblatt zum Vergleich:</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Merkmal</th>
+                                <th>Dauermagnet</th>
+                                <th>Elektromagnet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ein- / Ausschalten</strong></td>
+                                <td>Nein, wirkt immer</td>
+                                <td>Ja, durch Schalter</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stromquelle nötig?</strong></td>
+                                <td>Nein</td>
+                                <td>Ja (Batterie / Steckdose)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stärke regelbar?</strong></td>
+                                <td>Nein, immer gleich stark</td>
+                                <td>Ja (Windungen, Stromstärke, Kern)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pole tauschen</strong></td>
+                                <td>Nein (fest)</td>
+                                <td>Ja (Stromrichtung umkehren)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gemeinsamkeit</strong></td>
+                                <td colspan="2" style="text-align: center;">Beide haben einen Nord- und Südpol und ziehen Eisen, Nickel & Kobalt an.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="station-footer">
+                    <button class="btn btn-outline" onclick="showStation(3)">⬅ Zurück zum Labor</button>
+                    <button class="btn btn-primary btn-lg" onclick="showStation(5)">Weiter zu Alltag & Quiz ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STATION 5: ANWENDUNGEN & QUIZ ==================== -->
+        <section id="station-5" class="station">
+            <div class="card">
+                <h2>🏗️ Anwendungen im Alltag</h2>
+                <p>Klicke auf die Karten, um zu erfahren, <strong>warum</strong> man hier einen Elektromagneten braucht (und keinen normalen Dauermagneten).</p>
+
+                <div class="app-grid">
+                    <div class="app-card" onclick="this.classList.toggle('open')">
+                        <div class="app-card-header">
+                            <span>🏗️ Schrottplatz-Kran</span>
+                            <span>▾</span>
+                        </div>
+                        <div class="app-card-body">
+                            Der Kran hebt schwere Autowracks hoch. Wenn der Kran den Schrott abladen will, muss er einfach den <strong>Strom ausschalten</strong> – schon fällt das Metall herunter! Ein Dauermagnet würde es nie wieder loslassen.
+                        </div>
+                    </div>
+
+                    <div class="app-card" onclick="this.classList.toggle('open')">
+                        <div class="app-card-header">
+                            <span>🔔 Türklingel</span>
+                            <span>▾</span>
+                        </div>
+                        <div class="app-card-body">
+                            Drückt man den Klingelknopf, fließt Strom durch eine Spule. Der Elektromagnet zieht einen kleinen Klöppel an, der gegen die Glocke schlägt – „Ding-Dong!“.
+                        </div>
+                    </div>
+
+                    <div class="app-card" onclick="this.classList.toggle('open')">
+                        <div class="app-card-header">
+                            <span>🔊 Lautsprecher & Kopfhörer</span>
+                            <span>▾</span>
+                        </div>
+                        <div class="app-card-body">
+                            Im Lautsprecher sitzt eine kleine Spule, die durch den Musik-Strom ständig anders gepolt wird. Sie bewegt eine dünne Membran vor und zurück – so entsteht der Schall (Ton), den du hörst!
+                        </div>
+                    </div>
+
+                    <div class="app-card" onclick="this.classList.toggle('open')">
+                        <div class="app-card-header">
+                            <span>⚙️ Elektromotor</span>
+                            <span>▾</span>
+                        </div>
+                        <div class="app-card-body">
+                            Ob im E-Bike, Akkuschrauber oder Föhn: Im Motor wechseln Elektromagnete blitzschnell ihre Pole. Dadurch stoßen sie sich von anderen Magneten ab und bringen die Achse zum Drehen.
+                        </div>
+                    </div>
+
+                    <div class="app-card" onclick="this.classList.toggle('open')">
+                        <div class="app-card-header">
+                            <span>🛡️ Sicherung / Relais</span>
+                            <span>▾</span>
+                        </div>
+                        <div class="app-card-body">
+                            Ein Relais ist ein elektrischer Schalter. Mit wenig Strom kann eine kleine Spule einen starken Stromkreis ein- oder ausschalten – sicher und blitzschnell.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🏆 Abschluss-Quiz (5 Fragen)</h2>
+                <p>Zeige, was du gelernt hast! Wähle jeweils die richtige Antwort aus und klicke am Ende auf <strong>„Quiz auswerten“</strong>.</p>
+
+                <div id="quiz-container"></div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                    <button class="btn btn-primary btn-lg" onclick="evaluateQuiz()">✅ Quiz auswerten</button>
+                    <button class="btn btn-outline" onclick="resetQuiz()">🔄 Quiz neu starten</button>
+                </div>
+
+                <div class="quiz-result" id="quiz-result">
+                    <div id="quiz-emoji" style="font-size: 2.5rem;">🎉</div>
+                    <h3 id="quiz-title">Auswertung</h3>
+                    <div class="quiz-score" id="quiz-score">0 / 5</div>
+                    <p id="quiz-message"></p>
+                </div>
+
+                <div class="station-footer">
+                    <button class="btn btn-outline" onclick="showStation(4)">⬅ Zurück zum Vergleich</button>
+                    <button class="btn btn-success" onclick="showStation(1)">🏠 Zurück zur Übersicht</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* --- GLOBALER ZUSTAND & FORTSCHRITT --- */
+        const progress = {
+            2: false, // Oersted-Check
+            3: false, // Labor-Aufträge
+            4: false, // Vergleichs-Sortierspiel
+            5: false  // Abschluss-Quiz
+        };
+
+        function showStation(num) {
+            document.querySelectorAll('.station').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('station-' + num).classList.add('active');
+            document.getElementById('tab-' + num).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function markStationDone(num) {
+            if (progress[num]) return;
+            progress[num] = true;
+
+            const statusEl = document.getElementById('status-' + num);
+            if (statusEl) {
+                statusEl.textContent = '✓';
+                statusEl.classList.add('done');
+            }
+            const ovCard = document.getElementById('ov-card-' + num);
+            const ovBadge = document.getElementById('ov-badge-' + num);
+            if (ovCard && ovBadge) {
+                ovCard.classList.add('done');
+                ovBadge.classList.remove('badge-open');
+                ovBadge.classList.add('badge-done');
+                ovBadge.textContent = 'Erledigt ✓';
+            }
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const doneCount = Object.values(progress).filter(Boolean).length;
+            const total = 4;
+            document.getElementById('progress-text').textContent = `${doneCount} / ${total} Stationen`;
+            document.getElementById('progress-fill').style.width = `${(doneCount / total) * 100}%`;
+        }
+
+        /* --- STATION 2: OERSTED-VERSUCH --- */
+        let oerstedOn = false;
+        let oerstedReversed = false;
+        const oerstedAnswers = { 1: false, 2: false };
+
+        function renderOersted() {
+            const needle = document.getElementById('compass-needle');
+            const switchArm = document.getElementById('oersted-switch-arm');
+            const flow1 = document.getElementById('oersted-flow');
+            const flow2 = document.getElementById('oersted-flow-2');
+            const field = document.getElementById('oersted-field');
+            const status = document.getElementById('oersted-status');
+            const btnPower = document.getElementById('btn-oersted-power');
+            const polL = document.getElementById('bat-left-pol');
+            const polR = document.getElementById('bat-right-pol');
+
+            if (oerstedReversed) {
+                polL.textContent = '−'; polL.setAttribute('fill', '#2563eb');
+                polR.textContent = '+'; polR.setAttribute('fill', '#dc2626');
+            } else {
+                polL.textContent = '+'; polL.setAttribute('fill', '#dc2626');
+                polR.textContent = '−'; polR.setAttribute('fill', '#2563eb');
+            }
+
+            if (oerstedOn) {
+                switchArm.setAttribute('x2', '180');
+                switchArm.setAttribute('y2', '270');
+                flow1.setAttribute('opacity', '1');
+                flow2.setAttribute('opacity', '1');
+                flow1.className.baseVal = oerstedReversed ? 'current-line-rev' : 'current-line-fwd';
+                flow2.className.baseVal = oerstedReversed ? 'current-line-rev' : 'current-line-fwd';
+                field.setAttribute('opacity', '1');
+
+                const angle = oerstedReversed ? -65 : 65;
+                needle.style.transform = `rotate(${angle}deg)`;
+
+                status.style.background = '#dcfce7';
+                status.style.color = '#14532d';
+                status.textContent = oerstedReversed
+                    ? 'Strom EIN (umgekehrt) – Nadel schlägt nach LINKS aus!'
+                    : 'Strom EIN – Nadel schlägt nach RECHTS aus!';
+
+                btnPower.textContent = '⏻ Strom AUS schalten';
+                btnPower.className = 'btn btn-danger btn-lg';
+            } else {
+                switchArm.setAttribute('x2', '170');
+                switchArm.setAttribute('y2', '245');
+                flow1.setAttribute('opacity', '0');
+                flow2.setAttribute('opacity', '0');
+                field.setAttribute('opacity', '0');
+                needle.style.transform = 'rotate(0deg)';
+
+                status.style.background = '#e2e8f0';
+                status.style.color = '#334155';
+                status.textContent = 'Strom ist AUS – Nadel zeigt nach Norden.';
+
+                btnPower.textContent = '⚡ Strom EIN schalten';
+                btnPower.className = 'btn btn-success btn-lg';
+            }
+        }
+
+        function toggleOerstedPower() {
+            oerstedOn = !oerstedOn;
+            renderOersted();
+        }
+
+        function reverseOerstedDir() {
+            oerstedReversed = !oerstedReversed;
+            renderOersted();
+        }
+
+        function checkOerstedQ(qNum, isCorrect, btnEl) {
+            const container = document.getElementById('oersted-q' + qNum);
+            container.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+            const fb = document.getElementById('oersted-fb-' + qNum);
+            fb.style.display = 'block';
+
+            if (isCorrect) {
+                btnEl.classList.add('correct');
+                fb.style.background = '#dcfce7';
+                fb.style.color = '#14532d';
+                fb.textContent = '✅ Richtig! Gut beobachtet.';
+                oerstedAnswers[qNum] = true;
+            } else {
+                btnEl.classList.add('wrong');
+                fb.style.background = '#fee2e2';
+                fb.style.color = '#7f1d1d';
+                fb.textContent = '❌ Nicht ganz. Probiere den Versuch oben noch einmal aus!';
+            }
+
+            if (oerstedAnswers[1] && oerstedAnswers[2]) {
+                markStationDone(2);
+            }
+        }
+
+        /* --- STATION 3: ELEKTROMAGNET-BAUKASTEN --- */
+        let emPower = false;
+        let emIronCore = false;
+        const emMissions = { 1: false, 2: false, 3: false };
+
+        function setEmPower(on) {
+            emPower = on;
+            document.getElementById('btn-em-on').className = on ? 'btn btn-success' : 'btn btn-outline';
+            document.getElementById('btn-em-off').className = !on ? 'btn btn-danger' : 'btn btn-outline';
+            updateEm();
+        }
+
+        function setEmCore(hasIron) {
+            emIronCore = hasIron;
+            document.getElementById('btn-core-iron').className = hasIron ? 'btn btn-primary' : 'btn btn-outline';
+            document.getElementById('btn-core-air').className = !hasIron ? 'btn btn-primary' : 'btn btn-outline';
+            updateEm();
+        }
+
+        function drawEmCoils(turnsLevel) {
+            const g = document.getElementById('em-coils');
+            g.innerHTML = '';
+            const count = turnsLevel === 1 ? 7 : (turnsLevel === 2 ? 12 : 18);
+            const startX = 145;
+            const width = 210;
+            const step = width / count;
+
+            for (let i = 0; i < count; i++) {
+                const x = startX + i * step;
+                const loop = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+                loop.setAttribute('cx', x + step / 2);
+                loop.setAttribute('cy', 110);
+                loop.setAttribute('rx', Math.max(4, step / 2.2));
+                loop.setAttribute('ry', 26);
+                loop.setAttribute('fill', 'none');
+                loop.setAttribute('stroke', emPower ? '#f59e0b' : '#b45309');
+                loop.setAttribute('stroke-width', turnsLevel === 3 ? '3.2' : '4.5');
+                g.appendChild(loop);
+            }
+        }
+
+        function initPaperclips() {
+            const g = document.getElementById('em-paperclips');
+            g.innerHTML = '';
+            for (let i = 0; i < 12; i++) {
+                const clip = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                clip.setAttribute('id', 'clip-' + i);
+                clip.setAttribute('class', 'paperclip');
+                const restX = 130 + (i % 6) * 48;
+                const restY = i < 6 ? 210 : 228;
+                clip.dataset.restX = restX;
+                clip.dataset.restY = restY;
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', -10);
+                rect.setAttribute('y', -4);
+                rect.setAttribute('width', 20);
+                rect.setAttribute('height', 8);
+                rect.setAttribute('rx', 4);
+                rect.setAttribute('fill', 'none');
+                rect.setAttribute('stroke', '#475569');
+                rect.setAttribute('stroke-width', '2.5');
+                clip.appendChild(rect);
+
+                clip.setAttribute('transform', `translate(${restX}, ${restY})`);
+                g.appendChild(clip);
+            }
+        }
+
+        function updateEm() {
+            const turnsVal = parseInt(document.getElementById('slider-turns').value);
+            const currVal = parseInt(document.getElementById('slider-current').value);
+
+            const turnsText = turnsVal === 1 ? '10 Windungen' : (turnsVal === 2 ? '30 Windungen' : '60 Windungen');
+            const currText = currVal === 1 ? 'Niedrig' : (currVal === 2 ? 'Mittel' : 'Hoch');
+            document.getElementById('val-turns').textContent = turnsText;
+            document.getElementById('val-current').textContent = currText;
+
+            document.getElementById('em-core-iron').setAttribute('opacity', emIronCore ? '1' : '0');
+            document.getElementById('em-core-air').setAttribute('opacity', emIronCore ? '0' : '1');
+            document.getElementById('em-poles').setAttribute('opacity', emPower ? '1' : '0');
+
+            drawEmCoils(turnsVal);
+
+            // Berechnung der Anzahl angezogener Büroklammern (0 bis 12)
+            let clips = 0;
+            if (emPower) {
+                if (!emIronCore) {
+                    clips = Math.min(3, Math.floor((turnsVal + currVal) / 2));
+                } else {
+                    // Mit Eisenkern: 2 bis 12
+                    clips = Math.round(2 + (turnsVal - 1) * 2.5 + (currVal - 1) * 2.5);
+                    if (turnsVal === 3 && currVal === 3) clips = 12;
+                }
+            }
+
+            // Feldlinien anpassen
+            const fieldGroup = document.getElementById('em-field-lines');
+            fieldGroup.setAttribute('opacity', emPower ? (clips / 12 + 0.15).toFixed(2) : '0');
+            document.getElementById('em-field-2').setAttribute('opacity', clips >= 4 ? '1' : '0');
+            document.getElementById('em-field-3').setAttribute('opacity', clips >= 9 ? '1' : '0');
+
+            // Büroklammern animieren
+            for (let i = 0; i < 12; i++) {
+                const clip = document.getElementById('clip-' + i);
+                if (!clip) continue;
+                if (i < clips) {
+                    const targetX = 148 + i * 18.5;
+                    const targetY = 144 + (i % 2) * 8;
+                    clip.setAttribute('transform', `translate(${targetX}, ${targetY}) rotate(${i % 2 === 0 ? 75 : -75})`);
+                } else {
+                    clip.setAttribute('transform', `translate(${clip.dataset.restX}, ${clip.dataset.restY}) rotate(0)`);
+                }
+            }
+
+            // Kraftanzeige
+            const fill = document.getElementById('em-power-fill');
+            const label = document.getElementById('em-strength-label');
+            const pct = (clips / 12) * 100;
+            fill.style.width = pct + '%';
+            document.getElementById('em-clip-count').textContent = `${clips} / 12 Klammern`;
+
+            if (clips === 0) {
+                label.textContent = 'Keine (Strom aus)';
+                fill.style.backgroundColor = '#94a3b8';
+            } else if (clips <= 3) {
+                label.textContent = 'Schwach';
+                fill.style.backgroundColor = '#f59e0b';
+            } else if (clips <= 8) {
+                label.textContent = 'Mittelstark';
+                fill.style.backgroundColor = '#3b82f6';
+            } else if (clips < 12) {
+                label.textContent = 'Stark';
+                fill.style.backgroundColor = '#2563eb';
+            } else {
+                label.textContent = 'SUPER STARK! 🔥';
+                fill.style.backgroundColor = '#16a34a';
+            }
+
+            // Forscheraufträge prüfen
+            if (emPower && emIronCore) completeMission(1);
+            if (turnsVal === 3) completeMission(2);
+            if (clips === 12) completeMission(3);
+        }
+
+        function completeMission(num) {
+            if (emMissions[num]) return;
+            emMissions[num] = true;
+            document.getElementById('mission-' + num).classList.add('done');
+            document.getElementById('m-icon-' + num).textContent = '✅';
+            if (emMissions[1] && emMissions[2] && emMissions[3]) {
+                markStationDone(3);
+            }
+        }
+
+        /* --- STATION 4: ZUORDNUNGSSPIEL --- */
+        const sortItems = [
+            { id: 's1', text: 'Kann ein- und ausgeschaltet werden', target: 'elektro' },
+            { id: 's2', text: 'Wirkt immer, auch ohne Strom', target: 'dauer' },
+            { id: 's3', text: 'Hat einen Nord- und Südpol', target: 'beide' },
+            { id: 's4', text: 'Pole lassen sich einfach tauschen', target: 'elektro' },
+            { id: 's5', text: 'Stärke ist regelbar', target: 'elektro' },
+            { id: 's6', text: 'Zieht Eisen, Nickel & Kobalt an', target: 'beide' },
+            { id: 's7', text: 'Hält ewig ohne Batterie', target: 'dauer' },
+            { id: 's8', text: 'Braucht eine Stromquelle', target: 'elektro' }
+        ];
+
+        let selectedCardId = null;
+        let placedCount = 0;
+
+        function initSortGame() {
+            const pool = document.getElementById('sort-pool');
+            pool.innerHTML = '';
+            sortItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'sort-card';
+                div.id = item.id;
+                div.textContent = item.text;
+                div.onclick = () => selectSortCard(item.id);
+                pool.appendChild(div);
+            });
+        }
+
+        function selectSortCard(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('placed-ok')) return;
+            document.querySelectorAll('.sort-card').forEach(c => c.classList.remove('selected'));
+            selectedCardId = id;
+            el.classList.add('selected');
+            document.querySelectorAll('.drop-zone').forEach(z => z.classList.add('highlight'));
+        }
+
+        function placeCard(zone) {
+            if (!selectedCardId) return;
+            const item = sortItems.find(i => i.id === selectedCardId);
+            const fb = document.getElementById('sort-feedback');
+            fb.style.display = 'block';
+
+            if (item.target === zone) {
+                const el = document.getElementById(item.id);
+                el.classList.remove('selected');
+                el.classList.add('placed-ok');
+                el.onclick = null;
+                document.getElementById('items-' + zone).appendChild(el);
+                placedCount++;
+
+                fb.style.background = '#dcfce7';
+                fb.style.color = '#14532d';
+                fb.textContent = '✅ Richtig zugeordnet!';
+
+                if (placedCount === sortItems.length) {
+                    document.getElementById('compare-summary').style.display = 'block';
+                    fb.textContent = '🎉 Alle 8 Eigenschaften richtig sortiert! Sieh dir das Merkblatt darunter an.';
+                    markStationDone(4);
+                }
+            } else {
+                fb.style.background = '#fee2e2';
+                fb.style.color = '#7f1d1d';
+                fb.textContent = '❌ Das passt leider nicht zu dieser Spalte. Versuch es noch einmal!';
+            }
+
+            selectedCardId = null;
+            document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('highlight'));
+        }
+
+        /* --- STATION 5: ABSCHLUSS-QUIZ --- */
+        const quizData = [
+            {
+                q: '1. Was hat Hans Christian Oersted mit seinem Versuch bewiesen?',
+                opts: [
+                    'Strom macht Draht heiß.',
+                    'Um jeden stromdurchflossenen Leiter entsteht ein Magnetfeld.',
+                    'Kompassnadeln zeigen immer nach Süden.'
+                ],
+                correct: 1
+            },
+            {
+                q: '2. Wie kann man einen Elektromagneten am stärksten machen?',
+                opts: [
+                    'Einen Eisenkern in die Spule stecken, viele Windungen und hohe Stromstärke.',
+                    'Den Eisenkern weglassen und den Strom ausschalten.',
+                    'Die Batterie umdrehen.'
+                ],
+                correct: 0
+            },
+            {
+                q: '3. Was passiert, wenn man bei einem Elektromagneten die Stromrichtung umkehrt?',
+                opts: [
+                    'Er verliert für immer seine Kraft.',
+                    'Nordpol und Südpol tauschen ihre Plätze.',
+                    'Es passiert gar nichts.'
+                ],
+                correct: 1
+            },
+            {
+                q: '4. Was ist der größte Vorteil eines Elektromagneten gegenüber einem Dauermagneten?',
+                opts: [
+                    'Er braucht keine Energie.',
+                    'Er kann ein- und ausgeschaltet werden.',
+                    'Er besteht aus Plastik.'
+                ],
+                correct: 1
+            },
+            {
+                q: '5. Warum nutzt ein Schrottplatz-Kran einen Elektromagneten?',
+                opts: [
+                    'Weil man den Strom ausschalten kann, um das Auto wieder abzuladen.',
+                    'Weil er bunt leuchtet.',
+                    'Weil Dauermagnete kein Eisen anziehen.'
+                ],
+                correct: 0
+            }
+        ];
+
+        const userQuizAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            quizData.forEach((item, idx) => {
+                const box = document.createElement('div');
+                box.className = 'quiz-question';
+                box.innerHTML = `<strong>${item.q}</strong>`;
+                item.opts.forEach((opt, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.id = `q-${idx}-opt-${optIdx}`;
+                    btn.textContent = opt;
+                    btn.onclick = () => selectQuizOpt(idx, optIdx);
+                    box.appendChild(btn);
+                });
+                container.appendChild(box);
+            });
+        }
+
+        function selectQuizOpt(qIdx, optIdx) {
+            userQuizAnswers[qIdx] = optIdx;
+            quizData[qIdx].opts.forEach((_, i) => {
+                const btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+                btn.style.borderColor = (i === optIdx) ? '#2563eb' : '#cbd5e1';
+                btn.style.background = (i === optIdx) ? '#dbeafe' : '#ffffff';
+                btn.style.fontWeight = (i === optIdx) ? '700' : '400';
+            });
+        }
+
+        function evaluateQuiz() {
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                const chosen = userQuizAnswers[idx];
+                item.opts.forEach((_, i) => {
+                    const btn = document.getElementById(`q-${idx}-opt-${i}`);
+                    btn.classList.remove('correct', 'wrong');
+                    btn.style.borderColor = '';
+                    btn.style.background = '';
+                    if (i === item.correct) btn.classList.add('correct');
+                    else if (i === chosen && chosen !== item.correct) btn.classList.add('wrong');
+                });
+                if (chosen === item.correct) score++;
+            });
+
+            const resBox = document.getElementById('quiz-result');
+            resBox.style.display = 'block';
+            document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
+
+            const msg = document.getElementById('quiz-message');
+            const emoji = document.getElementById('quiz-emoji');
+            if (score === 5) {
+                emoji.textContent = '🏆';
+                msg.textContent = 'Hervorragend! Du bist ein echter Elektromagnetismus-Profi!';
+            } else if (score >= 3) {
+                emoji.textContent = '👍';
+                msg.textContent = 'Gut gemacht! Du kennst die Grundlagen schon sehr sicher.';
+            } else {
+                emoji.textContent = '💪';
+                msg.textContent = 'Schau dir die grünen Antworten an und probiere es einfach noch einmal!';
+            }
+
+            if (score >= 3) markStationDone(5);
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            for (const k in userQuizAnswers) delete userQuizAnswers[k];
+            document.getElementById('quiz-result').style.display = 'none';
+            renderQuiz();
+        }
+
+        /* --- INITIALISIERUNG --- */
+        window.onload = function () {
+            renderOersted();
+            initPaperclips();
+            updateEm();
+            initSortGame();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
